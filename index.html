@@ -1,0 +1,2022 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Жаңа күн · Жаңа дағды</title>
+<meta name="theme-color" content="#1c130d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1d14;--muted:#8a7a68;--red:#c8402f;--gold:#e2a93b;--teal:#2a8c82}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1c130d;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* ---------- the room ---------- */
+#bar{position:fixed;left:0;right:0;top:0;height:var(--top,0px);background:linear-gradient(#2c1a0e,#1d110a 70%,#150c06);box-shadow:inset 0 -1px 0 rgba(255,215,160,.16),0 2px 6px rgba(0,0,0,.6)}
+#board{position:fixed;inset:var(--top,0px) 0 0 0;overflow:hidden;touch-action:none;background:radial-gradient(ellipse 90% 70% at 50% 40%,#3d2616,#1a0f08 70%,#0d0704)}
+#board::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 2px,transparent 2px 11px),repeating-linear-gradient(90deg,rgba(255,220,170,.025) 0 1px,transparent 1px 37px);pointer-events:none}
+#sheen{position:fixed;inset:0;z-index:6;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle 55vmax at var(--lx,30%) var(--ly,15%),rgba(255,236,200,.55),rgba(255,236,200,0) 60%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.5),transparent 60%);transition:background-position .2s}
+
+#film{position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(10,4,0,.45)),var(--grain) 0 0/160px 160px;mix-blend-mode:overlay;opacity:.16}
+/* ---------- things you pick up: lids, ribbons, tape ---------- */
+.lidx{position:absolute;background-size:100% 100%;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 rgba(0,0,0,.38),0 3px 5px rgba(0,0,0,.35);cursor:grab;touch-action:none;transform-origin:50% 50%;will-change:transform}
+.lidx.held{cursor:grabbing;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 rgba(0,0,0,.38),0 24px 30px rgba(0,0,0,.45),0 9px 12px rgba(0,0,0,.3)}
+/* today's gift: a strong warm glow, and now and then a little shake */
+.today{animation:glow2 2.2s ease-in-out infinite,jiggle 6.5s ease-in-out 1.2s infinite}
+@keyframes glow2{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 rgba(0,0,0,.38),0 0 10px 3px rgba(255,222,150,.55)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,0,.38),0 0 28px 10px rgba(255,222,150,.95),0 0 60px 16px rgba(255,200,110,.35)}}
+/* a rare golden day */
+.golden{animation:glowg 1.8s ease-in-out infinite,jiggle 6.5s ease-in-out 1.2s infinite}
+@keyframes glowg{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,226,140,.7),0 2px 0 rgba(0,0,0,.38),0 0 14px 5px rgba(255,190,40,.7)}50%{box-shadow:inset 0 0 0 2px rgba(255,246,200,.95),0 2px 0 rgba(0,0,0,.38),0 0 34px 14px rgba(255,196,40,1),0 0 80px 24px rgba(255,170,20,.45)}}
+.crk.today,.stocking.today{animation:glowf 2.2s ease-in-out infinite,jiggle 6.5s ease-in-out 1.2s infinite}
+.crk.golden,.stocking.golden{animation:glowfg 1.8s ease-in-out infinite,jiggle 6.5s ease-in-out 1.2s infinite}
+@keyframes glowf{0%,100%{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(255,222,150,.6))}50%{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(255,222,150,1))}}
+@keyframes glowfg{0%,100%{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(255,190,40,.8))}50%{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45)) drop-shadow(0 0 24px rgba(255,196,40,1))}}
+@keyframes jiggle{0%,84%,100%{rotate:0deg;scale:1}86%{rotate:-3deg;scale:1.03}88%{rotate:3deg}90%{rotate:-2.5deg}92%{rotate:2deg}94%{rotate:-1deg;scale:1.01}96%{rotate:0deg;scale:1}}
+.shake,.today.shake,.golden.shake{animation:shake2 .45s}
+/* sparkles over today's gift, golden days and day 25 */
+.sparks{position:absolute;pointer-events:none;z-index:5000}
+.sparks i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);background:radial-gradient(circle,#fff 0 18%,rgba(255,240,190,.95) 34%,rgba(255,220,140,0) 70%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:twk var(--t) ease-in-out var(--d) infinite}
+.sparks.gold i{background:radial-gradient(circle,#fff 0 16%,#ffe08a 34%,rgba(255,190,40,0) 70%)}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(60deg)}}
+/* day 25: the grandest box in the crate */
+.lidx.grand{box-shadow:inset 0 0 0 2px rgba(255,226,150,.7),0 2px 0 rgba(0,0,0,.38),0 0 22px 4px rgba(255,200,90,.4)}
+.lidx.grand::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,244,210,.55) 45%,transparent 60%) 0 0/250% 100% no-repeat;mix-blend-mode:overlay;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:100% 0}70%,100%{background-position:0% 0}}
+.medal.big .tg{background:linear-gradient(170deg,#fff3c4,#e2b54a 55%,#b8892f);color:#4a1208}
+@keyframes shake2{20%{translate:-6px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:3px 0}}
+.rib{position:absolute;pointer-events:none;overflow:hidden;touch-action:none;--wax:#8e1b1b;transform-origin:50% 50%}
+.rib .band{position:absolute;pointer-events:auto;cursor:grab;box-shadow:0 2px 3px rgba(0,0,0,.38);transform-origin:50% 50%}
+.rib .band::before{content:'';position:absolute;inset:-8px}
+.rib.tied .band{pointer-events:none}
+.rib.held .band{box-shadow:0 10px 14px rgba(0,0,0,.4)}
+.rib .decor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rib .bowc{position:absolute;pointer-events:none;transform-origin:50% 40%}
+.rib .bowhit{position:absolute;border-radius:50%;pointer-events:auto;cursor:grab}
+.rib .wax{pointer-events:auto}
+.tape2{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.5) 40%,rgba(255,255,255,.2) 60%,rgba(255,255,255,.3)),rgba(245,240,220,.22);box-shadow:0 0 0 .8px rgba(255,255,255,.65),0 0 0 1.4px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.25);backdrop-filter:brightness(1.1) saturate(.85)}
+.tape2.t{-webkit-mask:linear-gradient(180deg,#000 calc(100% - 3px),transparent);border-top:2px solid rgba(0,0,0,.12)}
+.tape2.b{border-bottom:2px solid rgba(0,0,0,.12)}
+.tape2.r{border-right:2px solid rgba(0,0,0,.12)}
+.tape2.free{border:0}
+.wig{animation:wig .5s}
+@keyframes wig{25%{rotate:-7deg}50%{rotate:6deg}75%{rotate:-3deg}}
+.pc.opened{cursor:pointer}
+.pc.just .note{animation:settle .9s ease-out both}
+@keyframes settle{0%{transform:translateY(5px) scale(.97)}55%{transform:translateY(-2px) scale(1.012)}100%{transform:none}}
+
+/* zip pouch */
+.zhalf{position:absolute;left:0;width:100%;background-repeat:no-repeat;cursor:grab;touch-action:none;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.35);container-type:normal}
+.zhalf::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,var(--sh,0));pointer-events:none}
+.zrow{position:absolute;left:0;right:0;background:repeating-linear-gradient(90deg,#e7c66c 0 3px,#7a5a18 3px 4px,transparent 4px 6px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+.zrow.a{bottom:0}.zrow.b{top:0;background-position:3px 0}
+.zgap2{position:absolute;left:0;width:0;transform:translateY(-50%);z-index:4;border-radius:0 50% 50% 0/0 50% 50% 0;background:linear-gradient(#0e0603,#2a160a 50%,#0e0603);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.zpull2{position:absolute;left:0;z-index:5;transform:translate(-50%,-30%);border-radius:3px 3px 7px 7px;background:linear-gradient(90deg,#8a6116,#f6dc8e 45%,#a87a22);box-shadow:0 2px 3px rgba(0,0,0,.55);cursor:grab;touch-action:none}
+.zpull2::after{content:'';position:absolute;left:32%;right:32%;top:22%;bottom:22%;border-radius:3px;background:rgba(60,40,5,.55)}
+/* zip-around pouch */
+.zcover{position:absolute;background-size:100% 100%;border-radius:7px;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 2px 0 rgba(0,0,0,.35),0 4px 7px rgba(0,0,0,.35)}
+.zcover.inside{background:radial-gradient(ellipse at 40% 30%,color-mix(in srgb,var(--sat) 55%,#fff),var(--sat) 60%,color-mix(in srgb,var(--sat) 70%,#000))!important}
+.zcover.inside .medal,.zcover.inside .zpull3{visibility:hidden}
+.zsvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
+.pc>.zsvg{z-index:3}
+.cav.satin{background:radial-gradient(ellipse at 40% 30%,color-mix(in srgb,var(--sat) 55%,#fff),var(--sat) 55%,color-mix(in srgb,var(--sat) 65%,#000))}
+.zpull3{position:absolute;z-index:3;border-radius:3px 3px 8px 8px;background:linear-gradient(90deg,#8a6116,#f6dc8e 45%,#a87a22);box-shadow:0 2px 3px rgba(0,0,0,.55);cursor:grab;touch-action:none;transform-origin:50% 25%}
+.zpull3::after{content:'';position:absolute;left:30%;right:30%;top:45%;bottom:14%;border-radius:3px;background:rgba(60,40,5,.6)}
+
+/* scratch-off foil */
+.foil,.dust{position:absolute;inset:0;width:100%;height:100%}
+.foil{z-index:4;cursor:crosshair;touch-action:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.dust{z-index:3;pointer-events:none}
+/* matchbox sleeve */
+.sleeve{position:absolute;background-size:100% 100%;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 rgba(0,0,0,.4),0 4px 6px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none}
+/* round tin */
+.tinbody{position:absolute;border-radius:50%;z-index:1;background:radial-gradient(circle at 50% 42%,#6a6e75,#2a2c30 72%);box-shadow:0 0 0 3px #c4c7cc,0 0 0 5px #6d7178,0 5px 9px rgba(0,0,0,.55),inset 0 8px 16px rgba(0,0,0,.75)}
+.tinlid{position:absolute;border-radius:50%;background-size:100% 100%;box-shadow:0 2px 0 rgba(0,0,0,.45),0 4px 7px rgba(0,0,0,.4);cursor:grab;touch-action:none}
+.tinlid.loose{box-shadow:0 3px 0 rgba(0,0,0,.45),0 12px 18px rgba(0,0,0,.45)}
+.tinlid.held{box-shadow:0 3px 0 rgba(0,0,0,.45),0 26px 30px rgba(0,0,0,.45)}
+/* envelope */
+.env{position:absolute;z-index:3}
+.env .eback{position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 8px 12px rgba(0,0,0,.4)}
+.env .efront{position:absolute;inset:0;z-index:3;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.2),0 5px 9px rgba(0,0,0,.35);overflow:hidden}
+.env .efront svg{position:absolute;inset:0;width:100%;height:100%}
+.env .addr{position:absolute;left:9%;bottom:9%;font:700 20px 'PT Mono',monospace;color:#2a3a6a;letter-spacing:.04em}
+.env .eflap{position:absolute;left:0;top:0;width:100%;z-index:4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;cursor:grab;touch-action:none}
+.env .eflap+.fsh{display:none}
+.env .eflap.inner{z-index:1}
+.env .note{cursor:grab;touch-action:none}
+/* Christmas cracker */
+.crk{position:absolute;background-repeat:no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.crk.held{filter:drop-shadow(0 18px 16px rgba(0,0,0,.45))}
+/* Christmas stocking hanging on its peg */
+.stocking{position:absolute;background-size:100% 100%;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45)) drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.stocking.held{filter:drop-shadow(0 18px 16px rgba(0,0,0,.45))}
+/* little suitcase: brass latches on the front */
+.latch{position:absolute;z-index:4;border-radius:3px;background:linear-gradient(90deg,#7a5212,#f3d58a 45%,#a87a22);box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 0 0 1px rgba(60,35,5,.55);cursor:pointer;touch-action:none}
+.latch::before{content:'';position:absolute;left:50%;top:14%;width:22%;aspect-ratio:1;margin-left:-11%;border-radius:50%;background:#4a3008}
+.latch i{position:absolute;left:14%;right:14%;top:36%;height:60%;border-radius:2px 2px 5px 5px;background:linear-gradient(180deg,#fff3c4,#d9a441 55%,#7a5212);box-shadow:0 1px 2px rgba(0,0,0,.55);transform-origin:50% 0;transition:transform .28s cubic-bezier(.3,1.8,.5,1)}
+.latch.open i{transform:translateY(-62%) scaleY(-.85)}
+/* combination padlock */
+.hasp{position:absolute;border-radius:4px;background:linear-gradient(90deg,#7a5212,#f3d58a 45%,#a87a22);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.plock{position:absolute;z-index:6;cursor:grab;touch-action:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.plock .shk{position:absolute;left:22%;width:56%;top:0;height:52%;border-style:solid;border-color:#e4e6ea #9aa0a8 #9aa0a8 #c9cdd2;border-bottom:0;border-radius:50% 50% 0 0/70% 70% 0 0;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.plock.open .shk{transform:translateY(-24%)}
+.plock .lbody{position:absolute;left:0;right:0;top:40%;bottom:0;border-radius:7px;background:linear-gradient(160deg,#f6dc8e,#c9962f 45%,#8a6116);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 4px rgba(0,0,0,.3);display:flex;justify-content:center;align-items:center;gap:5%}
+.plock .dial{position:relative;width:23%;height:62%;overflow:hidden;border-radius:3px;background:#1b1b1d;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.4);cursor:ns-resize;touch-action:none}
+.plock .dial::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.8),transparent 38%,transparent 62%,rgba(0,0,0,.8));pointer-events:none}
+.plock .roll{position:absolute;left:0;right:0;top:-25%;height:150%;display:flex;flex-direction:column}
+.plock .roll b{flex:1;display:grid;place-items:center;font-family:'PT Mono',monospace;color:#f1ede4;line-height:1}
+
+/* ---------- the painted wooden box (drawn on a canvas) ---------- */
+.dividers{position:absolute;pointer-events:none}
+.boxcv{position:absolute;pointer-events:none;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55)) drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+
+/* ---------- a piece of felt ---------- */
+.pc{position:absolute;perspective:900px;transform-style:preserve-3d;touch-action:none}
+.pc.intro{animation:drop .8s cubic-bezier(.2,1.35,.4,1) backwards;animation-delay:var(--dl)}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.92)}}
+.cav{position:absolute;inset:0;background:var(--lining) 0 0/200px 200px,#9a7448}
+.cav::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;border:clamp(5px,1.4vmin,11px) solid;border-color:#b9ab95 #ddd3c2 #efe8dc #cdc1ad;background:linear-gradient(rgba(0,0,0,.06),transparent 40%)}
+.cav::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 14px 18px rgba(45,18,8,.7),inset 12px 0 16px rgba(45,18,8,.45),inset -5px 0 10px rgba(45,18,8,.3),inset 0 -4px 8px rgba(45,18,8,.25)}
+.clipw{position:absolute;inset:0}
+.lid{position:absolute;inset:0;transform-style:preserve-3d;--sh:drop-shadow(0 1px 1px rgba(0,0,0,.6));filter:var(--sh);will-change:transform}
+.cl{position:absolute;border-style:solid;border-width:0;background-origin:border-box;transition:filter .25s}
+.pc.awake:not(.go):hover .cl{filter:brightness(1.12)}
+.pc.today .lid{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:var(--sh) drop-shadow(0 0 3px rgba(255,225,160,.35))}50%{filter:var(--sh) drop-shadow(0 0 12px rgba(255,225,160,.8))}}
+.pc.go .lid{animation:none}
+.pc.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.deco{position:absolute;container-type:size;pointer-events:none}
+.deco .h{pointer-events:auto;touch-action:none;cursor:grab}
+/* the embroidered number badge: same place on every piece */
+.medal{position:absolute;left:max(6px,7cqw);top:max(6px,8cqh);transform-origin:20% 50%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4)) drop-shadow(0 0 .5px rgba(0,0,0,.4));pointer-events:none}
+.medal .tg{position:absolute;inset:0;display:grid;place-items:center;padding-left:18%;clip-path:polygon(20% 0,100% 0,100% 100%,20% 100%,0 50%);background:linear-gradient(170deg,rgba(226,199,157,.92),rgba(201,166,118,.92)),var(--grain) 0 0/90px 90px;background-blend-mode:multiply;color:#2a1a0c;font-family:'PT Serif',serif;font-weight:700;line-height:1}
+.medal .tg::before{content:'';position:absolute;left:9%;top:50%;width:13%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#3a2210 34%,#d8d2c4 38%,#8c857a 70%,transparent 74%)}
+.pc.today .medal{filter:drop-shadow(0 2px 2px rgba(0,0,0,.4)) drop-shadow(0 0 8px rgba(255,214,120,.95))}
+.pull{position:absolute;background:linear-gradient(180deg,var(--c),var(--b) 25%,var(--bl) 48%,var(--b) 70%,var(--c));box-shadow:0 2px 3px rgba(0,0,0,.4);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.pull.r{right:0;top:50%;width:max(22px,12cqw);height:max(11px,7cqmin);margin-top:calc(max(11px,7cqmin) / -2);clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)}
+.pull.b{left:50%;bottom:0;width:max(11px,7cqmin);height:max(22px,14cqh);margin-left:calc(max(11px,7cqmin) / -2);background:linear-gradient(90deg,var(--c),var(--b) 25%,var(--bl) 48%,var(--b) 70%,var(--c));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+/* ---------- the cards inside the gifts: real paper, a different kind in every box ---------- */
+.note{position:absolute;z-index:2;display:grid;grid-template-rows:auto 1fr auto;container-type:size;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.25),0 7px 14px rgba(30,12,0,.4)}
+.note .hd{display:flex;align-items:baseline;gap:3cqmin;line-height:1;position:relative;z-index:1}
+.note .lb{font:700 clamp(7px,6.5cqmin,14px)/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.note .dn{font:700 clamp(12px,15cqmin,40px)/.9 'PT Serif',serif}
+.note .nt{align-self:center;line-height:1.16;overflow-wrap:normal;position:relative;z-index:1;padding:2cqmin 0}
+.note .ft{display:flex;justify-content:space-between;align-items:end;min-height:8cqmin;position:relative;z-index:1;font:600 clamp(6px,5cqmin,12px) 'PT Mono',monospace;opacity:.75;padding-bottom:4cqmin}
+.note .orn{font-style:normal}
+.inkstamp{position:absolute;z-index:3;right:6cqmin;bottom:9cqmin;padding:1.2cqmin 3cqmin;border:2px solid rgba(168,24,36,.78);border-radius:4px;color:rgba(168,24,36,.85);font:800 clamp(7px,6.5cqmin,17px)/1.1 Montserrat,sans-serif;letter-spacing:.14em;transform:rotate(-11deg);mix-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(168,24,36,.25)}
+/* kraft gift card with an eyelet */
+.s-kraft{background:linear-gradient(160deg,#cfa978,#b78b59);color:#2b1a0b}
+.s-kraft::after{content:'';position:absolute;inset:0;background:var(--grain) 0 0/110px 110px;mix-blend-mode:multiply;opacity:.25;pointer-events:none}
+.s-kraft .hole{position:absolute;right:7cqmin;top:6cqmin;width:8cqmin;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a1808 38%,#e0dacb 42%,#958c7e 70%,transparent 74%)}
+.s-kraft .nt{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:-.01em}
+.s-kraft .lb{opacity:.7}.s-kraft .dn{font-family:'PT Serif',serif}
+/* vintage postcard: stamp, postmark, handwriting */
+.s-post{background:linear-gradient(170deg,#f8f2e4,#ede3cc);color:#22356a}
+.s-post .hd{min-height:30cqmin;align-items:flex-start}
+.s-post .lb{color:#8a6a3a}
+.s-post .nt{font-family:'PT Serif',serif;font-weight:400;color:#1f3270}
+.s-post .stamp{position:absolute;right:6cqmin;top:6cqmin;width:19cqmin;height:23cqmin;padding:1.6cqmin;background:#fffdf6;outline:2px dotted #f2eadb;outline-offset:-1px;box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(3deg)}
+.s-post .stamp svg{width:100%;height:100%;display:block}
+.s-post .pmark{position:absolute;right:17cqmin;top:13cqmin;width:21cqmin;height:21cqmin;transform:rotate(-14deg);opacity:.6}
+/* letterpress card */
+.s-letter{background:#fbf7ee;color:#3a2a1a;box-shadow:inset 0 0 0 1px rgba(80,50,20,.08),0 1px 1px rgba(0,0,0,.25),0 7px 14px rgba(30,12,0,.4)}
+.s-letter .hd{justify-content:center;flex-wrap:wrap}
+.s-letter .lb{color:#9c1c1c;letter-spacing:.3em}
+.s-letter .dn{font-weight:400;color:#9c1c1c;letter-spacing:.06em}
+.s-letter .nt{font:400 16px 'PT Serif',serif;text-align:center;text-shadow:0 1px 0 #fff}
+.s-letter .ft{justify-content:center;color:#9c1c1c;font-size:clamp(9px,7cqmin,16px);opacity:1}
+/* typewriter note */
+.s-type{background:linear-gradient(180deg,#f4efe2,#ebe3cf);color:#1d1d1d}
+.s-type .lb{font-family:'PT Mono',monospace;letter-spacing:.06em;border-bottom:1.5px solid #b3202c;padding-bottom:1.5cqmin}
+.s-type .nt{font-family:'PT Mono',monospace;text-shadow:0 0 .6px rgba(0,0,0,.6),.4px .3px 0 rgba(0,0,0,.25)}
+/* ticket with a stub */
+.s-ticket{background:#fbf3df;color:#7d1220;-webkit-mask:radial-gradient(circle at 0 50%,transparent 4cqmin,#000 4.2cqmin) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4cqmin,#000 4.2cqmin) 100% 0/51% 100% no-repeat}
+.s-ticket .stub{position:absolute;left:0;top:0;bottom:0;width:20cqmin;background:#a3192b;border-right:2px dashed rgba(251,243,223,.9);display:grid;place-items:center}
+.s-ticket .stub b{writing-mode:vertical-rl;transform:rotate(180deg);font:800 clamp(10px,10cqmin,26px) Montserrat,sans-serif;color:#fbf3df;letter-spacing:.1em}
+.s-ticket>.hd,.s-ticket>.nt,.s-ticket>.ft{margin-left:20cqmin}
+.s-ticket .nt{font:700 16px Montserrat,sans-serif;color:#5a0d17;letter-spacing:-.01em}
+.s-ticket .lb{color:#a3192b}
+/* dark green card with gold */
+.s-gilt{background:radial-gradient(ellipse at 40% 30%,#24573e,#12321f);color:#e9d28f}
+.s-gilt::before,.s-gilt::after{content:'';position:absolute;inset:3.5cqmin;border:1.5px solid rgba(214,178,92,.85);pointer-events:none}
+.s-gilt::after{inset:5.5cqmin;border-width:.7px}
+.s-gilt .hd{justify-content:center}
+.s-gilt .lb{color:#d6b25c}.s-gilt .dn{color:#f0d98f}
+.s-gilt .nt{font:700 16px 'PT Serif',serif;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.s-gilt .ft{justify-content:center;color:#d6b25c;opacity:1;font-size:clamp(9px,7cqmin,16px)}
+/* lined index card */
+.s-index{background:linear-gradient(transparent 0 19cqmin,rgba(214,64,72,.75) 19cqmin calc(19cqmin + 1.5px),transparent 0),repeating-linear-gradient(transparent 0 calc(11cqmin - 1px),rgba(80,120,190,.32) calc(11cqmin - 1px) 11cqmin),#fffdf6;color:#1f3a78}
+.s-index .hd{justify-content:space-between;min-height:15cqmin}
+.s-index .lb{color:#b3202c}.s-index .dn{color:#b3202c;font-family:Montserrat,sans-serif;font-weight:800}
+.s-index .nt{font-family:Montserrat,sans-serif;font-weight:600}
+@container (max-height:120px){.s-post .stamp,.s-post .pmark,.note .ft{display:none}.s-post .hd{min-height:0}}
+/* the big card in the pop-up */
+.cardwrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+#card{background:rgba(10,6,3,0);transition:opacity .35s,background .5s}
+#card.show{background:rgba(10,6,3,.62);transition:opacity 0s,background .5s}
+#flip{position:relative;width:min(440px,88vw);height:min(310px,62vw);transform-style:preserve-3d;rotate:-1.5deg}
+#bigCard{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 2px 2px rgba(0,0,0,.25),0 30px 70px rgba(0,0,0,.55)}
+#bigCard .nt{transition:opacity .6s .05s,transform .6s .05s,filter .6s .05s}
+#card.hide-text #bigCard .nt{opacity:0;transform:translateY(10px) scale(.95);filter:blur(6px)}
+#bigCard .shine{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 48%,rgba(255,250,225,.4) 54%,transparent 68%);transform:translateX(-130%);mix-blend-mode:overlay}
+#bigCard .shine.go{transition:transform 1s cubic-bezier(.4,0,.2,1);transform:translateX(130%)}
+#cardBack{position:absolute;inset:0;border-radius:10px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;background:var(--orn) 0 0/46px 46px,radial-gradient(ellipse at 40% 30%,#8e1a2b,#3e0610);box-shadow:0 2px 2px rgba(0,0,0,.25),0 30px 70px rgba(0,0,0,.55);color:#f0d98f;overflow:hidden}
+#cardBack::before{content:'';position:absolute;inset:12px;border:2px solid rgba(226,181,74,.85);border-radius:6px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.15),inset 0 0 0 5px rgba(226,181,74,.4)}
+#cardBack.golden{background:var(--orn) 0 0/46px 46px,linear-gradient(135deg,#8e6416,#f3d07a 25%,#b98a2c 45%,#fff0b8 58%,#a77a22 80%,#e6c162)}
+#cardBack.golden b,#cardBack.golden span{color:#4a2a04;text-shadow:0 1px 0 rgba(255,250,220,.6)}
+#cardBack .cb{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+#cardBack b{font:700 clamp(48px,16vw,80px)/1 'PT Serif',serif;color:#f6dc8e;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#cardBack span{font:700 11px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d6b25c}
+#card.flying .c-act{opacity:0;pointer-events:none}
+.c-act{transition:opacity .4s}
+/* a golden day's card has gold-foil edges */
+.note.golden{box-shadow:inset 0 0 0 2px #e2b54a,inset 0 0 0 4px rgba(255,243,196,.7),0 0 14px rgba(255,200,80,.55),0 7px 14px rgba(30,12,0,.4)!important}
+.note .gmark{position:absolute;z-index:3;left:0;bottom:0;width:20cqmin;height:20cqmin;background:linear-gradient(45deg,#b8892f,#fff3c4 38%,#e2b54a 50%,transparent 51%);pointer-events:none}
+/* what's packed round the card: tissue paper, sweets, glitter */
+.fill{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fill.bk{z-index:1}.fill.fr{z-index:3}
+/* ---------- snow and fairy lights ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+#lights{position:fixed;left:0;top:0;width:100%;height:44px;z-index:9;pointer-events:none}
+#lights svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}
+.bulb{position:absolute;width:8px;height:13px;margin-left:-4px;transform-origin:50% 0}
+.bulb::before{content:'';position:absolute;left:1.5px;top:0;width:5px;height:4px;border-radius:1px;background:linear-gradient(90deg,#1a1712,#5a554a,#1a1712)}
+.bulb::after{content:'';position:absolute;left:0;top:3.5px;width:8px;height:10px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 40% 35%,#fff 0 14%,var(--c) 50%);box-shadow:0 0 6px 2px var(--c),0 0 18px 5px color-mix(in srgb,var(--c) 40%,transparent);animation:twinkle var(--t) ease-in-out var(--d) infinite}
+@keyframes twinkle{0%,100%{opacity:1}40%{opacity:.9}50%{opacity:.3;box-shadow:0 0 2px 0 var(--c)}60%{opacity:.85}}
+/* ---------- progress row and countdown ---------- */
+#hud{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 27px);transform:translateX(-50%);z-index:12;pointer-events:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;width:max-content;max-width:calc(100vw - 24px);padding:5px 12px;border-radius:14px;background:rgba(20,11,5,.66);box-shadow:inset 0 0 0 1px rgba(240,217,164,.22),0 4px 14px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#f3e3c0}
+#dots{display:flex;gap:3px;align-items:center}
+#dots i{--z:clamp(6px,calc((100vw - 140px) / 25),9px);width:var(--z);height:var(--z);border-radius:50%;background:rgba(243,227,192,.12);box-shadow:inset 0 0 0 1px rgba(243,227,192,.28);transition:all .4s}
+#dots i.awake{box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.85)}
+#dots i.today{animation:dotp 1.3s ease-in-out infinite}
+@keyframes dotp{50%{transform:scale(1.35);box-shadow:inset 0 0 0 1.5px #ffd678,0 0 8px rgba(255,214,120,.9)}}
+#dots i.open{background:#ffd98a;box-shadow:0 0 6px rgba(255,214,120,.8)}
+#dots i.gold{background:linear-gradient(135deg,#fff3c4,#e2a93b);box-shadow:0 0 8px rgba(255,190,40,1)}
+#dots i.done{--z:clamp(8px,calc((100vw - 120px) / 25),12px);border-radius:0;background:linear-gradient(#fff3c4,#f0b93a);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#dots i.big{--z:clamp(9px,calc((100vw - 110px) / 25),13px)}
+#cd{font:600 11px/1.2 'PT Mono',monospace;letter-spacing:.04em;opacity:.92;white-space:nowrap}
+@media (max-width:520px){#hud{max-width:calc(100vw - 84px);padding:4px 8px}#cd{font-size:10px}#dots i{--z:clamp(5px,calc((100vw - 190px) / 25),8px)}#dots i.done{--z:clamp(7px,calc((100vw - 170px) / 25),10px)}#dots i.big{--z:clamp(8px,calc((100vw - 160px) / 25),11px)}}
+@media (prefers-reduced-motion:reduce){.bulb::after,.today,.golden,.sparks i,.lidx.grand::after{animation:none!important}.sparks i{opacity:.8}}
+.pc.opened{cursor:pointer}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes nudgeX{50%{translate:5px 0}}
+@keyframes nudgeY{50%{translate:0 -5px}}
+@keyframes nudgeD{50%{translate:0 5px}}
+.pc.awake:not(.go) .pulse{animation:pulse 1.4s ease-in-out infinite}
+.pc.awake:not(.go) .nx{animation:nudgeX 1.2s ease-in-out infinite}
+.pc.awake:not(.go) .ny{animation:nudgeY 1.2s ease-in-out infinite}
+.pc.awake:not(.go) .nd{animation:nudgeD 1.2s ease-in-out infinite}
+
+/* door: felt panel on leather hinges, bone knob */
+.inset{position:absolute;inset:max(7px,12cqh) max(10px,15cqw) max(7px,12cqh) max(10px,13cqw);border-radius:5px;box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.75),0 0 0 3px rgba(242,193,78,.18)}
+.knob{position:absolute;right:6cqw;top:50%;width:max(11px,min(14cqh,10cqw));aspect-ratio:1;margin-top:calc(max(11px,min(14cqh,10cqw)) / -2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d9a441 45%,#7a5212);box-shadow:0 0 0 1.5px rgba(70,40,5,.6),0 3px 4px rgba(0,0,0,.55)}
+.hinge{position:absolute;left:0;width:max(7px,7cqw);height:max(9px,11cqh);border-radius:0 3px 3px 0;background:linear-gradient(90deg,#7a5212,#f3d58a 45%,#a87a22);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.hinge::after{content:'';position:absolute;right:2px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#5a3a08}
+/* flap: leather pull tab, kept inside the piece */
+.tab{position:absolute;left:50%;bottom:4%;width:max(24px,20cqw);height:max(10px,11cqh);transform:translateX(-50%);border-radius:999px;background:linear-gradient(180deg,#fff3c4,#d9a441 50%,#7a5212);box-shadow:0 0 0 1.5px rgba(70,40,5,.55),0 3px 4px rgba(0,0,0,.5)}
+.tab::after{content:'';position:absolute;left:30%;right:30%;top:35%;height:30%;border-radius:999px;background:rgba(90,55,8,.55)}
+/* drawer: chest front with bone inlay */
+.inlay{position:absolute;inset:max(6px,9cqh) max(6px,7cqw);border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(242,193,78,.75),inset 0 0 0 4px rgba(0,0,0,.12),inset 0 0 0 5.5px rgba(242,193,78,.35)}
+.handle{position:absolute;left:50%;top:76%;width:min(38cqw,96px);height:clamp(7px,9cqh,14px);transform:translate(-50%,-50%);border-radius:999px;background:linear-gradient(180deg,#fff3c4,#d9a441 50%,#7a5212);box-shadow:0 0 0 1.5px rgba(60,35,10,.5),0 4px 5px rgba(0,0,0,.55)}
+/* tear: a woven alasha strip */
+.perf{position:absolute;left:0;right:0;bottom:12%;height:max(9px,7cqh);background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 35%,rgba(0,0,0,.12)),var(--b);box-shadow:0 1px 1.5px rgba(0,0,0,.35);overflow:hidden;color:rgba(255,255,255,.7);font:800 max(6px,5cqh)/max(9px,7cqh) Montserrat;letter-spacing:.6em;white-space:nowrap;text-align:left;padding-left:max(24px,14cqw)}
+.ear{position:absolute;left:0;bottom:calc(12% - 2px);width:max(18px,11cqw);height:calc(max(9px,7cqh) + 4px);border-radius:0 4px 4px 0;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 40%,rgba(0,0,0,.15)),var(--b);box-shadow:1px 2px 3px rgba(0,0,0,.45)}
+.peel{pointer-events:none;transform-origin:0 50%}
+/* cut */
+.cutline{position:absolute;left:0;right:0;top:70%;border-top:2px dashed rgba(255,248,230,.95);filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.segs{position:absolute;left:0;right:0;top:calc(70% - 2px);height:4px;display:flex}
+.segs i{flex:1}.segs i.c{background:#120a05}
+.scis{position:absolute;left:0;top:70%;width:max(26px,min(30cqw,40cqh));transform:translate(-45%,-50%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.scis g{transition:transform .07s;transform-box:view-box;transform-origin:28px 20px}
+.scis .b1{transform:rotate(-10deg)}.scis .b2{transform:rotate(10deg)}
+.scis.cl .b1,.scis.cl .b2{transform:none}
+/* scratch */
+.lid canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;transition:opacity .8s}
+/* untie */
+.deco svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rib{stroke:var(--b);stroke-linecap:butt;fill:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ribh{stroke:var(--bl);stroke-linecap:butt;fill:none;opacity:.55}
+.loop{fill:var(--b);stroke:var(--c);stroke-width:.05;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.knot{fill:var(--b);stroke:rgba(0,0,0,.35)}
+.tail{stroke:var(--b);fill:none;stroke-linecap:round}
+.bead{fill:var(--bl);stroke:var(--c);stroke-width:1.5}
+.hit{fill:transparent;pointer-events:all;cursor:grab;touch-action:none}
+.fade{transition:opacity .5s,transform .8s ease-in}
+.pc.awake:not(.go) .bead.b2{animation:pulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+/* seal */
+.wax{position:absolute;left:50%;top:50%;border-radius:46% 54% 50% 49%/52% 47% 53% 48%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--wax) 55%,#fff),var(--wax) 45%,color-mix(in srgb,var(--wax) 55%,#000));box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.13);display:grid;place-items:center;color:rgba(0,0,0,.3);font-weight:900;cursor:pointer}
+.wax svg path{fill:none;stroke:rgba(0,0,0,.6);stroke-width:.9;stroke-linecap:round;opacity:0}
+.wax svg path.hn{opacity:1;stroke:rgba(0,0,0,.38);stroke-width:2.4;filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+.wax.s1 .c1,.wax.s2 .c1,.wax.s2 .c2,.wax.s3 path{opacity:1}
+.wax.hit2{animation:wob .25s}
+@keyframes wob{30%{transform:scale(.88) rotate(-6deg)}70%{transform:scale(1.05) rotate(4deg)}}
+.wax.piece{pointer-events:none;transition:transform .9s cubic-bezier(.2,.6,.4,1),opacity .9s}
+/* twist */
+/* twist: a silver ornament disc with a carnelian, like Kazakh jewellery */
+.knob2{position:absolute;left:50%;top:50%;border-radius:50%;background:repeating-conic-gradient(#8a6116 0 5deg,#f6dc8e 5deg 10deg);box-shadow:0 0 0 2px rgba(60,35,5,.45),0 6px 8px rgba(0,0,0,.55);cursor:grab}
+.knob2 .cap{position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff6d6,#e2b452 45%,#94681a);box-shadow:inset 0 0 0 2px rgba(255,240,200,.5),inset 0 -3px 5px rgba(0,0,0,.25);display:grid;place-items:center;color:#5a3a08;font-weight:900;font-family:Montserrat;text-shadow:0 1px 0 rgba(255,240,200,.7)}
+.knob2 .cap::before{content:'';position:absolute;inset:9%;border-radius:50%;border:1.5px dotted rgba(90,58,8,.55)}
+.knob2 .gem{position:absolute;left:50%;top:9%;width:16%;aspect-ratio:1;margin-left:-8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb08a,#c2361d 55%,#5e1408);box-shadow:0 0 0 1.5px #b9c0c7,0 1px 2px rgba(0,0,0,.5)}
+.ring{pointer-events:none}
+.ring circle{fill:none;stroke-width:3;stroke-linecap:round}
+.ring .bg{stroke:rgba(0,0,0,.2)}.ring .fg{stroke:#f0c35a}
+/* zip: brass zipper */
+.ztr{position:absolute;left:4%;width:92%;top:72%;height:max(5px,6cqh);margin-top:calc(max(5px,6cqh) / -2);background:repeating-linear-gradient(90deg,#f6dc8e 0 3px,#8a6a22 3px 4px,transparent 4px 6px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.ztr.cl{clip-path:inset(0 0 0 var(--p,0%))}
+.ztr.up{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transform:translateY(-3px)}
+.ztr.dn{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transform:translateY(3px)}
+.zgap{position:absolute;left:4%;top:72%;width:0;height:max(5px,6cqh);transform:translateY(-50%);border-radius:50%;background:radial-gradient(ellipse,#ffe7a8,#1a0e06 70%)}
+.zpull{position:absolute;left:4%;top:72%;width:max(12px,9cqw);height:max(10px,10cqh);transform:translate(-50%,-50%);border-radius:4px;background:linear-gradient(180deg,#fff1bf,#c9962f 55%,#7a5612);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.zpull::after{content:'';position:absolute;left:30%;top:80%;width:40%;height:180%;border-radius:4px;background:linear-gradient(90deg,#b8862a,#fff1bf,#9c7420);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+/* slide */
+.groove{position:absolute;right:6cqw;top:50%;width:max(8px,6cqw);height:max(24px,42cqh);transform:translateY(-50%);border-radius:999px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.15));box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.25)}
+
+/* ---------- menu ---------- */
+#menuBtn{position:fixed;top:max(6px,env(safe-area-inset-top));right:6px;z-index:15;width:30px;height:30px;border-radius:50%;background:rgba(20,11,5,.6);box-shadow:inset 0 0 0 1px rgba(240,217,164,.25);color:#f3e3c0;font-size:16px;font-weight:800;opacity:.35;transition:opacity .2s}
+#menuBtn:hover,#menuBtn.on{opacity:1}
+body.clean #menuBtn{opacity:0;pointer-events:none}
+#menu{position:fixed;top:calc(max(6px,env(safe-area-inset-top)) + 38px);right:14px;z-index:16;display:none;flex-direction:column;gap:4px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);min-width:180px}
+#menu.show{display:flex}
+#menu button{padding:9px 12px;border-radius:10px;text-align:left;font-weight:600;font-size:14px;color:var(--ink)}
+#menu button:hover{background:#f3efe6}
+#menu button.off{opacity:.45}
+.test-badge{display:none;font:700 10px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--teal);padding:5px 10px;border-radius:999px;text-align:center}
+body.test .test-badge{display:block}
+
+/* ---------- card, settings, journal ---------- */
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(10,6,3,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.show{opacity:1;pointer-events:auto}
+.btn{padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;background:#fff;box-shadow:0 0 0 1px rgba(42,29,20,.15);color:var(--ink)}
+.btn.main{background:var(--ink);color:#fff;box-shadow:none}
+.btn.ok{background:var(--teal);color:#fff;box-shadow:none}
+.btn.danger{color:var(--red)}
+.panel{width:min(580px,100%);max-height:88vh;overflow:auto;background:#fffaf2;border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4);user-select:text;-webkit-user-select:text;color:var(--ink)}
+.panel h2{font:900 26px Montserrat;margin-bottom:4px}
+.panel p.sub{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:10px}
+.panel code{background:rgba(42,29,20,.07);padding:1px 5px;border-radius:5px}
+.panel label{display:block;font:700 11px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.panel label.check{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font:500 14px Inter;color:var(--ink);cursor:pointer}
+.panel label.check input{width:18px;height:18px;accent-color:var(--teal)}
+.panel textarea,.panel input[type=date]{width:100%;border:1px solid rgba(42,29,20,.15);border-radius:12px;padding:10px 12px;font:14px/1.55 Inter;background:#fff;outline:none}
+.panel textarea{height:260px;resize:vertical}
+.count{font-size:12px;color:var(--muted);margin-top:6px}.count.ok{color:var(--teal)}.count.bad{color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.small{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+.jrow{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#fff;margin-top:8px}
+.jrow .n{font:900 20px Montserrat;min-width:30px;text-align:center;color:var(--red)}
+.jrow .t{flex:1;font-size:14px;line-height:1.4}
+.jrow.sealed{opacity:.55}.jrow.sealed .n{color:var(--muted)}
+.jrow.done .t{text-decoration:line-through}
+.jrow .ckb{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px rgba(42,29,20,.2);font-weight:800}
+.jrow.done .ckb{background:var(--teal);color:#fff;box-shadow:none}
+/* ---------- first visit: write your 25 skills to get in ---------- */
+#gate{z-index:45;background:radial-gradient(ellipse at 50% 30%,rgba(40,22,10,.9),rgba(10,5,2,.97))}
+#gate .panel{max-height:92vh}
+.g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.g-top .btn{padding:7px 12px;font-size:13px;flex:none}
+#gList{list-style:none;counter-reset:g;display:grid;gap:6px;margin-top:6px}
+#gList li{counter-increment:g;display:flex;align-items:center;gap:8px}
+#gList li::before{content:counter(g);flex:none;width:26px;text-align:right;font:800 13px Montserrat;color:var(--muted)}
+#gList li.ok::before{content:'✓';color:var(--teal)}
+#gList input{flex:1;min-width:0;border:1px solid rgba(42,29,20,.15);border-radius:10px;padding:9px 11px;font:14px Inter;background:#fff;outline:none}
+#gList input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.15)}
+#gList input::placeholder{color:#c2b6a6}
+.g-go{position:sticky;bottom:-22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px -22px -22px;padding:14px 22px;background:#fffaf2;border-top:1px solid rgba(42,29,20,.08)}
+.g-go .count{margin:0;font-size:13px}
+.g-go .btn:disabled{opacity:.4;cursor:not-allowed}
+body.gating #menuBtn,body.gating #menu{display:none}
+#toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,30px);opacity:0;background:rgba(255,250,240,.96);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;max-width:90vw;text-align:center;transition:all .3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="board"></div>
+<div id="sheen"></div>
+<div id="film"></div>
+<canvas id="snow"></canvas>
+<div id="lights"></div>
+<div id="hud"><div id="dots"></div><div id="cd"></div></div>
+<button id="menuBtn" aria-label="menu">⋯</button>
+<div id="menu">
+  <button id="bLang"></button>
+  <button id="bJournal">📜 <span data-i18n="journal"></span></button>
+  <button id="bSound">🔔</button>
+  <button id="bClean">🎬 H</button>
+  <button id="bSettings">⚙️</button>
+  <span class="test-badge" data-i18n="testBadge"></span>
+</div>
+
+<div class="modal" id="card">
+  <div class="cardwrap">
+    <div id="flip"><div id="bigCard"></div><div id="cardBack"></div></div>
+    <div class="c-act"><button class="btn ok" id="doneBtn"></button><button class="btn" id="closeCard" data-i18n="close"></button></div>
+  </div>
+</div>
+
+<div class="modal" id="gate">
+  <div class="panel">
+    <div class="g-top"><h2 data-i18n="gTitle"></h2><button class="btn" id="gLang"></button></div>
+    <p class="sub" data-i18n="gSub"></p>
+    <ol id="gList"></ol>
+    <label for="gStart" data-i18n="setStart"></label>
+    <input type="date" id="gStart">
+    <div class="g-go"><span class="count" id="gCount"></span><button class="btn main" id="gGo" data-i18n="gGo" disabled></button></div>
+  </div>
+</div>
+
+<div class="modal" id="settings">
+  <div class="panel">
+    <h2 data-i18n="setTitle"></h2>
+    <p class="sub" data-i18n="setSub"></p>
+    <label for="taskInput" data-i18n="setSkills"></label>
+    <textarea id="taskInput" spellcheck="false"></textarea>
+    <div class="count" id="taskCount"></div>
+    <label for="startInput" data-i18n="setStart"></label>
+    <input type="date" id="startInput">
+    <label class="check"><input type="checkbox" id="testInput"><span data-i18n="setTest"></span></label>
+    <div class="row">
+      <button class="btn main" id="saveSettings" data-i18n="save"></button>
+      <button class="btn" id="reshuffle" data-i18n="reshuffle"></button>
+      <button class="btn danger" id="resetProg" data-i18n="reset"></button>
+      <button class="btn" id="closeSettings" data-i18n="close"></button>
+    </div>
+    <p class="small" data-i18n="setHelp"></p>
+  </div>
+</div>
+
+<div class="modal" id="journal">
+  <div class="panel">
+    <h2 data-i18n="jTitle"></h2>
+    <p class="sub" data-i18n="jSub"></p>
+    <div id="jList"></div>
+    <div class="row"><button class="btn" id="closeJournal" data-i18n="close"></button></div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   1. YOUR 25 SKILLS. Write each one as "қазақша | English".
+      You can also edit them on the site in ⋯ → ⚙️.
+   ========================================================= */
+const DEFAULT_TASKS = [
+  'Үш допты жонглёрлеуді үйрен | Learn to juggle three balls',
+  '5 тілде «Сәлем, қалайсың?» деп айт | Say "Hello, how are you?" in 5 languages',
+  'Қарындашпен шынайы көз сал | Draw a realistic eye with a pencil',
+  '30 секундтық карта фокусын үйрен | Learn a 30-second card trick',
+  'Бұрын пісірмеген тағамды пісір | Cook a dish you have never made before',
+  'Домбырада бір күйдің басын үйрен | Learn the opening of a küi on the dombyra',
+  'Атыңды Морзе әліпбиімен тықылдат | Tap your name in Morse code',
+  'Оригамиден тырна жаса | Fold an origami crane',
+  '«Қара жорға» биін үйрен | Learn the Qara Zhorga dance',
+  '4 жолдық өлең жазып, оқып бер | Write and perform a 4-line poem',
+  'Саусақпен ысқыруды үйрен | Learn to whistle with your fingers',
+  'Пи санының алғашқы 20 цифрын жатта | Memorize the first 20 digits of pi',
+  'Тек телефонмен кәсіби фото түсір | Take a pro-looking photo with only your phone',
+  'Асық ату ойынын үйрен | Learn to play asyq atu (knucklebones)',
+  '60 секунд планка жаса | Hold a perfect 60-second plank',
+  '3 пайдалы түйін байлауды үйрен | Learn to tie 3 useful knots',
+  'Әліпбиді каллиграфиямен жаз | Write the alphabet in calligraphy',
+  'Бауырсақ пісір | Make baursaq from scratch',
+  'Тиынды жоғалту фокусын үйрен | Learn a magic coin vanish',
+  'Есте сақтау сарайын құрып, 10 затты жатта | Build a memory palace and memorize 10 items',
+  'Битбокстың қарапайым ырғағын үйрен | Beatbox a basic beat',
+  'Қошқар мүйіз өрнегін сал | Draw the qoshqar müiz ornament',
+  'Ымдау тілінде атыңды көрсет | Sign your name in sign language',
+  'Шайды қазақша дұрыс құюды үйрен | Learn to pour tea the Kazakh way',
+  'Жаңа жылдық тілек видеосын түсір | Record a New Year wishes video',
+];
+
+/* =========================================================
+   2. LANGUAGES
+   ========================================================= */
+const I18N = {
+  kk: {
+    docTitle: 'Жаңа күн · Жаңа дағды', langBtn: '🌐 ҚАЗ → EN', journal: 'Күнделік', testBadge: 'Тест режимі',
+    deny: t => `🔒 Әлі ерте! Ашылуына ${t} қалды`,
+    scratchTxt: 'ҚЫРЫП АШ', stampDone: 'ҮЙРЕНІЛДІ', cardDay: 'КҮН', learn: '✓ Үйрендім', learned: '✓ Үйренілді!', close: 'Жабу',
+    setTitle: '25 дағдың', setSub: 'Әр жолға бір дағды. Екі тілде жазу үшін: <code>қазақша | English</code>. Сайт оларды құпия ретпен жасырады.',
+    setSkills: 'Дағдылар', setStart: '1-күн ашылатын күн', setTest: 'Тест режимі: барлық күн қазір ашық (прогресс сақталмайды)',
+    save: 'Сақтау', reshuffle: '🎲 Араластыру', reset: 'Прогресті тазалау',
+    gTitle: 'Өз 25 дағдыңды жаз', gSub: 'Кіру үшін 25 дағды жаз — желтоқсанның 1–25 күндеріне, күніне біреуден. Олар қораптарға құпия ретпен жасырылады, сондықтан әр күн тосын сый болады. Бүкіл тізімді бірінші жолға бірден қоюға болады.',
+    gGo: 'Кіру →', gNeed: n => `Тағы ${n} дағды жаз`, gReady: '✓ 25 дағды дайын',
+    setHelp: '<b>Сақтау</b> құпия ретті өзгертпейді. <b>Араластыру</b> бөліктердің пішінін, орнын, ашылу тәсілін және дағдылардың ретін жаңадан таңдап, бәрін қайта жабады. Түсіру кезінде ⋯ батырмасын жасыру үшін <code>H</code> бас.',
+    count: n => `${n} / 25 дағды`, countMore: ', тек алғашқы 25-і алынады', need: n => `25 дағды керек. Қазір ${n}.`, saved: '✓ Сақталды',
+    confShuffle: 'Бәрін араластырамыз ба? Барлығы қайта жабылады.', confReset: 'Бәрін жауып, прогресті тазалаймыз ба?',
+    jTitle: 'Дағды күнделігі', jSub: 'Ашылған күндер. Үйренгеніңді ✓ белгіле.', jWaiting: 'Ашылуын күтіп тұр…', jSealed: dt => `${dt} ашылады`,
+    short: (d, h, m) => d > 0 ? `${d} күн ${h} сағ` : h > 0 ? `${h} сағ ${m} мин` : `${m} мин`, locale: 'kk-KZ',
+    prog: (o, d) => `ашылды<br>${d} үйренілді`,
+    hToday: (n, how) => `Бүгін <b>${n}-күн</b> · ${how}`, hDone: n => `Бүгінгі <b>${n}-күн</b> ашылды · ертең жаңасы келеді`,
+    hSoon: t => `1-күн <b>${t}</b> кейін ашылады`, hEnd: 'Барлық 25 дағды ашылды! Жарайсың 🎉', hTest: 'Тест режимі · кез келген бөлікті ашып көр',
+    next: t => `Келесі сыйлыққа дейін ${t}`, allOpen: 'Барлық сыйлық ашық ✨', dd: d => `${d} күн`,
+    goldStamp: 'Алтын күн', goldToast: '✨ Алтын күн! Сирек тосын сый',
+    how: {
+      stocking: 'шұлықты ұстап, карта түскенше екі жаққа сілке', stStocking: 'Қаттырақ сілке — карта түсуі керек',
+      suitcase: 'екі жез ілгекті басып аш, сосын қақпақты көтер', stLatch: 'Алдымен екі ілгекті де аш',
+      zip: 'сыдырманы шетімен айналдыра тарт, сосын қақпағын кітаптай аш', scratch: 'алтын қабатты саусағыңмен қырып таста', slide: 'қораптың сыртын жанына қарай итеріп сырғыт', tin: 'қақпақты бұрап босат, сосын көтеріп бір жаққа қой', cracker: 'крекердің бір ұшынан ұстап, жарылғанша қатты тарт, сосын жартыларын бір жаққа қой', stCracker: 'Қаттырақ тарт — крекер жарылуы керек',
+      lock: 'құлыпқа тегтегі нөмірді тер (мысалы 018), құлыпты алып таста, сосын қақпақты көтер', env: 'конверттің қақпағын аш, сосын картаны суырып ал',
+      stZip: 'Алдымен сыдырманы айналдыра толық аш', stZipClose: 'Алдымен қақпағын жап', stEnv: 'Алдымен конверттің қақпағын аш', stEnvCard: 'Алдымен картаны конвертке сал', stLock: 'Құлып жабық — тегтегі нөмірді тер', stLockOff: 'Құлыпты ілгектен алып таста',
+      rib: 'садақты тартып шеш, лентаны сырғытып ал, сосын қақпақты көтеріп бір жаққа қой', seal: 'балауыз мөрді басып сындыр, жіпті сырғытып ал, сосын қақпақты көтер', tape: 'скотчты аршып ал, сосын қақпақты көтеріп бір жаққа қой',
+      stRib: 'Лента әлі байлаулы — садақты тартып шеш', stSeal: 'Балауыз мөр жіпті әлі ұстап тұр — мөрді бас', stSlide: 'Алдымен лентаны қақпақтан сырғытып ал', stTape: 'Скотч қақпақты әлі ұстап тұр — оны аршып ал',
+      door: 'есікті жанына қарай тарт', flap: 'қақпақты жоғары көтер', drawer: 'тартпаны төмен тарт', slide: 'панельді жанына жылжыт',
+      tear: 'жолақты солдан оңға жырт', cut: 'қайшымен үзік сызықты кес', scratch: 'алтын қабатты қырып таста', untie: 'жіптің ұшын тартып, түйінді шеш',
+      seal: 'мөрді 3 рет бас', twist: 'күміс тұтқаны айналдыр', zip: 'сыдырманы оңға тарт',
+    },
+  },
+  en: {
+    docTitle: 'New Day · New Skill', langBtn: '🌐 EN → ҚАЗ', journal: 'Journal', testBadge: 'Test mode',
+    deny: t => `🔒 Too early! It opens in ${t}`,
+    scratchTxt: 'SCRATCH', stampDone: 'LEARNED', cardDay: 'DAY', learn: '✓ I learned it', learned: '✓ Learned!', close: 'Close',
+    setTitle: 'Your 25 skills', setSub: 'One skill per line. For both languages write: <code>қазақша | English</code>. The site hides them in a secret random order.',
+    setSkills: 'Skills', setStart: 'Day 1 opens on', setTest: 'Test mode: every day is open now (progress is not saved)',
+    save: 'Save', reshuffle: '🎲 Reshuffle', reset: 'Reset progress',
+    gTitle: 'Write your own 25 skills', gSub: 'To get in, write 25 skills you will learn — one for each day, December 1–25. They get hidden in the boxes in a secret order, so every day is a surprise. You can paste a whole list into the first line.',
+    gGo: 'Enter →', gNeed: n => `Write ${n} more`, gReady: '✓ All 25 ready',
+    setHelp: '<b>Save</b> keeps the secret order. <b>Reshuffle</b> picks new shapes, spots, opening styles and a new secret order, and closes everything again. Press <code>H</code> to hide the ⋯ button while filming.',
+    count: n => `${n} / 25 skills`, countMore: ', only the first 25 will be used', need: n => `You need 25 skills. You have ${n} so far.`, saved: '✓ Saved',
+    confShuffle: 'Shuffle everything? Everything closes again.', confReset: 'Close everything and clear your progress?',
+    jTitle: 'Skill journal', jSub: 'Every day you\'ve opened. Tap ✓ when you\'ve learned it.', jWaiting: 'Waiting to be opened…', jSealed: dt => `Opens ${dt}`,
+    short: (d, h, m) => d > 0 ? `${d} day${d > 1 ? 's' : ''} ${h}h` : h > 0 ? `${h}h ${m}m` : `${m} min`, locale: 'en-GB',
+    prog: (o, d) => `opened<br>${d} learned`,
+    hToday: (n, how) => `Today is <b>day ${n}</b> · ${how}`, hDone: n => `<b>Day ${n}</b> is open · a new one comes tomorrow`,
+    hSoon: t => `Day 1 opens in <b>${t}</b>`, hEnd: 'All 25 skills are open! Well done 🎉', hTest: 'Test mode · try opening any piece',
+    next: t => `Next box in ${t}`, allOpen: 'Every box is open ✨', dd: d => `${d}d`,
+    goldStamp: 'Golden day', goldToast: '✨ A golden day! A rare surprise',
+    how: {
+      stocking: 'grab the stocking and shake it side to side until the card falls out', stStocking: 'Shake it harder — the card has to fall out',
+      suitcase: 'tap both brass latches open, then lift the lid', stLatch: 'Open both latches first',
+      zip: 'pull the zip all the way round the edge, then open the cover like a book', scratch: 'scratch the gold foil off with your finger', slide: 'push the box sleeve to the side', tin: 'twist the lid to unscrew it, then lift it off', cracker: 'grab one end of the cracker and pull hard until it snaps, then move the halves aside', stCracker: 'Pull harder — the cracker has to snap',
+      lock: 'dial the number on the tag (like 018), take the lock off, then lift the lid', env: 'open the envelope flap, then pull the card out',
+      stZip: 'Unzip it all the way round first', stZipClose: 'Close the cover first', stEnv: 'Open the flap first', stEnvCard: 'Put the card back first', stLock: 'The lock is shut — dial the number from the tag', stLockOff: 'Take the lock off the clasp',
+      rib: 'pull the bow to untie it, slide the ribbon off, then lift the lid and put it aside', seal: 'tap the wax seal to crack it, slide the cord off, then lift the lid', tape: 'peel off the tape, then lift the lid and put it aside',
+      stRib: 'The ribbon is still tied — pull the bow to untie it', stSeal: 'The wax seal still holds the cord — tap it', stSlide: 'Slide the ribbon off the lid first', stTape: 'The tape still holds the lid — peel it off',
+      door: 'swing the door open sideways', flap: 'lift the flap up', drawer: 'pull the drawer down', slide: 'slide the panel to the side',
+      tear: 'tear the strip from left to right', cut: 'cut along the dotted line', scratch: 'scratch off the gold foil', untie: 'pull the cord to untie the bow',
+      seal: 'tap the wax seal 3 times', twist: 'twist the silver knob around', zip: 'pull the zip to the right',
+    },
+  },
+};
+
+/* =========================================================
+   3. STATE
+   ========================================================= */
+const KEY = 'jana-dagdy-v4';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const range = n => [...Array(n).keys()];
+const svgUrl = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const NOISE = svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(#n)' opacity='.13'/></svg>`);
+const HORN = 'M24 38V26M24 26c0-9-9-12-13-7.5-2.9 3.4.3 8 4 6 2.5-1.4 1.1-4.8-1.1-3.6M24 26c0-9 9-12 13-7.5 2.9 3.4-.3 8-4 6-2.5-1.4-1.1-4.8 1.1-3.6M19 38h10';
+const ornTile = col => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='48' height='48'><g fill='none' stroke='${col}' stroke-width='2.6' stroke-linecap='round'><path d='${HORN}'/><path d='M0 4L4 0M44 0l4 4M0 44l4 4M44 48l4-4'/></g><path d='M24 6l3 3-3 3-3-3z' fill='${col}'/></svg>`);
+document.documentElement.style.setProperty('--noise', NOISE);
+// 11 ways to open, spread over 25 days
+const POOL = ['door', 'door', 'door', 'flap', 'flap', 'drawer', 'drawer', 'drawer', 'tear', 'tear', 'tear', 'cut', 'cut', 'scratch', 'scratch', 'untie', 'untie', 'untie', 'seal', 'seal', 'twist', 'twist', 'door', 'drawer', 'slide'];
+function freshLayout(s) {
+  s.mech = shuffle(POOL).map(m => ({ m, pal: Math.floor(Math.random() * 11) }));
+  s.taskFor = shuffle(range(25)); s.seed = Math.floor(Math.random() * 1e9); s.opened = {}; s.done = {}; s.obj = {};
+  return s;
+}
+function loadState() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.tasks && s.tasks.length === 25 && s.mech && s.seed) return s; } catch (e) {}
+  let base = { tasks: DEFAULT_TASKS.slice(), start: `${new Date().getFullYear()}-12-01`, test: true, lang: 'kk' };
+  for (const k of ['jana-dagdy-v3', 'kiiz-ui-advent-v2']) {
+    try { const o = JSON.parse(localStorage.getItem(k)); if (o && o.tasks && o.tasks.length === 25) { base = { tasks: o.tasks, start: o.start || base.start, test: o.test ?? true, lang: o.lang || 'kk' }; break; } } catch (e) {}
+  }
+  return freshLayout(base);
+}
+let state = loadState();
+const TEST = !!state.test || new URLSearchParams(location.search).has('test');
+if (TEST) document.body.classList.add('test');
+const persisted = { opened: { ...state.opened }, done: { ...state.done }, obj: JSON.parse(JSON.stringify(state.obj || {})) };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(TEST ? { ...state, ...persisted } : state)); } catch (e) {} };
+save();
+let LANG = state.lang === 'en' ? 'en' : 'kk';
+const T = (k, ...a) => { const v = I18N[LANG][k] ?? I18N.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const taskText = day => { const [a, b] = (state.tasks[state.taskFor[day - 1]] || '').split('|').map(s => s.trim()); return LANG === 'en' ? (b || a) : a; };
+const startDate = () => { const [y, m, d] = state.start.split('-').map(Number); return new Date(y, m - 1, d); };
+const unlockTime = day => { const s = startDate(); return new Date(s.getFullYear(), s.getMonth(), s.getDate() + day - 1); };
+const isUnlocked = day => TEST || Date.now() >= unlockTime(day).getTime();
+const currentDay = () => { const n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - startDate()) / 864e5) + 1; };
+const fmtShort = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return T('short', Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60)); };
+const stOf = d => state.opened[d] ? 'open' : isUnlocked(d) ? 'awake' : 'locked';
+// ?today=7 pretends it is day 7 (handy for previewing today's glow before December)
+const PARAMS = new URLSearchParams(location.search);
+const todayNum = () => +PARAMS.get('today') || currentDay();
+// 2 or 3 secret golden days, picked from the layout's seed (never day 25, which is special anyway)
+const GOLDEN = (() => { const r = mulberry(state.seed + 4242), n = r() < .5 ? 2 : 3, s = new Set(); while (s.size < n) s.add(1 + Math.floor(r() * 24)); return s; })();
+
+/* =========================================================
+   4. HELPERS, SOUND, CONFETTI
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function anim(ms, fn) { return new Promise(res => { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / ms); fn(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); }); }
+const throttle = (fn, ms) => { let t = 0; return (...a) => { const n = performance.now(); if (n - t > ms) { t = n; fn(...a); } }; };
+const el = (tag, cls, parent, htmlStr) => { const e = document.createElement(tag); if (cls) e.className = cls; if (htmlStr != null) e.innerHTML = htmlStr; if (parent) parent.appendChild(e); return e; };
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let toastT; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+const audio = {
+  ctx: null, on: true,
+  init() { if (this.ctx) { this.ctx.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ctx = new C(); this.out = this.ctx.createGain(); this.out.gain.value = .6; this.out.connect(this.ctx.destination); },
+  ok() { return this.ctx && this.on; },
+  noise(dur, type, f, q, vol, f2, at = 0) {
+    if (!this.ok()) return; const c = this.ctx, t = c.currentTime + at, b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; fl.type = type; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); fl.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); s.connect(fl); fl.connect(g); g.connect(this.out); s.start(t);
+  },
+  tone(f, dur, vol, type = 'sine', f2, at = 0) {
+    if (!this.ok()) return; const c = this.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + dur + .05);
+  },
+  bell(f, at = 0, vol = .12) { this.tone(f, 1.4, vol, 'sine', null, at); this.tone(f * 2.76, .6, vol * .25, 'sine', null, at); },
+  // paper: lots of tiny crackles, the way real paper crinkles
+  crinkle(n = 7, spread = .14, vol = .26) { for (let i = 0; i < n; i++) { const R = Math.random(); this.noise(.006 + R * .022, R < .3 ? 'bandpass' : 'highpass', 2200 + Math.random() * 5200, .7 + Math.random() * 2.5, vol * (.35 + Math.random() * .65), null, Math.random() * spread); } },
+  tear() { this.crinkle(5, .06, .38); this.noise(.05 + Math.random() * .06, 'bandpass', 1500 + Math.random() * 2000, 1, .3); },
+  jingle() { for (let i = 0; i < 5; i++) this.tone(2600 + Math.random() * 2200, .22, .045, 'sine', null, Math.random() * .08); this.noise(.06, 'highpass', 6500, 1, .1); },
+  latch() { this.tone(2300, .03, .12, 'square', 1100); this.noise(.04, 'bandpass', 3200, 3, .35); this.tone(160, .08, .2, 'sine', 90, .02); },
+  whoosh() { this.noise(.5, 'bandpass', 280, 1.1, .22, 2600); this.crinkle(4, .25, .12); },
+  // "ta-da": a short pick-up note, then a bright chord with a sparkle on top
+  tada() {
+    this.tone(784, .13, .16, 'triangle'); this.tone(1568, .1, .04, 'sine');
+    for (const f of [1047, 1319, 1568]) { this.tone(f, 1.1, .1, 'triangle', null, .15); this.tone(f * 2, .8, .03, 'sine', null, .15); }
+    [2093, 2637, 3136, 4186].forEach((f, i) => this.bell(f, .3 + i * .06, .035));
+  },
+  golden() { [1047, 1319, 1568, 2093, 2637, 3136, 4186].forEach((f, i) => this.bell(f, i * .055, .09)); this.noise(1.3, 'highpass', 7000, 1, .05); setTimeout(() => this.tada(), 420); },
+  snip() { this.noise(.025, 'highpass', 3500, 1, .5); this.tone(2600, .025, .06, 'square'); },
+  slide() { this.noise(.18, 'lowpass', 400, 1, .3, 1100); },
+  creak() { this.noise(.35, 'bandpass', 420 + Math.random() * 200, 14, .45, 900); },
+  thunk() { this.tone(120, .16, .45, 'sine', 55); this.noise(.06, 'lowpass', 500, 1, .35); },
+  zip() { this.noise(.035, 'bandpass', 2600 + Math.random() * 1600, 5, .35); },
+  click() { this.tone(1900, .02, .14, 'square', 900); },
+  crack() { this.noise(.09, 'bandpass', 900, 2, .7); this.tone(170, .14, .35, 'sine', 70); },
+  pop() { this.tone(900, .1, .4, 'sine', 180); },
+  put() { this.noise(.07, 'lowpass', 520, 1, .3); this.tone(95, .09, .16, 'sine', 60); },
+  peel() { this.noise(.05 + Math.random() * .04, 'highpass', 2200 + Math.random() * 1500, 1, .14); this.crinkle(2, .03, .1); },
+  rustle() { this.crinkle(8, .16, .24); this.noise(.16, 'bandpass', 1900, .6, .06); },
+  scratch() { this.noise(.05, 'highpass', 4500, 1, .18); },
+  reveal() { [784, 988, 1175, 1568].forEach((f, i) => this.bell(f, i * .07)); },
+  deny() { this.tone(220, .15, .25, 'triangle', 180); this.tone(170, .22, .25, 'triangle', 140, .13); },
+};
+
+const fx = $('fx'), fxc = fx.getContext('2d'); let parts = [], fxOn = false;
+function fxSize() { fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; }
+fxSize(); addEventListener('resize', fxSize);
+function confetti(x, y, n = 100, pal) {
+  const cols = pal === 'gold' ? ['#f6dc8e', '#e2b54a', '#fff3c4', '#c29331', '#ffffff', '#b8892f', '#ffe9a8'] : ['#a3292a', '#e8b74a', '#1e6660', '#f0d9a4', '#25386b', '#ffffff', '#c98a2a', '#b9c0c8', '#7fb7d9', '#0d7a55'];
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 9; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[i % cols.length], life: 1 }); }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop() {
+  const d = devicePixelRatio; fxc.setTransform(d, 0, 0, d, 0, 0); fxc.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 40);
+  for (const p of parts) { p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .007; fxc.save(); fxc.translate(p.x, p.y); fxc.rotate(p.r); fxc.globalAlpha = Math.min(1, p.life * 2); fxc.fillStyle = p.c; fxc.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); fxc.restore(); }
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; fxc.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* =========================================================
+   5. RANDOM LAYOUT: 25 pieces of different shapes grown on a hidden grid
+   ========================================================= */
+function genLayout(aw, ah) {
+  const land = aw >= ah * .9, cols = land ? 12 : 6, rows = land ? 8 : 11, n = cols * rows, N = 25;
+  const rnd = mulberry(state.seed + (land ? 1 : 2)), xy = c => [c % cols, Math.floor(c / cols)];
+  // cut the board into 25 rectangles, like a chest of drawers: each cut splits the
+  // rectangle across its longer side and shares the remaining pieces by area
+  const owner = new Array(n).fill(-1), regions = [], pw = aw / cols, ph = ah / rows;
+  const split = (x, y, w, h, k) => {
+    if (k === 1) { const cells = []; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { owner[yy * cols + xx] = regions.length; cells.push(yy * cols + xx); } regions.push(cells); return; }
+    let vert = w * pw > h * ph; if (rnd() < .18) vert = !vert;
+    if ((vert ? w : h) < 2) vert = !vert;
+    const L = vert ? w : h, O = vert ? h : w;
+    let k1 = clamp(Math.round(k * (.35 + rnd() * .3)), 1, k - 1);
+    const p = clamp(Math.round(L * k1 / k + (rnd() - .5) * .9), 1, L - 1);
+    k1 = clamp(k1, Math.max(1, k - (L - p) * O), Math.min(k - 1, p * O));
+    if (vert) { split(x, y, p, h, k1); split(x + p, y, w - p, h, k - k1); }
+    else { split(x, y, w, p, k1); split(x, y + p, w, h - p, k - k1); }
+  };
+  // day 25 gets its own 3×3 block, carved out first so it is clearly the biggest gift in the crate;
+  // the strip it sits in and the rest of the board share the other 24 gifts by area
+  const B = 3, sy = rnd() < .5 ? 0 : rows - B, sx = Math.floor(rnd() * (cols - B + 1)), rest = n - B * B;
+  const aL = sx * B, aR = (cols - sx - B) * B, fit = (a, k) => a ? clamp(k, 1, a) : 0;
+  const kL = fit(aL, Math.round((N - 1) * aL / rest)), kR = fit(aR, Math.round((N - 1) * aR / rest)), kRest = N - 1 - kL - kR;
+  const block = (x, y, w, h) => { const cells = []; for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { owner[yy * cols + xx] = regions.length; cells.push(yy * cols + xx); } regions.push(cells); };
+  if (kL) split(0, sy, sx, B, kL);
+  const big = regions.length; block(sx, sy, B, B);
+  if (kR) split(sx + B, sy, cols - sx - B, B, kR);
+  split(0, sy ? 0 : B, cols, rows - B, kRest);
+  const nb = c => { const [x, y] = xy(c), o = []; if (x > 0) o.push(c - 1); if (x < cols - 1) o.push(c + 1); if (y > 0) o.push(c - cols); if (y < rows - 1) o.push(c + cols); return o; };
+  const bbox = cells => { let x0 = 99, y0 = 99, x1 = -1, y1 = -1; for (const c of cells) { const [x, y] = xy(c); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return { x0, y0, x1, y1 }; };
+  const day = range(N).map(i => i + 1); for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [day[i], day[j]] = [day[j], day[i]]; }
+  const rect = regions.map(cells => {
+    const s = new Set(cells), b = bbox(cells); let best = null, ba = -1;
+    for (let y0 = b.y0; y0 <= b.y1; y0++) for (let x0 = b.x0; x0 <= b.x1; x0++) for (let y1 = y0; y1 <= b.y1; y1++) for (let x1 = x0; x1 <= b.x1; x1++) {
+      let ok = true; for (let y = y0; y <= y1 && ok; y++) for (let x = x0; x <= x1; x++) if (!s.has(y * cols + x)) { ok = false; break; }
+      if (!ok) break; const a = (x1 - x0 + 1) * (y1 - y0 + 1); if (a > ba) { ba = a; best = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; }
+    }
+    return best;
+  });
+  const was = day.indexOf(25); [day[big], day[was]] = [day[was], day[big]];
+  // which pieces touch, so neighbours never get the same felt colour
+  const adj = regions.map(() => new Set());
+  for (let c = 0; c < n; c++) for (const k of nb(c)) if (owner[k] !== owner[c]) adj[owner[c]].add(owner[k]);
+  const col = [], crnd = mulberry(state.seed + 7);
+  regions.forEach((_, r) => {
+    if (day[r] === 25) { col[r] = GRAND; return; }
+    const used = new Set([...adj[r]].map(k => col[k]).filter(v => v != null)), want = (state.mech[day[r] - 1].pal * 5 + day[r]) % NPAL;
+    const free = range(NPAL).filter(k => !used.has(k));
+    col[r] = free.includes(want) ? want : free.length ? free[Math.floor(crnd() * free.length)] : want;
+  });
+  return { cols, rows, regions, day, rect, col };
+}
+
+/* =========================================================
+   6. MATERIALS: each opening style has its own surface
+   ========================================================= */
+
+/* =========================================================
+   6b. THE PAINTING: one hand-painted picture across the whole box front
+   ========================================================= */
+const DPR = () => Math.min(2, devicePixelRatio || 1);
+function mkCanvas(w, h) { const d = DPR(), cv = document.createElement('canvas'); cv.width = Math.round(w * d); cv.height = Math.round(h * d); const g = cv.getContext('2d'); g.scale(d, d); g.lineCap = 'round'; g.lineJoin = 'round'; return [cv, g]; }
+function brush(g, x, y, w, h, n, light, dark, r) {
+  for (let i = 0; i < n; i++) {
+    const px = x + r() * w, py = y + r() * h, l = 15 + r() * 60, a = (r() - .5) * .4;
+    g.strokeStyle = r() < .5 ? `rgba(255,255,255,${light * (.4 + r() * .6)})` : `rgba(0,0,15,${dark * (.4 + r() * .6)})`; g.lineWidth = 1 + r() * 3.5;
+    g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + l / 2, py + (r() - .5) * 6, px + l * Math.cos(a), py + l * Math.sin(a)); g.stroke();
+  }
+}
+const star5 = (g, x, y, s, c) => { g.fillStyle = c; g.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? s * .45 : s, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } g.closePath(); g.fill(); };
+// paper grain: a small noise tile laid over everything
+const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), im = x.createImageData(128, 128);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 100 + Math.random() * 155; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c; })();
+const grain = (g, w, h, a) => { g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, w, h); g.restore(); };
+function snowflake(g, x, y, s, col, a0) {
+  g.save(); g.translate(x, y); g.rotate(a0); g.strokeStyle = col; g.lineWidth = Math.max(1, s * .09); g.lineCap = 'round';
+  for (let k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -s); g.moveTo(0, -s * .55); g.lineTo(-s * .22, -s * .75); g.moveTo(0, -s * .55); g.lineTo(s * .22, -s * .75); g.stroke(); }
+  g.restore();
+}
+const grid = (w, h, step, fn, stagger = true) => { for (let y = -step, row = 0; y < h + step; y += step, row++) for (let x = -step + (stagger && row % 2 ? step / 2 : 0); x < w + step; x += step) fn(x, y, row); };
+// the wrapping papers, each with the ribbon colour that suits it
+const RIB = {
+  red: ['#a8142a', '#e04a5e', '#5e0614'], gold: ['#c29331', '#f6dc8a', '#6e4f10'], white: ['#e4e4e6', '#ffffff', '#9da2aa'],
+  green: ['#1c6a44', '#46a272', '#0a3520'], navy: ['#21376a', '#4865a3', '#0d1a36'], twine: ['#c5a272', '#ead3a8', '#80623c'],
+  silver: ['#aeb4bc', '#f4f6f8', '#5e656e'], ice: ['#6fa9cf', '#d4ecfa', '#2f5f82'], emerald: ['#0d7a55', '#45d29e', '#04392a'],
+};
+const PAPERS = [
+  { id: 'redSnow', rib: 'gold', draw(g, w, h, r) { g.fillStyle = '#ad1428'; g.fillRect(0, 0, w, h); grid(w, h, 46, (x, y) => snowflake(g, x + r() * 6, y + r() * 6, 9 + r() * 4, 'rgba(255,255,255,.92)', r() * 1)); } },
+  { id: 'kraft', rib: 'twine', draw(g, w, h, r) { g.fillStyle = '#b4875a'; g.fillRect(0, 0, w, h); for (let i = 0; i < w * h / 60; i++) { g.strokeStyle = r() < .5 ? 'rgba(255,235,200,.12)' : 'rgba(70,40,15,.1)'; g.lineWidth = .6 + r(); const x = r() * w, y = r() * h, a = r() * 6.28, l = 3 + r() * 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } } },
+  { id: 'tartan', rib: 'gold', draw(g, w, h) { g.fillStyle = '#1d5236'; g.fillRect(0, 0, w, h);
+      const bands = [[0, 16, 'rgba(150,20,38,.6)'], [26, 8, 'rgba(15,25,55,.55)'], [40, 2, 'rgba(240,200,90,.7)'], [48, 4, 'rgba(15,25,55,.45)']];
+      for (let o = 0; o < Math.max(w, h) + 56; o += 56) for (const [d, bw, c] of bands) { g.fillStyle = c; g.fillRect(o + d, 0, bw, h); g.fillRect(0, o + d, w, bw); }
+      g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 1; for (let k = -h; k < w; k += 3) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); } } },
+  { id: 'navyDots', rib: 'white', draw(g, w, h) { g.fillStyle = '#1b2a4d'; g.fillRect(0, 0, w, h); grid(w, h, 22, (x, y) => { const d = g.createRadialGradient(x - 1, y - 1, .3, x, y, 3.6); d.addColorStop(0, '#fff4c4'); d.addColorStop(.5, '#d4a537'); d.addColorStop(1, '#7c5a14'); g.fillStyle = d; g.beginPath(); g.arc(x, y, 3.4, 0, 7); g.fill(); }); } },
+  { id: 'candy', rib: 'green', draw(g, w, h) { g.fillStyle = '#f6f1e7'; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 4); const L = w + h;
+      for (let x = -L; x < L; x += 28) { g.fillStyle = '#c3132c'; g.fillRect(x, -L, 10, 2 * L); g.fillStyle = '#1e6b45'; g.fillRect(x + 15, -L, 3, 2 * L); } g.restore(); } },
+  { id: 'gold', rib: 'red', draw(g, w, h, r) { const m = g.createLinearGradient(0, 0, w, h); [['#8e6416', 0], ['#f3d07a', .22], ['#b98a2c', .42], ['#fff0b8', .55], ['#a77a22', .75], ['#e6c162', 1]].forEach(([c, k]) => m.addColorStop(k, c)); g.fillStyle = m; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < w * h / 900; i++) { const x = r() * w, y = r() * h, s = 6 + r() * 18; g.fillStyle = r() < .5 ? 'rgba(255,250,220,.13)' : 'rgba(80,50,0,.12)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + s, y + r() * s * .6); g.lineTo(x + r() * s * .5, y + s); g.closePath(); g.fill(); } } },
+  { id: 'gingham', rib: 'green', draw(g, w, h) { g.fillStyle = '#fbf6ee'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(190,24,44,.42)'; for (let x = 0; x < w; x += 24) g.fillRect(x, 0, 12, h); for (let y = 0; y < h; y += 24) g.fillRect(0, y, w, 12); } },
+  { id: 'greenStars', rib: 'red', draw(g, w, h, r) { g.fillStyle = '#0f4a34'; g.fillRect(0, 0, w, h); grid(w, h, 34, (x, y) => star5(g, x + r() * 5, y + r() * 5, 4 + r() * 2, '#d9b04a')); } },
+  { id: 'trees', rib: 'green', draw(g, w, h, r) { g.fillStyle = '#efe5d2'; g.fillRect(0, 0, w, h);
+      grid(w, h, 44, (x, y) => { g.fillStyle = '#b5192f'; for (let k = 0; k < 3; k++) { const ww = 13 - k * 3.5, yy = y + 6 - k * 6; g.beginPath(); g.moveTo(x - ww / 2, yy); g.lineTo(x + ww / 2, yy); g.lineTo(x, yy - 9); g.closePath(); g.fill(); } g.fillStyle = '#6b3e1f'; g.fillRect(x - 1.3, y + 6, 2.6, 4); }); } },
+  { id: 'burgundy', rib: 'gold', draw(g, w, h) { g.fillStyle = '#5a1122'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(222,180,80,.55)'; for (let x = 4; x < w; x += 16) g.fillRect(x, 0, 1.2, h); } },
+  { id: 'iceSnow', rib: 'navy', draw(g, w, h, r) { const m = g.createLinearGradient(0, 0, 0, h); m.addColorStop(0, '#b4d2e3'); m.addColorStop(1, '#8fb5cc'); g.fillStyle = m; g.fillRect(0, 0, w, h);
+      grid(w, h, 30, (x, y) => snowflake(g, x + r() * 6, y + r() * 6, 5 + r() * 4, 'rgba(255,255,255,.85)', r())); for (let i = 0; i < w * h / 500; i++) { g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(r() * w, r() * h, .6 + r() * 1.2, 0, 7); g.fill(); } } },
+  // metallic silver foil with little stars
+  { id: 'silver', rib: 'red', draw(g, w, h, r) { const m = g.createLinearGradient(0, 0, w, h); [['#8d939b', 0], ['#e9edf1', .22], ['#a9afb7', .42], ['#ffffff', .55], ['#9aa0a8', .78], ['#d5d9de', 1]].forEach(([c, k]) => m.addColorStop(k, c)); g.fillStyle = m; g.fillRect(0, 0, w, h);
+      grid(w, h, 30, (x, y) => star5(g, x + r() * 4, y + r() * 4, 2.5 + r() * 2, r() < .5 ? 'rgba(255,255,255,.9)' : 'rgba(70,85,110,.35)')); } },
+  // snow-white paper with silver snowflakes and glitter
+  { id: 'snowWhite', rib: 'ice', draw(g, w, h, r) { g.fillStyle = '#f8f8f5'; g.fillRect(0, 0, w, h);
+      grid(w, h, 40, (x, y) => snowflake(g, x + r() * 6, y + r() * 6, 7 + r() * 4, 'rgba(140,158,182,.6)', r()));
+      for (let i = 0; i < w * h / 300; i++) { g.fillStyle = r() < .5 ? 'rgba(170,190,215,.7)' : 'rgba(210,180,100,.6)'; g.fillRect(r() * w, r() * h, 1 + r(), 1 + r()); } } },
+  // deep emerald with a fine gold and white diamond pattern
+  { id: 'emerald', rib: 'silver', draw(g, w, h) { const m = g.createLinearGradient(0, 0, w, h); m.addColorStop(0, '#0f7d58'); m.addColorStop(1, '#075238'); g.fillStyle = m; g.fillRect(0, 0, w, h);
+      g.lineWidth = 1; for (let k = -h; k < w + h; k += 18) { g.strokeStyle = 'rgba(232,200,110,.5)'; g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(k, h); g.lineTo(k + h, 0); g.stroke(); }
+      grid(w, h, 18, (x, y) => { g.fillStyle = 'rgba(255,240,190,.75)'; g.beginPath(); g.arc(x, y, 1.1, 0, 7); g.fill(); }, false); } },
+  // pale sky blue with soft white stripes
+  { id: 'sky', rib: 'white', draw(g, w, h, r) { g.fillStyle = '#a8d2ee'; g.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 30) { g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(x, 0, 12, h); g.fillStyle = 'rgba(160,175,195,.55)'; g.fillRect(x + 15, 0, 1.5, h); }
+      grid(w, h, 36, (x, y) => snowflake(g, x + r() * 5, y + r() * 5, 4 + r() * 2, 'rgba(255,255,255,.95)', r())); } },
+  // day 25 only: deep red with gold qoshqar müiz ornament and glitter
+  { id: 'grand', rib: 'gold', draw(g, w, h, r) { const m = g.createRadialGradient(w * .35, h * .3, 0, w * .5, h * .5, Math.hypot(w, h) * .7); m.addColorStop(0, '#a01c30'); m.addColorStop(.6, '#6a0c1c'); m.addColorStop(1, '#3a0510'); g.fillStyle = m; g.fillRect(0, 0, w, h);
+      const horn = new Path2D(HORN); g.strokeStyle = 'rgba(232,192,98,.7)'; g.lineWidth = 2.6; g.lineCap = 'round';
+      grid(w, h, 54, (x, y) => { g.save(); g.translate(x - 24 * .7, y - 28 * .7); g.scale(.7, .7); g.stroke(horn); g.restore(); g.fillStyle = 'rgba(232,192,98,.8)'; g.beginPath(); g.moveTo(x + 27, y - 4); g.lineTo(x + 31, y); g.lineTo(x + 27, y + 4); g.lineTo(x + 23, y); g.fill(); });
+      for (let i = 0; i < w * h / 220; i++) { g.fillStyle = `rgba(255,${220 + r() * 35 | 0},${130 + r() * 90 | 0},${.3 + r() * .6})`; g.fillRect(r() * w, r() * h, 1 + r() * 1.4, 1 + r() * 1.4); }
+      g.strokeStyle = '#e2b54a'; g.lineWidth = 3; g.strokeRect(6, 6, w - 12, h - 12); g.lineWidth = 1; g.strokeRect(12, 12, w - 24, h - 24); } },
+];
+const GRAND = PAPERS.length - 1, NPAL = PAPERS.length - 1;
+const PALS = PAPERS.map(p => { const [b, bl, bd] = RIB[p.rib]; return { a: b, b, c: bd, bl, wax: p.rib === 'red' ? '#7a1515' : '#9c1c1c' }; });
+// satin ribbon band from (x1,y1) to (x2,y2)
+function band(g, x1, y1, x2, y2, bw, [b, l, d]) {
+  const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+  g.save(); g.translate(x1, y1); g.rotate(a); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 4; g.shadowOffsetY = 2;
+  const gr = g.createLinearGradient(0, -bw / 2, 0, bw / 2); gr.addColorStop(0, d); gr.addColorStop(.18, b); gr.addColorStop(.42, l); gr.addColorStop(.55, b); gr.addColorStop(.85, b); gr.addColorStop(1, d);
+  g.fillStyle = gr; g.fillRect(0, -bw / 2, L, bw); g.shadowColor = 'transparent';
+  g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = .7; g.beginPath(); g.moveTo(0, -bw / 2 + 1.5); g.lineTo(L, -bw / 2 + 1.5); g.moveTo(0, bw / 2 - 1.5); g.lineTo(L, bw / 2 - 1.5); g.stroke();
+  g.restore();
+}
+function twine(g, x1, y1, x2, y2, [b, l, d]) {
+  for (const off of [-2.2, 2.2]) { g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 2; g.shadowOffsetY = 1; g.strokeStyle = d; g.lineWidth = 2.6; g.beginPath(); g.moveTo(x1 + off, y1 + off); g.lineTo(x2 + off, y2 + off); g.stroke(); g.restore();
+    g.save(); g.strokeStyle = l; g.lineWidth = 1.2; g.setLineDash([2.2, 2.2]); g.beginPath(); g.moveTo(x1 + off, y1 + off); g.lineTo(x2 + off, y2 + off); g.stroke(); g.restore(); }
+}
+// a satin bow: shaded loops (four on big gifts), a knot, two tails with V-cut ends
+function bow(g, x, y, s, [b, l, d], full) {
+  const loop = (dir, sc, rot, shade) => {
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
+    const lg = g.createLinearGradient(0, -s * .7, 0, s * .3); lg.addColorStop(0, shade ? b : l); lg.addColorStop(.45, b); lg.addColorStop(1, d);
+    g.fillStyle = lg; g.beginPath(); g.moveTo(0, 0);
+    g.bezierCurveTo(dir * s * .3, -s * .8, dir * s * 1.25, -s * .62, dir * s * 1.05, -s * .05);
+    g.bezierCurveTo(dir * s * .95, s * .32, dir * s * .35, s * .2, 0, 0); g.fill();
+    if (shade) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fill(); }
+    else { // the hollow inside of the loop, and the lip of satin in front of it
+      const hx = dir * s * .74, hy = -s * .28, hg = g.createRadialGradient(hx, hy, 0, hx, hy, s * .3); hg.addColorStop(0, 'rgba(0,0,0,.6)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = hg; g.beginPath(); g.ellipse(hx, hy, s * .27, s * .14, dir * -.45, 0, 7); g.fill();
+      g.save(); g.globalAlpha = .7; g.strokeStyle = l; g.lineWidth = s * .045; g.beginPath(); g.ellipse(hx, hy + s * .03, s * .28, s * .15, dir * -.45, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); g.restore();
+    }
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = s * .07; g.beginPath(); g.moveTo(dir * s * .15, -s * .05); g.quadraticCurveTo(dir * s * .55, -s * .38, dir * s * .85, -s * .12); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.38)'; g.lineWidth = s * .05; g.beginPath(); g.moveTo(dir * s * .3, -s * .45); g.quadraticCurveTo(dir * s * .7, -s * .6, dir * s * .98, -s * .35); g.stroke();
+    g.restore();
+  };
+  g.save(); g.shadowColor = 'rgba(0,0,0,.42)'; g.shadowBlur = s * .25; g.shadowOffsetY = s * .1;
+  for (const dir of [-1, 1]) {
+    const tg = g.createLinearGradient(x, y, x + dir * s * .6, y + s * 1.1); tg.addColorStop(0, d); tg.addColorStop(.35, b); tg.addColorStop(.7, l); tg.addColorStop(1, b);
+    g.fillStyle = tg; g.beginPath(); g.moveTo(x - s * .1, y); g.bezierCurveTo(x + dir * s * .2, y + s * .4, x + dir * s * .45, y + s * .7, x + dir * s * .58, y + s * 1.08);
+    g.lineTo(x + dir * s * .4, y + s * .94); g.lineTo(x + dir * s * .3, y + s * 1.14); g.bezierCurveTo(x + dir * s * .2, y + s * .7, x + dir * s * .1, y + s * .35, x + s * .1 * dir, y + s * .05); g.closePath(); g.fill();
+  }
+  if (full) { loop(-1, .82, .55, true); loop(1, .82, -.55, true); }
+  loop(-1, 1, 0); loop(1, 1, 0);
+  g.restore();
+  const kg = g.createLinearGradient(x, y - s * .2, x, y + s * .2); kg.addColorStop(0, l); kg.addColorStop(.5, b); kg.addColorStop(1, d);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 3; g.fillStyle = kg; g.beginPath(); g.roundRect(x - s * .2, y - s * .19, s * .4, s * .38, s * .1); g.fill(); g.restore();
+  g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x - s * .08, y - s * .17); g.lineTo(x - s * .05, y + s * .17); g.moveTo(x + s * .06, y - s * .16); g.lineTo(x + s * .09, y + s * .15); g.stroke();
+}
+// little real things people tuck under the ribbon
+const shadowed = (g, fn, blur = 4, oy = 2) => { g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = blur; g.shadowOffsetY = oy; fn(); g.restore(); };
+function hollyLeaf(g, x, y, L, a) {
+  g.save(); g.translate(x, y); g.rotate(a); const W = L * .36;
+  const lg = g.createLinearGradient(0, -W, 0, W); lg.addColorStop(0, '#3f8a4d'); lg.addColorStop(1, '#14452a'); g.fillStyle = lg; g.beginPath(); g.moveTo(0, 0);
+  const n = 4; for (let k = 1; k <= n; k++) { const t = k / n, px = L * t, w = W * Math.sin(Math.PI * t); g.quadraticCurveTo(px - L / n * .6, -w * .55, px - L / n * .25, -w * 1.05); g.lineTo(px, -w * .7 * (k < n ? 1 : 0)); }
+  for (let k = n - 1; k >= 0; k--) { const t = k / n, px = L * t, w = W * Math.sin(Math.PI * (t + .5 / n)); g.quadraticCurveTo(px + L / n * .6, w * .55, px + L / n * .25, w * 1.05); g.lineTo(px, w * .6 * (k > 0 ? 1 : 0)); }
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(190,230,170,.55)'; g.lineWidth = Math.max(.7, L * .025); g.beginPath(); g.moveTo(L * .05, 0); g.lineTo(L * .92, 0); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.ellipse(L * .45, -W * .3, L * .2, W * .15, 0, 0, 7); g.fill();
+  g.restore();
+}
+function berry(g, x, y, r) { const bg = g.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); bg.addColorStop(0, '#ff7a6e'); bg.addColorStop(.4, '#c8161d'); bg.addColorStop(1, '#5c0508'); g.fillStyle = bg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(x - r * .35, y - r * .38, r * .2, 0, 7); g.fill(); g.fillStyle = '#2a1306'; g.beginPath(); g.arc(x + r * .25, y + r * .3, r * .12, 0, 7); g.fill(); }
+function holly(g, x, y, s) { shadowed(g, () => { hollyLeaf(g, x, y, s * 1.4, 2.5); hollyLeaf(g, x, y, s * 1.3, .5); hollyLeaf(g, x, y, s * 1.1, 1.6); }); shadowed(g, () => { berry(g, x - s * .15, y - s * .1, s * .2); berry(g, x + s * .15, y - s * .05, s * .19); berry(g, x, y + s * .16, s * .2); }, 3, 1.5); }
+function pine(g, x, y, L, a, r) {
+  g.save(); g.translate(x, y); g.rotate(a); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 3; g.shadowOffsetY = 2;
+  g.strokeStyle = '#5a3b1e'; g.lineWidth = Math.max(1.2, L * .035); g.beginPath(); g.moveTo(0, 0); g.lineTo(L, 0); g.stroke(); g.shadowColor = 'transparent';
+  for (let t = .04; t < 1; t += .028) { const px = L * t, nl = L * .2 * (1 - t * .45); for (const side of [-1, 1]) { const aa = side * (.6 + r() * .35); g.strokeStyle = r() < .5 ? '#1f5233' : '#2f6e44'; g.lineWidth = Math.max(.8, L * .018); g.beginPath(); g.moveTo(px, 0); g.lineTo(px + Math.cos(aa) * nl * .55, Math.sin(aa) * nl); g.stroke(); } }
+  g.restore();
+}
+function orangeSlice(g, x, y, R) {
+  shadowed(g, () => { g.fillStyle = '#a8501a'; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); });
+  const og = g.createRadialGradient(x, y, R * .1, x, y, R * .88); og.addColorStop(0, '#f8cf7c'); og.addColorStop(1, '#e07e28'); g.fillStyle = og; g.beginPath(); g.arc(x, y, R * .86, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,240,205,.85)'; g.lineWidth = Math.max(.8, R * .06); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; g.beginPath(); g.moveTo(x + Math.cos(a) * R * .12, y + Math.sin(a) * R * .12); g.lineTo(x + Math.cos(a) * R * .8, y + Math.sin(a) * R * .8); g.stroke(); }
+  g.strokeStyle = 'rgba(255,240,205,.6)'; g.beginPath(); g.arc(x, y, R * .86, 0, 7); g.stroke();
+}
+function cinnamon(g, x, y, L, a) {
+  g.save(); g.translate(x, y); g.rotate(a); const w = L * .16;
+  shadowed(g, () => { const cg = g.createLinearGradient(0, -w / 2, 0, w / 2); cg.addColorStop(0, '#a5673a'); cg.addColorStop(.4, '#7b4521'); cg.addColorStop(1, '#4a250e'); g.fillStyle = cg; g.beginPath(); g.roundRect(0, -w / 2, L, w, w * .3); g.fill(); });
+  g.strokeStyle = 'rgba(40,18,5,.5)'; g.lineWidth = .8; g.beginPath(); g.moveTo(2, -w * .1); g.lineTo(L - 2, -w * .1); g.stroke();
+  g.fillStyle = '#5a2f12'; g.beginPath(); g.ellipse(L, 0, w * .22, w * .5, 0, 0, 7); g.fill(); g.strokeStyle = '#b97a45'; g.beginPath(); g.ellipse(L, 0, w * .1, w * .28, 0, 0, 7); g.stroke();
+  g.restore();
+}
+function bell(g, x, y, R) {
+  g.strokeStyle = '#8a6416'; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y - R * 1.05, R * .25, 0, 7); g.stroke();
+  shadowed(g, () => { const bg = g.createRadialGradient(x - R * .35, y - R * .4, R * .05, x, y, R); bg.addColorStop(0, '#fff6cf'); bg.addColorStop(.35, '#e6b94a'); bg.addColorStop(1, '#6e4a0c'); g.fillStyle = bg; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); });
+  g.strokeStyle = '#3d2a06'; g.lineWidth = Math.max(1, R * .14); g.beginPath(); g.moveTo(x - R * .55, y + R * .25); g.lineTo(x + R * .55, y + R * .25); g.stroke(); g.fillStyle = '#3d2a06'; g.beginPath(); g.arc(x, y + R * .45, R * .14, 0, 7); g.fill();
+}
+function curls(g, x, y, s, [b, l, d], r) {
+  for (let k = 0; k < 3; k++) {
+    const a = .6 + k * .55 + r() * .3, L = s * (1.6 + r() * .9), R = s * .16;
+    const pts = []; for (let t = 0; t <= 1; t += .01) { const tw = t * 13; pts.push([x + Math.cos(a) * L * t + Math.cos(tw) * R * (1 - t * .4), y + Math.sin(a) * L * t + Math.sin(tw) * R * .55]); }
+    for (const [col, wdt] of [[d, 2.6], [b, 2], [l, .7]]) { g.save(); if (col === d) { g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 2; g.shadowOffsetY = 1.5; } g.strokeStyle = col; g.lineWidth = wdt; g.beginPath(); pts.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke(); g.restore(); }
+  }
+}
+function tape(g, x, y, w, h, a) {
+  g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(-w / 2, -h / 2);
+  for (let k = 0; k <= 6; k++) g.lineTo(-w / 2 + (k % 2 ? 1.5 : 0), -h / 2 + h * k / 6); g.lineTo(w / 2, h / 2);
+  for (let k = 6; k >= 0; k--) g.lineTo(w / 2 - (k % 2 ? 1.5 : 0), -h / 2 + h * k / 6); g.closePath();
+  g.fillStyle = 'rgba(250,250,245,.2)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = .7; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(-w / 2 + 2, -h * .2, w - 4, h * .12); g.restore();
+}
+function string(g, x1, y1, x2, y2) {
+  const sag = Math.min(40, Math.hypot(x2 - x1, y2 - y1) * .25);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 2; g.shadowOffsetY = 1.5; g.strokeStyle = '#efe5cf'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x1, y1);
+  g.bezierCurveTo(x1 + (x2 - x1) * .3, y1 + sag, x1 + (x2 - x1) * .7, y2 + sag * .6, x2, y2); g.stroke(); g.restore();
+}
+// one wrapped gift lid
+const GIFT = {};
+function paintGift(w, h, pi, style, seed, lx, ly, LW, LH, day, anchor, plain) {
+  const key = [Math.round(w), Math.round(h), pi, style, seed, Math.round(lx), Math.round(ly), DPR(), day].join(); if (GIFT[key]) return GIFT[key];
+  const [cv, g] = mkCanvas(w, h), r = mulberry(seed), P = PAPERS[pi], rib = RIB[P.rib], S = Math.min(w, h);
+  P.draw(g, w, h, r);
+  // soft wrinkles where the paper was pulled tight
+  for (let i = 0; i < 3 + Math.round(S / 90); i++) { const x = r() * w, y = r() * h, a = r() * 3.14, L = S * (.25 + r() * .5); g.save(); g.translate(x, y); g.rotate(a);
+    const wg = g.createLinearGradient(0, -3, 0, 3); wg.addColorStop(0, 'rgba(255,255,255,0)'); wg.addColorStop(.45, 'rgba(255,255,255,.12)'); wg.addColorStop(.55, 'rgba(0,0,0,.12)'); wg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = wg; g.fillRect(-L / 2, -3, L, 6); g.restore(); }
+  if (['gold', 'navyDots', 'burgundy', 'greenStars', 'silver', 'emerald', 'grand'].includes(P.id)) { const sg = g.createLinearGradient(0, 0, w, h); const k = .3 + r() * .3; sg.addColorStop(Math.max(0, k - .12), 'rgba(255,255,255,0)'); sg.addColorStop(k, 'rgba(255,255,255,.16)'); sg.addColorStop(Math.min(1, k + .12), 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(0, 0, w, h); }
+  // a piece of clear tape where the paper was folded
+  if (!plain && r() < .55) { const side = Math.floor(r() * 4), tl = clamp(S * .22, 16, 40), th = clamp(S * .09, 7, 14); if (side === 0) tape(g, w * (.2 + r() * .6), th * .3, tl, th, r() * .2 - .1); else if (side === 1) tape(g, w * (.2 + r() * .6), h - th * .3, tl, th, r() * .2 - .1); else if (side === 2) tape(g, th * .3, h * (.3 + r() * .5), th, tl, r() * .2 - .1); else tape(g, w - th * .3, h * (.3 + r() * .5), th, tl, r() * .2 - .1); }
+  const bw = clamp(S * .12, 7, 18), bs = clamp(S * .2, 13, 40), full = S > 120; let B = null;
+  if (style === 'twine') { twine(g, w * .5, 0, w * .5, h, rib); twine(g, 0, h * .55, w, h * .55, rib); B = [w * .5, h * .55, bs * .8]; }
+  else if (style === 'cross') { band(g, w / 2, 0, w / 2, h, bw, rib); band(g, 0, h / 2, w, h / 2, bw, rib); B = [w / 2, h / 2, bs]; }
+  else if (style === 'vert') { band(g, w * .62, 0, w * .62, h, bw, rib); B = [w * .62, Math.min(h * .32, h - bs * 1.3), bs]; }
+  else if (style === 'horiz') { band(g, 0, h * .42, w, h * .42, bw, rib); B = [w * .62, h * .42, bs]; }
+  else if (style === 'corner') { const k = S * .42; band(g, w - k - bw, -bw, w + bw, k + bw, bw, rib); B = [w - k * .5, k * .5, bs * .9]; }
+  // what is tucked under the ribbon
+  const extra = P.id === 'kraft' ? 'kraft' : ['holly', 'bell', 'curl', 'pine', 'none', 'holly', 'curl'][(day * 7 + 2) % 7];
+  if (B) {
+    const [x, y, s] = B;
+    if (extra === 'kraft') { pine(g, x - s * .2, y + s * .1, s * 2.6, -2.6, r); pine(g, x + s * .2, y + s * .1, s * 2.2, -.5, r); cinnamon(g, x - s * 1.1, y + s * .55, s * 1.6, -.15); cinnamon(g, x - s * 1.05, y + s * .8, s * 1.5, -.1); }
+    if (extra === 'pine') { pine(g, x, y, s * 2.4, -2.8, r); pine(g, x, y, s * 2, -.3, r); }
+    if (anchor && style !== 'none') string(g, anchor[0], anchor[1], x - s * .1, y);
+    bow(g, x, y, s, rib, full);
+    if (extra === 'kraft') orangeSlice(g, x + s * .75, y + s * .7, s * .55);
+    if (extra === 'holly') holly(g, x - s * .85, y + s * .55, s * .55);
+    if (extra === 'bell') bell(g, x + s * .05, y + s * .62, s * .26);
+    if (extra === 'curl') curls(g, x + s * .1, y + s * .1, s, rib, r);
+  } else if (anchor && style === 'none' && day) string(g, anchor[0], anchor[1], w / 2, h / 2);
+  // one lamp above the top-left of the crate lights every gift the same way
+  const lg = g.createLinearGradient(-lx, -ly, -lx + LW, -ly + LH); lg.addColorStop(0, 'rgba(255,246,225,.18)'); lg.addColorStop(.6, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(0,0,0,.22)');
+  g.fillStyle = lg; g.fillRect(0, 0, w, h);
+  // the paper rolls over the edges of the box
+  const e = clamp(S * .05, 3, 8);
+  [[0, 0, w, e, 0, 0, 0, e, .1], [0, h - e, w, e, 0, h, 0, h - e, .3], [0, 0, e, h, 0, 0, e, 0, .12], [w - e, 0, e, h, w, 0, w - e, 0, .26]].forEach(([x, y, ww, hh, x1, y1, x2, y2, a]) => {
+    const eg = g.createLinearGradient(x1, y1, x2, y2); eg.addColorStop(0, `rgba(0,0,0,${a})`); eg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = eg; g.fillRect(x, y, ww, hh); });
+  g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(1, 0, w - 2, 1);
+  grain(g, w, h, .1);
+  return (GIFT[key] = cv.toDataURL('image/jpeg', .92));
+}
+// just the wooden dividers between the gifts, on a dark backing
+function paintDividers(W, H, cells) {
+  const [cv, g] = mkCanvas(W, H); g.fillStyle = '#140904'; g.fillRect(0, 0, W, H);
+  for (const c of cells) {
+    g.strokeStyle = '#7d4f2b'; g.lineWidth = c.g * 2; g.strokeRect(c.x, c.y, c.w, c.h);
+    g.strokeStyle = 'rgba(255,215,160,.22)'; g.lineWidth = 1; g.strokeRect(c.x - c.g + .5, c.y - c.g + .5, c.w + c.g * 2 - 1, c.h + c.g * 2 - 1);
+    g.strokeStyle = 'rgba(20,8,2,.55)'; g.strokeRect(c.x - .5, c.y - .5, c.w + 1, c.h + 1);
+  }
+  grain(g, W, H, .1);
+  return cv;
+}
+// the crate: solid wood with real grain, a top face, brass corner brackets
+function paintBox(AW, AH, D, IN, INB, W, H, cells) {
+  const [cv, g] = mkCanvas(AW, AH + D), r = mulberry(state.seed + 11), y0 = D;
+  const woodGrain = (x, y, w, h, vertical) => {
+    for (let i = 0; i < (vertical ? w : h) / 2.2; i++) {
+      const o = r() * (vertical ? w : h), amp = 1 + r() * 3, f = .005 + r() * .02, ph = r() * 6;
+      g.strokeStyle = r() < .55 ? `rgba(40,18,5,${.06 + r() * .12})` : `rgba(255,215,160,${.03 + r() * .06})`; g.lineWidth = .5 + r() * 1.4; g.beginPath();
+      for (let t = 0; t <= (vertical ? h : w); t += 6) { const q = o + Math.sin(t * f + ph) * amp; vertical ? g.lineTo(x + q, y + t) : g.lineTo(x + t, y + q); }
+      g.stroke();
+    }
+  };
+  // top face
+  g.save(); g.beginPath(); g.moveTo(D * 1.1, 0); g.lineTo(AW - D * 1.1, 0); g.lineTo(AW, D + 1); g.lineTo(0, D + 1); g.closePath(); g.clip();
+  const tg = g.createLinearGradient(0, 0, 0, D); tg.addColorStop(0, '#a26d43'); tg.addColorStop(1, '#8a5733'); g.fillStyle = tg; g.fillRect(0, 0, AW, D + 1); woodGrain(0, 0, AW, D, false); grain(g, AW, D, .12); g.restore();
+  // front rails: horizontal grain on top and bottom, vertical on the sides
+  g.save(); g.beginPath(); g.roundRect(0, y0, AW, AH, [0, 0, 6, 6]); g.clip();
+  const fg = g.createLinearGradient(0, y0, 0, y0 + AH); fg.addColorStop(0, '#7a4a28'); fg.addColorStop(1, '#5e381c'); g.fillStyle = fg; g.fillRect(0, y0, AW, AH);
+  woodGrain(0, y0, AW, IN, false); woodGrain(0, y0 + AH - INB, AW, INB, false); woodGrain(0, y0 + IN, IN, AH - IN - INB, true); woodGrain(AW - IN, y0 + IN, IN, AH - IN - INB, true);
+  g.strokeStyle = 'rgba(30,12,2,.45)'; g.lineWidth = 1; g.beginPath();
+  g.moveTo(IN, y0 + IN); g.lineTo(IN, y0 + AH - INB); g.moveTo(AW - IN, y0 + IN); g.lineTo(AW - IN, y0 + AH - INB); g.stroke();
+  // plank seams with nails at the ends
+  g.lineWidth = 1;
+  for (const [y, hh] of [[y0, IN], [y0 + AH - INB, INB]]) {
+    for (let x = AW * (.18 + r() * .1); x < AW - 20; x += AW * (.22 + r() * .14)) {
+      g.strokeStyle = 'rgba(25,10,2,.65)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + hh); g.stroke(); g.strokeStyle = 'rgba(255,215,160,.15)'; g.beginPath(); g.moveTo(x + 1, y); g.lineTo(x + 1, y + hh); g.stroke();
+      for (const nx of [x - 7, x + 7]) { const ny = y + hh / 2, ng = g.createRadialGradient(nx - .8, ny - .8, .2, nx, ny, 2.6); ng.addColorStop(0, '#c9c2b5'); ng.addColorStop(.6, '#5a5047'); ng.addColorStop(1, '#2a1a0c'); g.fillStyle = ng; g.beginPath(); g.arc(nx, ny, 2.4, 0, 7); g.fill(); }
+    }
+  }
+  // stencilled stamp on the bottom rail, worn by the grain
+  if (INB > 18) {
+    const [st, sg] = mkCanvas(AW, INB); sg.font = `800 ${Math.min(INB * .5, 18)}px Montserrat, sans-serif`; sg.textAlign = 'center'; sg.textBaseline = 'middle';
+    if ('letterSpacing' in sg) sg.letterSpacing = '6px'; sg.fillStyle = 'rgba(24,10,2,.8)'; sg.fillText('ЖАҢА ЖЫЛ  ·  2027  ·  NEW YEAR', AW / 2, INB / 2 + 1);
+    sg.globalCompositeOperation = 'destination-out'; for (let k = 0; k < AW * INB / 10; k++) { sg.globalAlpha = r(); sg.fillRect(r() * AW, r() * INB, 1 + r() * 2, 1 + r() * 1.5); }
+    g.drawImage(st, 0, y0 + AH - INB, AW, INB);
+  }
+  grain(g, AW, AH + D, .1);
+  g.fillStyle = 'rgba(255,230,190,.18)'; g.fillRect(0, y0, AW, 1.5);
+  g.restore();
+  // the opening, with a bevel where the wood steps down
+  g.fillStyle = '#140904'; g.fillRect(IN - 2, y0 + IN - 2, W + 4, H + 4);
+  g.strokeStyle = 'rgba(255,220,170,.22)'; g.lineWidth = 1; g.strokeRect(IN - 2.5, y0 + IN - 2.5, W + 5, H + 5);
+  // wooden dividers between the compartments
+  if (cells) for (const c of cells) {
+    const x = IN + c.x, y = y0 + IN + c.y;
+    g.strokeStyle = '#7d4f2b'; g.lineWidth = c.g * 2; g.strokeRect(x, y, c.w, c.h);
+    g.strokeStyle = 'rgba(255,215,160,.22)'; g.lineWidth = 1; g.strokeRect(x - c.g + .5, y - c.g + .5, c.w + c.g * 2 - 1, c.h + c.g * 2 - 1);
+    g.strokeStyle = 'rgba(20,8,2,.55)'; g.strokeRect(x - .5, y - .5, c.w + 1, c.h + 1);
+  }
+  // wood-wool packing straw spilling over the inner edge
+  const straw = (x, y, dx, dy) => { const L = 8 + r() * 16; g.strokeStyle = r() < .5 ? 'rgba(222,190,130,.9)' : 'rgba(176,138,82,.9)'; g.lineWidth = .7 + r() * .6; g.beginPath(); g.moveTo(x, y);
+    g.bezierCurveTo(x + dx * L * .3 + (r() - .5) * 8, y + dy * L * .3 + (r() - .5) * 8, x + dx * L * .7 + (r() - .5) * 10, y + dy * L * .7 + (r() - .5) * 10, x + dx * L + (r() - .5) * 6, y + dy * L + (r() - .5) * 6); g.stroke(); };
+  g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 1.5; g.shadowOffsetY = 1;
+  for (let i = 0; i < 9 + (W + H) / 260; i++) for (let j = 0, t0 = r(), side = Math.floor(r() * 4); j < 9 + r() * 10; j++) {
+    const t = clamp(t0 + (r() - .5) * .05, 0, 1);
+    if (side === 0) straw(IN + t * W, y0 + IN, (r() - .5) * .8, -1); else if (side === 1) straw(IN + t * W, y0 + IN + H, (r() - .5) * .8, 1);
+    else if (side === 2) straw(IN, y0 + IN + t * H, -1, (r() - .5) * .8); else straw(IN + W, y0 + IN + t * H, 1, (r() - .5) * .8);
+  }
+  g.restore();
+  // brass corner brackets with screws
+  const k = clamp(IN * 1.5, 18, 46);
+  [[0, y0, 1, 1], [AW, y0, -1, 1], [0, y0 + AH, 1, -1], [AW, y0 + AH, -1, -1]].forEach(([x, y, sx, sy]) => {
+    g.save(); g.translate(x, y); g.scale(sx, sy); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3; g.shadowOffsetY = sy * 1.5;
+    const bg = g.createLinearGradient(0, 0, k, k); bg.addColorStop(0, '#f3d98c'); bg.addColorStop(.5, '#b8892f'); bg.addColorStop(1, '#7c5714');
+    g.fillStyle = bg; g.beginPath(); g.moveTo(0, 0); g.lineTo(k, 0); g.lineTo(k, k * .3); g.lineTo(k * .3, k * .3); g.lineTo(k * .3, k); g.lineTo(0, k); g.closePath(); g.fill(); g.shadowColor = 'transparent';
+    for (const [u, v] of [[k * .15, k * .15], [k * .7, k * .15], [k * .15, k * .7]]) { const sg = g.createRadialGradient(u - 1, v - 1, .3, u, v, k * .06); sg.addColorStop(0, '#fff2c2'); sg.addColorStop(1, '#6e4c10'); g.fillStyle = sg; g.beginPath(); g.arc(u, v, k * .055, 0, 7); g.fill(); g.strokeStyle = 'rgba(60,40,5,.7)'; g.lineWidth = .8; g.beginPath(); g.moveTo(u - k * .04, v); g.lineTo(u + k * .04, v); g.stroke(); }
+    g.restore();
+  });
+  return cv;
+}
+// crinkle-cut paper shreds filling every compartment
+const LINING = (() => {
+  const Z = 200, [cv, g] = mkCanvas(Z, Z), r = mulberry(9); g.fillStyle = '#9a7448'; g.fillRect(0, 0, Z, Z);
+  const cols = ['#d9b98a', '#c49a64', '#e2c79d', '#b3202c', '#d8b04a', '#c49a64', '#efe3c8', '#d9b98a'];
+  for (let i = 0; i < 300; i++) {
+    const c = cols[Math.floor(r() * cols.length)], x0 = r() * Z, y0 = r() * Z, a = r() * 6.28, L = 26 + r() * 40, deep = i < 150, pts = [];
+    for (let t = 0; t <= L; t += 3) { const s = (t / 3) % 2 ? 1.8 : -1.8; pts.push([x0 + Math.cos(a) * t - Math.sin(a) * s, y0 + Math.sin(a) * t + Math.cos(a) * s]); }
+    for (const ox of [-Z, 0, Z]) for (const oy of [-Z, 0, Z]) {
+      const line = (col, wd, dy) => { g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); pts.forEach(([x, y], k) => k ? g.lineTo(x + ox, y + oy + dy) : g.moveTo(x + ox, y + oy + dy)); g.stroke(); };
+      line('rgba(40,20,5,.5)', 2.8, 1); line(c, 2.2, 0); line('rgba(255,255,255,.35)', .7, -.6); if (deep) line('rgba(40,20,5,.35)', 2.2, 0);
+    }
+  }
+  grain(g, Z, Z, .08);
+  return `url(${cv.toDataURL()})`;
+})();
+document.documentElement.style.setProperty('--lining', LINING);
+document.documentElement.style.setProperty('--grain', `url(${GRAIN.toDataURL()})`);
+// the cards: seven kinds of real paper, each gift has its own
+const CARD_KINDS = ['kraft', 'post', 'letter', 'type', 'ticket', 'gilt', 'index'];
+const cardKind = day => CARD_KINDS[(day * 3 + (state.seed % 7)) % 7];
+const roman = n => [['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]].reduce((s, [r, v]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
+const STAMP = `<svg viewBox="0 0 40 48"><rect width="40" height="48" fill="#1f5a3a"/><rect x="2.5" y="2.5" width="35" height="43" fill="none" stroke="#e9d28f" stroke-width=".8"/><path d="M20 9l9 13h-5l7 10h-6l6 9H9l6-9H9l7-10h-5z" fill="#2f7a4f" stroke="#e9d28f" stroke-width=".6"/><path d="M20 5.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8L20 11.7l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#e9d28f"/><circle cx="16" cy="25" r="1.3" fill="#d23"/><circle cx="24" cy="30" r="1.3" fill="#d23"/><circle cx="18" cy="35" r="1.3" fill="#d23"/><text x="20" y="46" font-size="4" fill="#e9d28f" text-anchor="middle" font-family="Montserrat" font-weight="800">2027</text></svg>`;
+const PMARK = `<svg viewBox="0 0 60 60" fill="none" stroke="#2a3a7a" stroke-width="1.4"><circle cx="30" cy="30" r="19"/><circle cx="30" cy="30" r="15" stroke-width=".7"/><path d="M-2 26c8-4 12 4 20 0s12 4 20 0 12 4 20 0 12 4 20 0M-2 34c8-4 12 4 20 0s12 4 20 0 12 4 20 0 12 4 20 0" stroke-width="1.1"/><text x="30" y="33" font-size="6.5" fill="#2a3a7a" stroke="none" text-anchor="middle" font-family="PT Mono">XII·2026</text></svg>`;
+function cardHTML(day) {
+  const k = cardKind(day), L = T('cardDay'), n3 = String(day).padStart(3, '0');
+  const top = {
+    kraft: `<i class="hole"></i><div class="hd"><span class="lb">${L}</span><b class="dn">${day}</b></div>`,
+    post: `<i class="stamp">${STAMP}</i><i class="pmark">${PMARK}</i><div class="hd"><span class="lb">${L} ${day}</span></div>`,
+    letter: `<div class="hd"><span class="lb">${L}</span><b class="dn">${roman(day)}</b></div>`,
+    type: `<div class="hd"><span class="lb">${L} № ${n3}</span></div>`,
+    ticket: `<i class="stub"><b>№ ${n3}</b></i><div class="hd"><span class="lb">${L} ${day} · 2027</span></div>`,
+    gilt: `<div class="hd"><span class="lb">${L}</span><b class="dn">${day}</b></div>`,
+    index: `<div class="hd"><span class="lb">${L}</span><b class="dn">${day}</b></div>`,
+  }[k];
+  const foot = { letter: '<span>❦</span>', gilt: '<span>✦ ✦ ✦</span>', type: '<span></span><span>— 2027</span>', ticket: `<span>ADMIT ONE</span><span>${String(day * 7919 % 1e6).padStart(6, '0')}</span>`, kraft: '<span></span><span>✶</span>' }[k] || '';
+  const gold = GOLDEN.has(day);
+  return { cls: 'note s-' + k + (gold ? ' golden' : ''), html: `${top}<span class="nt"></span><div class="ft">${foot}</div>` + (gold ? '<i class="gmark"></i>' : '') + (state.done[day] ? `<i class="inkstamp">${T('stampDone')}</i>` : '') };
+}
+// stickers for the skill cards
+const STK = {
+  star: '<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="#ff6fb5" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.5" cy="9" r="1.1" fill="#fff" opacity=".8"/><circle cx="14" cy="13" r=".7" fill="#fff" opacity=".8"/></svg>',
+  blue: '<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.4l-6.2 3.4 1.3-6.9L2 9.1l7-.9z" fill="#3aa6ff" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8.5l2-.3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.6 4.6 0 0 1 12 7.2a4.6 4.6 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z" fill="#ff4d8d" stroke="#fff" stroke-width="1.8"/><ellipse cx="8" cy="9.5" rx="1.8" ry="1" fill="#fff" opacity=".7" transform="rotate(-30 8 9.5)"/></svg>',
+  spark: '<svg viewBox="0 0 24 24"><path d="M12 1c.8 7 4 10.2 11 11-7 .8-10.2 4-11 11-.8-7-4-10.2-11-11 7-.8 10.2-4 11-11z" fill="#8fd8ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  smile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd93b" stroke="#fff" stroke-width="1.8"/><circle cx="9" cy="10" r="1.3" fill="#3b2a00"/><circle cx="15" cy="10" r="1.3" fill="#3b2a00"/><path d="M8 14c2.2 2.6 5.8 2.6 8 0" stroke="#3b2a00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>',
+};
+const stkFor = day => { const k = Object.keys(STK); return [k[(day * 7) % k.length], k[(day * 3 + 2) % k.length]]; };
+
+/* =========================================================
+   7. OPENING A GIFT BY HAND
+   Every gift is held shut by something real: a tied ribbon, a cord fixed with a wax seal, or clear tape.
+   You undo it yourself, slide it off, then lift the lid and put it down wherever you like inside the crate.
+   Nothing disappears and nothing leaves the crate.
+   ========================================================= */
+let busy = false, topZ = 20, G = null, GIFTS = {};
+// press, drag, let go — tracked on the window so fast drags never lose the object
+function grab(node, h) {
+  node.addEventListener('pointerdown', e => {
+    if (e.button > 0 || busy) return;
+    if (h.start && h.start(e) === false) return;
+    e.preventDefault(); e.stopPropagation(); audio.init(); busy = true; $('menu').classList.remove('show');
+    const id = e.pointerId, sx = e.clientX, sy = e.clientY; let lx = sx, lt = performance.now(), vx = 0;
+    const mv = ev => { if (ev.pointerId !== id) return; const now = performance.now(); vx = vx * .7 + (ev.clientX - lx) / Math.max(8, now - lt) * .3; lx = ev.clientX; lt = now; h.move && h.move(ev.clientX - sx, ev.clientY - sy, vx); };
+    const up = ev => { if (ev.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); busy = false; if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5) lastDrag = Date.now(); h.end && h.end(ev.clientX - sx, ev.clientY - sy); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+}
+// a thing you can pick up: its home spot, where it has been moved to, and its tilt
+function mkObj(node, x, y, w, h, saved) {
+  const o = { node, x, y, w, h, dx: 0, dy: 0, r: 0, held: false };
+  Object.assign(node.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  if (saved) { o.dx = saved[0] * G.W; o.dy = saved[1] * G.H; o.r = saved[2] || 0; topZ = Math.max(topZ, saved[3] || 0); }
+  node.style.zIndex = saved && saved[3] || 20; keepInCrate(o); place(o); return o;
+}
+const place = o => { o.node.style.transform = `translate(${o.dx}px,${o.dy}px) rotate(${(o.base || 0) + o.r}deg)${o.held ? ' scale(1.04)' : ''}`; };
+function keepInCrate(o) {
+  const sw = o.base ? o.h : o.w, sh = o.base ? o.w : o.h, bx = o.x + (o.w - sw) / 2, by = o.y + (o.h - sh) / 2;
+  const L = G.X0 - bx, R = G.X1 - bx - sw, T = G.Y0 - by, B = G.Y1 - by - sh;
+  o.dx = clamp(o.dx, Math.min(L, R), Math.max(L, R)); o.dy = clamp(o.dy, Math.min(T, B), Math.max(T, B));
+}
+const lift = o => { o.held = true; o.node.classList.add('held'); o.node.style.zIndex = ++topZ; o.node.style.transition = 'none'; place(o); };
+const drop = o => { o.held = false; o.node.classList.remove('held'); o.node.style.transition = 'transform .34s cubic-bezier(.3,1.5,.5,1), box-shadow .3s'; place(o); audio.put(); };
+const follow = (o, d0, dx, dy, vx) => { o.dx = d0[0] + dx; o.dy = d0[1] + dy; o.r = clamp(o.r * .9 + vx * 2, -12, 12); keepInCrate(o); place(o); };
+// how much of b is covered by a
+const overlap = (a, b) => { const ax = a.x + a.dx, ay = a.y + a.dy, bx = b.x + (b.dx || 0), by = b.y + (b.dy || 0);
+  return Math.max(0, Math.min(ax + a.w, bx + b.w) - Math.max(ax, bx)) * Math.max(0, Math.min(ay + a.h, by + b.h) - Math.max(ay, by)) / (b.w * b.h); };
+const frac = o => [+(o.dx / G.W).toFixed(4), +(o.dy / G.H).toFixed(4), +o.r.toFixed(1), +o.node.style.zIndex || 20];
+const fastened = g => g.tied || (g.rib && overlap(g.rib, g.lid) > .3) || g.tapes.some(t => t.att) || (g.lk && g.lk.on) || (g.latches && g.latches.some(l => !l.open));
+const how = g => `${g.day} · ${I18N[LANG].how[g.fast]}`;
+function stuck(g) {
+  const H = I18N[LANG].how; let m = H.stTape, n = g.tapes.filter(t => t.att).map(t => t.node);
+  if (g.latches && g.latches.some(l => !l.open)) { m = H.stLatch; n = g.latches.filter(l => !l.open).map(l => l.node); }
+  else if (g.lk && g.lk.on) { m = g.lk.open ? H.stLockOff : H.stLock; n = [g.lk.node]; }
+  else if (g.tied) { m = g.fast === 'seal' ? H.stSeal : H.stRib; n = [g.knot]; } else if (g.rib && overlap(g.rib, g.lid) > .3) { m = H.stSlide; n = [g.rib.node]; }
+  toast(m); n.forEach(x => { if (!x) return; x.classList.remove('wig'); void x.offsetWidth; x.classList.add('wig'); });
+}
+function deny(g) { audio.deny(); const n = g.lid.node; n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); toast(T('deny', fmtShort(unlockTime(g.day) - Date.now()))); }
+function saveGift(g) {
+  state.obj[g.day] = { lid: frac(g.lid), free: !g.tied ? 1 : 0, rib: g.rib ? frac(g.rib) : 0, tapes: g.tapes.map(t => t.att ? 0 : frac(t.o)),
+    lk: g.lk ? { on: g.lk.on ? 1 : 0, open: g.lk.open ? 1 : 0, dig: g.lk.dig, pos: g.lk.o ? frac(g.lk.o) : 0 } : 0, la: g.latches ? g.latches.map(l => l.open ? 1 : 0) : 0 };
+  save();
+}
+function checkOpen(g) {
+  if (state.opened[g.day] || overlap(g.lid, g.home) > .55) return;
+  markOpen(g);
+}
+
+// the satin of a ribbon band, its ribbed weave, and the dark ends where it wraps over the edge
+function bandBg(dir, [b, l, d], kind) {
+  const along = dir === 'v' ? '180deg' : '90deg', across = dir === 'v' ? '90deg' : '180deg';
+  if (kind === 'cord') return `repeating-linear-gradient(${dir === 'v' ? '-50deg' : '40deg'},#b3122a 0 2.2px,#f4efe6 2.2px 4.4px)`;
+  if (kind === 'twine') return `repeating-linear-gradient(${dir === 'v' ? '-50deg' : '40deg'},${l} 0 1.6px,${b} 1.6px 3.2px,${d} 3.2px 4px)`;
+  const wrap = kind === 'diag' ? '' : `linear-gradient(${along},rgba(0,0,0,.45),rgba(0,0,0,0) 7px,rgba(0,0,0,0) calc(100% - 7px),rgba(0,0,0,.5)),`;
+  return `${wrap}repeating-linear-gradient(${along},rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 3px),linear-gradient(${across},${d},${b} 16%,${l} 40%,${b} 56%,${b} 84%,${d})`;
+}
+function paintDecor(w, h, B, extra, rib, seed) {
+  const [cv, g] = mkCanvas(w, h), r = mulberry(seed), [x, y, s] = B;
+  if (extra === 'kraft') { pine(g, x - s * .2, y + s * .1, s * 2.6, -2.6, r); pine(g, x + s * .2, y + s * .1, s * 2.2, -.5, r); cinnamon(g, x - s * 1.1, y + s * .55, s * 1.6, -.15); cinnamon(g, x - s * 1.05, y + s * .8, s * 1.5, -.1); orangeSlice(g, x + s * .85, y + s * .75, s * .55); }
+  if (extra === 'pine') { pine(g, x, y, s * 2.4, -2.8, r); pine(g, x, y, s * 2, -.3, r); }
+  if (extra === 'holly') holly(g, x - s * .95, y + s * .6, s * .55);
+  if (extra === 'bell') bell(g, x + s * .05, y + s * .72, s * .26);
+  if (extra === 'curl') curls(g, x + s * .1, y + s * .15, s, rib, r);
+  if (extra === 'grand') { pine(g, x, y, s * 2.6, -2.8, r); pine(g, x, y, s * 2.3, -.3, r); pine(g, x, y, s * 2, 1.9, r); curls(g, x + s * .1, y + s * .15, s, rib, r); holly(g, x - s * 1.05, y + s * .55, s * .6); bell(g, x + s * .95, y + s * .7, s * .3); bell(g, x + s * .55, y + s * .95, s * .24); }
+  return cv;
+}
+function paintBowCanvas(s, rib, full) { const z = s * 3.2, [cv, g] = mkCanvas(z, z); bow(g, z / 2, z * .4, s, rib, full); return cv; }
+
+function buildGift({ day, pi, P, style, fast, X, Y, w, h, lx, ly, today }) {
+  const sv = state.obj[day] || {}, st = stOf(day), opened = !!state.opened[day], legacy = opened && !state.obj[day], rib = RIB[P.rib], S = Math.min(w, h);
+  const gf = GIFTS[day] = { day, fast, st, tapes: [], home: { x: X, y: Y, w, h, dx: 0, dy: 0 } };
+  // the compartment, and the card waiting inside it
+  const pc = gf.pc = el('div', 'pc ' + (opened ? 'opened' : st), board); Object.assign(pc.style, { left: X + 'px', top: Y + 'px', width: w + 'px', height: h + 'px' });
+  const cav = el('div', 'cav', pc), card = cardHTML(day), note = el('div', card.cls, cav), text = taskText(day);
+  const nw = w * .86, nh = h * .84, fs = clamp(Math.sqrt(nw * nh / (text.length * .6)) * .55, 8, 30), np = Math.min(nw, nh) * .075;
+  Object.assign(note.style, { left: (w - nw) / 2 + 'px', top: (h - nh) / 2 + 'px', width: nw + 'px', height: nh + 'px', padding: `${np}px ${np * 1.1}px 0`, borderRadius: clamp(Math.min(nw, nh) * .03, 2, 6) + 'px', transform: `rotate(${((day * 17) % 7 - 3) * .5}deg)` });
+  note.innerHTML = card.html;
+  const nt = note.querySelector('.nt'); nt.textContent = text; nt.style.fontSize = fs + 'px';
+  pc.addEventListener('click', () => { if (state.opened[day] && Date.now() - lastDrag > 400) showCard(day); });
+
+  gf.note = note;
+  // tissue paper, sweets and glitter packed round the card (only where the gift can be opened)
+  if (st !== 'locked') addFilling(cav, w, h, day);
+  gf.isToday = st === 'awake' && day === today && !opened;
+  gf.isGolden = st === 'awake' && GOLDEN.has(day) && !opened;
+  if (BUILD[fast]) { BUILD[fast](gf, sv, { X, Y, w, h, pi, note, today: gf.isToday }); return addSparks(gf); }
+  // the lid: wrapped paper with the number tag (or a little leather suitcase)
+  const lidEl = el('div', 'lidx' + (day === 25 ? ' grand' : ''), board); hl(gf, lidEl);
+  lidEl.style.backgroundImage = `url(${fast === 'suitcase' ? paintSuitcase(w, h, pi, day) : paintGift(w, h, pi, 'none', state.seed + day * 31, lx, ly, G.W, G.H, day, null, true)})`;
+  if (fast === 'suitcase') lidEl.style.borderRadius = clamp(S * .08, 6, 14) + 'px';
+  const lid = gf.lid = mkObj(lidEl, X, Y, w, h, sv.lid || (legacy ? [w * .34 / G.W, h * .24 / G.H, 7, 21] : null));
+  addTag(lidEl, day, w, h);
+
+  // what holds it shut
+  if (fast === 'lock') { buildLock(gf, sv, lidEl, lid, w, h); gf.tied = false; }
+  else if (fast === 'suitcase') { buildLatches(gf, sv, lidEl, w, h, legacy); gf.tied = false; }
+  else if (fast === 'tape') {
+    const tl = clamp(S * .3, 22, 48), tw = clamp(tl * .42, 11, 19);
+    const spots = [[w / 2 - tw / 2, 0, tw, tl, 't'], [w / 2 - tw / 2, h - tl, tw, tl, 'b']]; if (S > 130) spots.push([w - tl, h / 2 - tw / 2, tl, tw, 'r']);
+    spots.forEach(([x, y, ww, hh, side], i) => {
+      const n = el('i', 'tape2 ' + side), t = { node: n, att: !(sv.tapes && sv.tapes[i]) && !legacy, x, y, ww, hh };
+      gf.tapes.push(t);
+      if (t.att) { lidEl.appendChild(n); Object.assign(n.style, { left: x + 'px', top: y + 'px', width: ww + 'px', height: hh + 'px', transform: `rotate(${(day * 7 + i * 13) % 7 - 3}deg)` }); }
+      else if (sv.tapes && sv.tapes[i]) { board.appendChild(n); t.o = mkObj(n, X + x, Y + y, ww, hh, sv.tapes[i]); n.classList.add('free'); }
+      let mode = null, d0;
+      grab(n, {
+        start() { if (gf.st === 'locked' && !state.opened[day]) { deny(gf); return false; } mode = t.att ? 'peel' : 'drag'; if (mode === 'drag') { d0 = [t.o.dx, t.o.dy]; lift(t.o); } else n.style.transition = 'none'; },
+        move(dx, dy, vx) {
+          if (mode === 'peel') {
+            const k = Math.hypot(dx, dy) / (tl * 1.1); n.style.transform = `translate(${dx * .35}px,${dy * .35}px) rotate(${dx * .12}deg) scale(${1 + Math.min(k, 1) * .12})`; throttle(() => audio.peel(), 90)();
+            if (k >= 1) { audio.peel(); t.att = false; lidEl.removeChild(n); board.appendChild(n); n.classList.add('free'); t.o = mkObj(n, lid.x + x, lid.y + y, ww, hh, null); t.o.dx = dx * .35; t.o.dy = dy * .35; mode = 'drag'; d0 = [t.o.dx - dx, t.o.dy - dy]; lift(t.o); saveGift(gf); }
+          } else if (mode === 'drag') follow(t.o, d0, dx, dy, vx);
+        },
+        end(dx, dy) { if (mode === 'peel') { n.style.transition = 'transform .35s cubic-bezier(.3,1.6,.5,1)'; n.style.transform = ''; if (Math.hypot(dx, dy) < 5) toast(how(gf)); } else if (mode === 'drag') { drop(t.o); saveGift(gf); } mode = null; },
+      });
+    });
+    gf.tied = false;
+  } else {
+    // a ribbon with a bow, a cord fixed with a wax seal, or kraft twine
+    const kind = fast === 'seal' ? 'cord' : style === 'twine' ? 'twine' : 'satin';
+    const big = day === 25, bw = kind === 'satin' ? (big ? clamp(S * .14, 9, 26) : clamp(S * .12, 7, 18)) : clamp(S * .035, 3, 5), bs = big ? clamp(S * .26, 16, 60) : clamp(S * .2, 13, 40);
+    const k = S * .42, B = { cross: [w / 2, h / 2, bs], cord: [w / 2, h / 2, bs], vert: [w * .62, Math.min(h * .32, h - bs * 1.3), bs], horiz: [w * .62, h * .42, bs], corner: [w - k * .5, k * .5, bs * .9], twine: [w * .5, h * .55, bs * .8] }[style];
+    const rc = el('div', 'rib');
+    const band = (dir, x, y, ww, hh, rot) => { const n = el('i', 'band', rc); Object.assign(n.style, { left: x + 'px', top: y + 'px', width: ww + 'px', height: hh + 'px', background: bandBg(dir, rib, rot ? 'diag' : kind === 'satin' ? '' : kind) }); if (rot) n.style.transform = `rotate(${rot}deg)`; };
+    const cords = kind === 'satin' ? [0] : [-2.2, 2.2];
+    for (const o of cords) {
+      if (style === 'cross' || style === 'cord') { band('v', w / 2 - bw / 2 + o, 0, bw, h); band('h', 0, h / 2 - bw / 2 + o, w, bw); }
+      if (style === 'twine') { band('v', w * .5 - bw / 2 + o, 0, bw, h); band('h', 0, h * .55 - bw / 2 + o, w, bw); }
+      if (style === 'vert') band('v', w * .62 - bw / 2, 0, bw, h);
+      if (style === 'horiz') band('h', 0, h * .42 - bw / 2, w, bw);
+      if (style === 'corner') { const L = k * 1.42 + bw * 3; band('h', w - k * .5 - L / 2, k * .5 - bw / 2, L, bw, 45); }
+    }
+    const extra = kind === 'cord' ? '' : big ? 'grand' : P.id === 'kraft' ? 'kraft' : ['holly', 'bell', 'curl', 'pine', '', 'holly', 'curl'][(day * 7 + 2) % 7];
+    if (extra) { const dc = rc.appendChild(paintDecor(w, h, B, extra, rib, state.seed + day)); dc.className = 'decor'; }
+    gf.tied = !(sv.free || legacy);
+    let bowC = null;
+    if (kind === 'cord') {
+      const ws = clamp(S * .24, 22, 46), wx = el('div', 'wax' + (gf.tied ? '' : ' s3'), rc, `<svg viewBox="0 0 48 48" style="position:relative;width:62%;height:62%"><path class="hn" d="M24 9v30M11 16.5l26 15M11 31.5l26-15M24 9l-4 4M24 9l4 4M24 39l-4-4M24 39l4-4"/></svg><svg viewBox="0 0 20 20" style="position:absolute;inset:0;width:100%;height:100%"><path class="c1" d="M10 10 L5 6 L2.5 7"/><path class="c2" d="M10 10 L15 15 L17.5 14"/><path class="c3" d="M10 10 L13 3 M10 10 L5 16.5"/></svg>`);
+      Object.assign(wx.style, { left: B[0] - ws / 2 + 'px', top: B[1] - ws / 2 + 'px', width: ws + 'px', height: ws + 'px', margin: 0 }); gf.knot = wx;
+      if (!gf.tied) wx.style.transform = 'rotate(-14deg) translate(-2px,3px)';
+      let hits = 0;
+      wx.addEventListener('pointerdown', e => {
+        if (!gf.tied) return; e.stopPropagation(); e.preventDefault(); audio.init();
+        if (gf.st === 'locked') return deny(gf);
+        hits++; audio.crack(); wx.classList.remove('hit2'); void wx.offsetWidth; wx.classList.add('hit2', 's' + Math.min(3, hits));
+        if (hits >= 3) { gf.tied = false; wx.animate([{ transform: 'none' }, { transform: 'rotate(-14deg) translate(-2px,3px)' }], { duration: 300, fill: 'forwards', easing: 'cubic-bezier(.3,1.6,.5,1)' }); setTimeout(() => wx.style.transform = 'rotate(-14deg) translate(-2px,3px)', 310); loosen(); }
+      });
+    } else {
+      bowC = rc.appendChild(paintBowCanvas(B[2], rib, S > 120)); bowC.className = 'bowc';
+      const z = B[2] * 3.2; Object.assign(bowC.style, { left: B[0] - z / 2 + 'px', top: B[1] - z * .4 + 'px', width: z + 'px', height: z + 'px' });
+      if (!gf.tied) bowC.remove();
+      const hit = el('i', 'bowhit', rc); Object.assign(hit.style, { left: B[0] - B[2] * 1.1 + 'px', top: B[1] - B[2] * .9 + 'px', width: B[2] * 2.2 + 'px', height: B[2] * 1.8 + 'px' }); gf.knot = bowC;
+      let mode = null, d0;
+      grab(hit, {
+        start() { if (gf.st === 'locked' && !state.opened[day]) { deny(gf); return false; } mode = gf.tied ? 'pull' : 'drag'; if (mode === 'drag') { d0 = [gf.rib.dx, gf.rib.dy]; lift(gf.rib); } else bowC.style.transition = 'none'; },
+        move(dx, dy, vx) {
+          if (mode === 'pull') {
+            const t = Math.min(1, Math.hypot(dx, dy) / (B[2] * 2.4)); bowC.style.transform = `translate(${dx * .3}px,${dy * .3}px) rotate(${dx * .06}deg) scale(${1 - t * .45},${1 - t * .3})`; throttle(() => audio.rustle(), 140)();
+            if (t >= 1) { audio.pop(); const b = bowC; b.animate([{ transform: b.style.transform, opacity: 1 }, { transform: `translate(${dx * .3}px,${dy * .3 + 6}px) scale(.15,.4) rotate(30deg)`, opacity: 0 }], { duration: 260, fill: 'forwards' }); setTimeout(() => b.remove(), 270); gf.tied = false; loosen(); mode = 'drag'; d0 = [gf.rib.dx - dx, gf.rib.dy - dy]; lift(gf.rib); }
+          } else if (mode === 'drag') follow(gf.rib, d0, dx, dy, vx);
+        },
+        end(dx, dy) { if (mode === 'pull') { bowC.style.transition = 'transform .45s cubic-bezier(.3,1.6,.5,1)'; bowC.style.transform = ''; if (Math.hypot(dx, dy) < 5) toast(how(gf)); } else if (mode === 'drag') { drop(gf.rib); saveGift(gf); } mode = null; },
+      });
+    }
+    // once untied, the ribbon is a loose thing lying on the gift: pick it up by any part and move it away
+    function loosen() { rc.classList.remove('tied'); if (rc.parentNode === lidEl) lidEl.removeChild(rc); board.appendChild(rc); gf.rib = mkObj(rc, lid.x + lid.dx, lid.y + lid.dy, w, h, [lid.dx / G.W, lid.dy / G.H, lid.r, ++topZ]); saveGift(gf); }
+    if (gf.tied) { lidEl.appendChild(rc); rc.classList.add('tied'); Object.assign(rc.style, { left: 0, top: 0, width: w + 'px', height: h + 'px' }); }
+    else { board.appendChild(rc); gf.rib = mkObj(rc, X, Y, w, h, sv.rib || (legacy ? [-w * .22 / G.W, h * .3 / G.H, -8, 22] : null)); }
+    let rd0;
+    grab(rc, {
+      start() { if (gf.tied || !gf.rib) return false; rd0 = [gf.rib.dx, gf.rib.dy]; lift(gf.rib); audio.rustle(); },
+      move(dx, dy, vx) { follow(gf.rib, rd0, dx, dy, vx); },
+      end() { drop(gf.rib); saveGift(gf); },
+    });
+  }
+
+  // lifting the lid: it only tugs while something still holds it; once free it goes wherever you put it
+  let lm = null, ld0;
+  grab(lidEl, {
+    start() { if (gf.st === 'locked' && !opened && !state.opened[day]) { deny(gf); return false; } lm = fastened(gf) ? 'tug' : 'move'; ld0 = [lid.dx, lid.dy]; if (lm === 'move') lift(lid); else lidEl.style.transition = 'none'; },
+    move(dx, dy, vx) { if (lm === 'tug') { lid.dx = ld0[0] + clamp(dx * .05, -6, 6); lid.dy = ld0[1] + clamp(dy * .05, -6, 6); place(lid); } else follow(lid, ld0, dx, dy, vx); },
+    end(dx, dy) {
+      const tap = Math.hypot(dx, dy) < 5;
+      if (lm === 'tug') { lid.dx = ld0[0]; lid.dy = ld0[1]; lidEl.style.transition = 'transform .4s cubic-bezier(.3,1.8,.5,1)'; place(lid); if (!tap) audio.thunk(); stuck(gf); }
+      else { if (Math.hypot(lid.dx, lid.dy) < S * .14) { lid.dx = lid.dy = 0; lid.r = 0; } drop(lid); if (tap && !state.opened[day]) toast(how(gf)); checkOpen(gf); saveGift(gf); }
+      lm = null;
+    },
+  });
+  addSparks(gf);
+}
+
+/* ---------- more kinds of packaging, each opened its own way ---------- */
+let lastDrag = 0;
+const can = gf => { if (gf.st === 'locked' && !state.opened[gf.day]) { deny(gf); return false; } return true; };
+function markOpen(gf) {
+  if (state.opened[gf.day]) return;
+  state.opened[gf.day] = Date.now(); gf.pc.classList.remove('awake'); gf.pc.classList.add('opened', 'just');
+  board.querySelectorAll(`[data-today="${gf.day}"]`).forEach(n => n.classList.remove('today', 'golden'));
+  board.querySelectorAll(`.sparks[data-day="${gf.day}"]`).forEach(n => n.remove());
+  const H = gf.home, x = H.x + H.w / 2, y = H.y + H.h / 2 + TOP;
+  if (GOLDEN.has(gf.day)) { audio.golden(); confetti(x, y, 180, 'gold'); setTimeout(() => confetti(x, y, 90, 'gold'), 380); toast(T('goldToast')); }
+  else if (gf.day === 25) { audio.reveal(); setTimeout(() => audio.tada(), 250); confetti(x, y, 160); setTimeout(() => confetti(x, y, 120, 'gold'), 300); }
+  else { audio.reveal(); confetti(x, y, 60); }
+  save(); updHud();
+}
+// mark a gift's outside as today's / golden, so it glows and markOpen can switch it off
+function hl(gf, n) {
+  if (gf.isToday) n.classList.add('today');
+  if (gf.isGolden) n.classList.add('golden');
+  if (gf.isToday || gf.isGolden) n.dataset.today = gf.day;
+}
+// twinkling sparkles over today's gift, golden days and the big day 25
+function addSparks(gf) {
+  const d = gf.day, grand = d === 25 && !state.opened[d];
+  if (!(gf.isToday || gf.isGolden || grand)) return;
+  const { x, y, w, h } = gf.home, sp = el('div', 'sparks' + (gf.isGolden || grand ? ' gold' : ''), board), r = mulberry(state.seed + d * 77);
+  Object.assign(sp.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); sp.dataset.day = d;
+  const n = Math.round(8 + (w + h) / 40 + (grand ? 8 : 0)), S = Math.min(w, h);
+  for (let i = 0; i < n; i++) {
+    // mostly round the edges, a few over the top
+    const edge = r() < .7, t = r(), side = Math.floor(r() * 4);
+    const px = edge ? (side < 2 ? t * w : side === 2 ? -4 + r() * 10 : w - 6 + r() * 10) : w * (.1 + r() * .8);
+    const py = edge ? (side >= 2 ? t * h : side === 0 ? -4 + r() * 10 : h - 6 + r() * 10) : h * (.1 + r() * .8);
+    const s = clamp(S * (.08 + r() * .1), 8, 26);
+    el('i', null, sp).style.cssText = `left:${px}px;top:${py}px;--s:${s}px;--t:${1.4 + r() * 1.8}s;--d:${-r() * 3}s`;
+  }
+}
+const saveKind = (gf, patch) => { state.obj[gf.day] = { ...(state.obj[gf.day] || {}), ...patch }; save(); };
+function addTag(parent, day, w, h) {
+  const ts = Math.min(clamp(Math.min(w, h) * .3, 20, 46), Math.min(w, h) * .42) * (day === 25 ? 1.3 : 1), tg = el('span', 'medal' + (day === 25 ? ' big' : ''), parent), tt = el('span', 'tg', tg); tt.textContent = day;
+  Object.assign(tg.style, { left: Math.max(6, w * .07) + 'px', top: Math.max(6, h * .08) + 'px', width: ts * 1.45 + 'px', height: ts * .9 + 'px', transform: `rotate(${(day * 37 % 13) - 9}deg)` }); tt.style.fontSize = ts * .66 + 'px';
+}
+const twistAngle = (e, n) => { const b = n.getBoundingClientRect(); return Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) * 180 / Math.PI; };
+
+// --- velvet pouch with a zip across the middle ---
+const VELVET = ['#7d1424', '#1d4d36', '#22305a', '#5b2a4a', '#6b4a2e', '#0d6b4c', '#4f7fa6', '#8a9098', '#e9e6df'];
+function paintFabric(w, h, base, seed, si = 6) {
+  const [cv, g] = mkCanvas(w, h), r = mulberry(seed);
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = .06; for (let y = -w; y < h; y += 2.2) { g.strokeStyle = r() < .5 ? '#fff' : '#000'; g.lineWidth = .8; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w * .5); g.stroke(); } g.globalAlpha = 1;
+  const sh = g.createRadialGradient(w * .3, h * .25, 0, w * .4, h * .4, Math.hypot(w, h) * .7); sh.addColorStop(0, 'rgba(255,255,255,.18)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.32)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  grain(g, w, h, .18);
+  g.setLineDash([4, 3]); g.strokeStyle = 'rgba(255,236,200,.5)'; g.lineWidth = 1.2; g.strokeRect(si, si, w - 2 * si, h - 2 * si); g.setLineDash([]);
+  return cv.toDataURL('image/jpeg', .9);
+}
+function buildZip(gf, sv, { X, Y, w, h, pi, today }) {
+  const S = Math.min(w, h), m = clamp(S * .07, 8, 13), zt = clamp(S * .055, 7, 11), col = VELVET[pi % VELVET.length];
+  const img = `url(${paintFabric(w, h, col, state.seed + gf.day, m + zt * .9)})`;
+  // the hinge faces the edge of the crate, so the cover opens toward the middle where there is room
+  const hingeL = X + w / 2 >= (G.X0 + G.X1) / 2;
+  const P = hingeL ? [[m, m], [w - m, m], [w - m, h - m], [m, h - m]] : [[w - m, m], [m, m], [m, h - m], [w - m, h - m]];
+  const segL = [0, 1, 2].map(i => Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1])), Lp = segL[0] + segL[1] + segL[2];
+  const at = s => { for (let i = 0; i < 3; i++) { if (s <= segL[i] || i === 2) { const k = clamp(s / segL[i], 0, 1), [a, b] = [P[i], P[i + 1]]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])]; } s -= segL[i]; } };
+  const nearest = (x, y, prev) => { let best = prev, bd = 1e9, base = 0;
+    for (let i = 0; i < 3; i++) { const [a, b] = [P[i], P[i + 1]], vx = b[0] - a[0], vy = b[1] - a[1], k = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy), 0, 1), s = base + k * segL[i], d = Math.hypot(a[0] + vx * k - x, a[1] + vy * k - y);
+      if (Math.abs(s - prev) < Lp * .3 && d < bd) { bd = d; best = s; } base += segL[i]; } return best; };
+  const pts = P.map(p => p.join(',')).join(' ');
+  const track = gap => `<svg class="zsvg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><polyline points="${pts}" fill="none" stroke="#231a16" stroke-width="${zt}" stroke-linejoin="round"/>
+    <polyline points="${pts}" fill="none" stroke="#e6c468" stroke-width="${zt * .6}" stroke-dasharray="1.7 1.5" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="rgba(90,60,10,.6)" stroke-width="${zt * .6}" stroke-dasharray=".6 2.6" stroke-dashoffset="-1"/>
+    ${gap ? `<polyline class="zg" points="${pts}" fill="none" stroke="#120804" stroke-width="${zt * .32}" stroke-dasharray="0 ${Lp * 2}"/>` : ''}</svg>`;
+  // inside the pouch: satin lining, the other half of the zip, and the card
+  gf.pc.firstChild.classList.add('satin'); gf.pc.firstChild.style.setProperty('--sat', col); gf.pc.insertAdjacentHTML('beforeend', track(false));
+  const cover = el('div', 'zcover', board, track(true)); cover.style.backgroundImage = img; cover.style.transformOrigin = hingeL ? '0 50%' : '100% 50%';
+  Object.assign(cover.style, { left: X + 'px', top: Y + 'px', width: w + 'px', height: h + 'px', zIndex: 20 });
+  addTag(cover, gf.day, w, h); hl(gf, cover);
+  const pull = el('i', 'zpull3', cover); Object.assign(pull.style, { width: zt * 1.3 + 'px', height: zt * 2.2 + 'px' });
+  gf.lid = { node: cover };
+  const room = hingeL ? X - G.X0 : G.X1 - (X + w), tmax = room >= w ? 178 : Math.acos(clamp(-room / w, -1, 1)) * 180 / Math.PI;
+  let s = sv.zs != null ? sv.zs * Lp : state.opened[gf.day] ? Lp : 0, th = sv.zc != null ? Math.min(sv.zc, tmax) : state.opened[gf.day] ? tmax * .97 : 0;
+  const gapEl = cover.querySelector('.zg');
+  const setS = () => { gapEl.setAttribute('stroke-dasharray', `${s} ${Lp * 2}`); const [x, y, a] = at(s); pull.style.left = x - zt * .65 + 'px'; pull.style.top = y - zt * .55 + 'px'; pull.style.transform = `rotate(${a * 180 / Math.PI - 90}deg)`; };
+  const setT = () => { cover.style.transform = `perspective(1100px) rotateY(${hingeL ? -th : th}deg)`; const inside = th > 90; cover.classList.toggle('inside', inside); cover.style.setProperty('--sat', col); };
+  setS(); setT();
+  let s0, b0; const zs = throttle(() => audio.zip(), 40);
+  grab(pull, {
+    start(e) { if (!can(gf)) return false; if (th > 2) { toast(I18N[LANG].how.stZipClose); return false; } s0 = s; b0 = cover.getBoundingClientRect(); this.sx = e.clientX; this.sy = e.clientY; },
+    move(dx, dy) { const ns = nearest(this.sx + dx - b0.left, this.sy + dy - b0.top, s); if (Math.abs(ns - s) > 1) zs(); s = ns; setS(); },
+    end(dx, dy) { if (Math.hypot(dx, dy) < 5) toast(`${gf.day} · ${I18N[LANG].how.zip}`); saveKind(gf, { zs: +(s / Lp).toFixed(3) }); },
+  });
+  let t0, tug;
+  grab(cover, {
+    start() { if (!can(gf)) return false; tug = s < Lp * .97; t0 = th; cover.style.zIndex = ++topZ; cover.style.transition = 'none'; },
+    move(dx) { if (tug) { cover.style.translate = `${clamp(dx * .03, -3, 3)}px 0`; return; } th = clamp(t0 + (hingeL ? -dx : dx) * 190 / (w * 1.15), 0, tmax); setT(); throttle(() => audio.rustle(), 160)(); },
+    end(dx, dy) {
+      if (tug) { cover.style.transition = 'translate .3s'; cover.style.translate = ''; toast(Math.hypot(dx, dy) < 5 ? `${gf.day} · ${I18N[LANG].how.zip}` : I18N[LANG].how.stZip); pull.classList.remove('wig'); void pull.offsetWidth; pull.classList.add('wig'); return; }
+      if (th < 12) th = 0; cover.style.transition = 'transform .3s'; setT(); audio.put(); saveKind(gf, { zc: Math.round(th) }); if (th > 100) markOpen(gf);
+    },
+  });
+}
+
+// --- gold scratch-off foil ---
+function buildScratch(gf, sv, { w, h, today }) {
+  const pc = gf.pc, S = Math.min(w, h), [dcv, dg] = mkCanvas(w, h), [fcv, fg] = mkCanvas(w, h), r = mulberry(state.seed + gf.day);
+  dcv.className = 'dust'; fcv.className = 'foil'; pc.append(dcv, fcv); gf.lid = { node: fcv };
+  hl(gf, fcv);
+  const gr = fg.createLinearGradient(0, 0, w, h); [['#8e6416', 0], ['#f3d07a', .25], ['#b98a2c', .45], ['#fff0b8', .58], ['#a77a22', .8], ['#e6c162', 1]].forEach(([c, k]) => gr.addColorStop(k, c));
+  fg.fillStyle = gr; fg.fillRect(0, 0, w, h);
+  grid(w, h, 34, (x, y) => { snowflake(fg, x + 1, y + 1, 7, 'rgba(110,70,0,.35)', .3); snowflake(fg, x, y, 7, 'rgba(255,248,215,.55)', .3); });
+  fg.font = `800 ${clamp(S * .1, 9, 18)}px Montserrat, sans-serif`; fg.textAlign = 'center'; fg.textBaseline = 'middle'; fg.fillStyle = 'rgba(90,55,0,.55)';
+  fg.fillText(`✦ ${T('scratchTxt')} ✦`, w / 2, h * .62);
+  const ns = clamp(S * .28, 20, 54); fg.fillStyle = 'rgba(60,35,0,.8)'; fg.font = `700 ${ns}px 'PT Serif', serif`; fg.fillText(gf.day, w / 2, h * .38);
+  fg.strokeStyle = 'rgba(90,55,0,.4)'; fg.setLineDash([3, 3]); fg.strokeRect(5, 5, w - 10, h - 10); fg.setLineDash([]);
+  grain(fg, w, h, .12);
+  const segs = (sv.sc || []).slice(), bw = clamp(S * .14, 14, 30);
+  const scr = (x1, y1, x2, y2, dust) => {
+    fg.save(); fg.globalCompositeOperation = 'destination-out'; fg.lineCap = 'round'; fg.lineJoin = 'round';
+    for (const [o, k] of [[0, 1], [bw * .22, .55], [-bw * .2, .5]]) { fg.lineWidth = bw * k; fg.beginPath(); fg.moveTo(x1 + o * .3, y1 + o); fg.lineTo(x2 + o * .3 + .1, y2 + o); fg.stroke(); }
+    fg.restore();
+    if (dust) for (let i = 0; i < 4; i++) { dg.fillStyle = ['#e9c160', '#c99a3a', '#fff0b8', '#9c7420'][i]; const x = x2 + (r() - .5) * bw, y = y2 + r() * bw * .9; dg.fillRect(x, y, 1 + r() * 2.2, 1 + r() * 1.6); }
+  };
+  for (const [a, b, c, d] of segs) scr(a * w, b * h, c * w, d * h, true);
+  if (state.opened[gf.day] && !segs.length) for (let i = 0; i < 26; i++) { const y = h * (i / 26), x0 = r() * w * .2; scr(x0, y, w - r() * w * .2, y + (r() - .5) * 20, true); }
+  const cleared = () => { const d = fg.getImageData(0, 0, fcv.width, fcv.height).data; let k = 0, n = 0; for (let i = 3; i < d.length; i += 64) { n++; if (d[i] < 40) k++; } return k / n; };
+  let last = null, n = 0, b0; const snd = throttle(() => audio.scratch(), 60);
+  grab(fcv, {
+    start(e) { if (!can(gf)) return false; b0 = fcv.getBoundingClientRect(); last = [e.clientX - b0.left, e.clientY - b0.top]; this.sx = e.clientX; this.sy = e.clientY; },
+    move(dx, dy) {
+      const p = [this.sx + dx - b0.left, this.sy + dy - b0.top]; scr(last[0], last[1], p[0], p[1], true); snd();
+      if (segs.length < 900) segs.push([last[0] / w, last[1] / h, p[0] / w, p[1] / h].map(v => +v.toFixed(3)));
+      last = p; if (++n % 10 === 0 && cleared() > .55) markOpen(gf);
+    },
+    end(dx, dy) { if (Math.hypot(dx, dy) < 5) toast(`${gf.day} · ${I18N[LANG].how.scratch}`); saveKind(gf, { sc: segs }); if (cleared() > .55) markOpen(gf); },
+  });
+}
+
+// --- a matchbox: push the printed sleeve off the tray ---
+const MATCH = ['#b3202c', '#22407a', '#1d5a3a', '#c8902a', '#2b2b2b', '#0d7a55', '#3f86b5', '#7c838c'];
+function paintLabel(w, h, col, day) {
+  const [cv, g] = mkCanvas(w, h), S = Math.min(w, h); g.fillStyle = col; g.fillRect(0, 0, w, h);
+  const sw = clamp(S * .07, 5, 9); for (const x of [0, w - sw]) { g.fillStyle = '#4a2f1a'; g.fillRect(x, 0, sw, h); for (let i = 0; i < sw * h / 3; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(0,0,0,.35)' : 'rgba(200,160,110,.35)'; g.fillRect(x + Math.random() * sw, Math.random() * h, 1, 1); } }
+  g.strokeStyle = '#f3e6c8'; g.lineWidth = 2; g.strokeRect(sw + 5, 5, w - 2 * sw - 10, h - 10); g.lineWidth = .8; g.strokeRect(sw + 9, 9, w - 2 * sw - 18, h - 18);
+  const cx = w / 2, cy = h / 2, R = S * .26; g.fillStyle = '#f3e6c8'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill(); star5(g, cx, cy, R * .72, col);
+  g.fillStyle = '#f3e6c8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (h > 70) { g.font = `800 ${clamp(S * .09, 8, 15)}px Montserrat, sans-serif`; g.fillText('ЖАҢА ЖЫЛ', cx, (cy - R) / 2 + 4); }
+  g.font = `700 ${clamp(S * .13, 10, 24)}px 'PT Serif', serif`; g.fillText(`№ ${day}`, cx, cy + R + (h - cy - R) / 2 - 2);
+  const lg = g.createLinearGradient(0, 0, w, h); lg.addColorStop(0, 'rgba(255,250,235,.14)'); lg.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = lg; g.fillRect(0, 0, w, h);
+  grain(g, w, h, .14); return cv.toDataURL('image/jpeg', .9);
+}
+function buildSlide(gf, sv, { X, Y, w, h, pi, today }) {
+  const n = el('div', 'sleeve', board); n.style.backgroundImage = `url(${paintLabel(w, h, MATCH[pi % MATCH.length], gf.day)})`;
+  hl(gf, n);
+  const o = gf.lid = mkObj(n, X, Y, w, h, sv.sl ? [sv.sl, 0, 0, 20] : state.opened[gf.day] ? [(X + w / 2 < (G.X0 + G.X1) / 2 ? 1 : -1) * w * .7 / G.W, 0, 0, 20] : null);
+  const dir = X + w / 2 < (G.X0 + G.X1) / 2 ? 1 : -1, lo = dir > 0 ? 0 : -w * .95, hi = dir > 0 ? w * .95 : 0;
+  let d0; const snd = throttle(() => audio.slide(), 150);
+  grab(n, {
+    start() { if (!can(gf)) return false; d0 = o.dx; n.style.transition = 'none'; o.node.style.zIndex = ++topZ; },
+    move(dx) { o.dx = clamp(d0 + dx, lo, hi); o.dy = 0; o.r = 0; keepInCrate(o); place(o); snd(); },
+    end(dx, dy) { if (Math.hypot(dx, dy) < 5) toast(`${gf.day} · ${I18N[LANG].how.slide}`); else audio.put(); saveKind(gf, { sl: +(o.dx / G.W).toFixed(4) }); if (Math.abs(o.dx) > w * .55) markOpen(gf); },
+  });
+}
+
+// --- a round biscuit tin: twist the lid loose, then lift it ---
+const TINC = [['#8c1a24', '#d6b25c'], ['#173d2c', '#d6b25c'], ['#1f2f5a', '#d9b45e'], ['#e4dac6', '#9c1c1c'], ['#c3c8cf', '#2f3a4c'], ['#0d6b4c', '#eef2f4'], ['#9fcbe6', '#1f3f6a'], ['#f6f5f1', '#8a96a8']];
+function paintTinLid(d, [base, gold], day) {
+  const [cv, g] = mkCanvas(d, d), c = d / 2;
+  const bg = g.createRadialGradient(c * .7, c * .6, d * .05, c, c, c); bg.addColorStop(0, 'rgba(255,255,255,.35)'); bg.addColorStop(.25, base); bg.addColorStop(1, base);
+  g.fillStyle = base; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill(); g.fillStyle = bg; g.fill();
+  const rg = g.createLinearGradient(0, 0, d, d); rg.addColorStop(0, '#fff3c4'); rg.addColorStop(.5, gold); rg.addColorStop(1, '#6e4f10');
+  g.strokeStyle = rg; g.lineWidth = d * .07; g.beginPath(); g.arc(c, c, c - d * .035, 0, 7); g.stroke();
+  g.strokeStyle = gold; g.lineWidth = 1.2; g.beginPath(); g.arc(c, c, c * .78, 0, 7); g.stroke();
+  for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12; g.fillStyle = gold; g.beginPath(); g.arc(c + Math.cos(a) * c * .86, c + Math.sin(a) * c * .86, d * .012, 0, 7); g.fill(); }
+  snowflake(g, c, c * .9, c * .32, gold, 0);
+  g.fillStyle = gold; g.font = `700 ${d * .13}px 'PT Serif', serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`№ ${day}`, c, c * 1.45);
+  g.globalCompositeOperation = 'source-atop'; grain(g, d, d, .12); g.globalCompositeOperation = 'source-over';
+  return cv.toDataURL('image/png');
+}
+function buildTin(gf, sv, { X, Y, w, h, pi, note, today }) {
+  const d = Math.min(w, h) * .9, bx = (w - d) / 2, by = (h - d) / 2, body = el('div', 'tinbody', gf.pc);
+  Object.assign(body.style, { left: bx + 'px', top: by + 'px', width: d + 'px', height: d + 'px' });
+  const q = d * .66; body.appendChild(note); Object.assign(note.style, { left: (d - q) / 2 + 'px', top: (d - q) / 2 + 'px', width: q + 'px', height: q + 'px', padding: `${q * .08}px ${q * .08}px 0` });
+  const n = el('div', 'tinlid' + (sv.loose || state.opened[gf.day] ? ' loose' : ''), board); n.style.backgroundImage = `url(${paintTinLid(d, TINC[pi % TINC.length], gf.day)})`;
+  hl(gf, n);
+  const o = gf.lid = mkObj(n, X + bx, Y + by, d, d, sv.lid || (state.opened[gf.day] ? [w * .4 / G.W, h * .2 / G.H, 30, 21] : null)); o.home = { x: X + bx, y: Y + by, w: d, h: d, dx: 0, dy: 0 };
+  let loose = !!(sv.loose || state.opened[gf.day]), mode, a0, r0, tot, clicks, d0;
+  grab(n, {
+    start(e) { if (!can(gf)) return false; mode = loose ? 'move' : 'twist'; if (mode === 'twist') { a0 = twistAngle(e, n); r0 = o.r; tot = 0; clicks = 0; this.sx = e.clientX; this.sy = e.clientY; } else { d0 = [o.dx, o.dy]; lift(o); } },
+    move(dx, dy, vx) {
+      if (mode === 'move') return follow(o, d0, dx, dy, vx);
+      const a = twistAngle({ clientX: this.sx + dx, clientY: this.sy + dy }, n); let da = a - a0; if (da > 180) da -= 360; if (da < -180) da += 360; a0 = a; tot += da; o.r = r0 + tot; place(o);
+      const k = Math.floor(Math.abs(tot) / 25); if (k !== clicks) { clicks = k; audio.click(); }
+      if (!loose && Math.abs(tot) > 330) { loose = true; audio.pop(); n.classList.add('loose'); saveKind(gf, { loose: 1, lid: frac(o) }); }
+    },
+    end(dx, dy) {
+      if (mode === 'twist') { if (Math.hypot(dx, dy) < 5) toast(`${gf.day} · ${I18N[LANG].how.tin}`); saveKind(gf, { lid: frac(o) }); return; }
+      drop(o); saveKind(gf, { lid: frac(o), loose: 1 }); if (overlap(o, o.home) < .5) markOpen(gf);
+    },
+  });
+}
+
+// --- an envelope: lift the flap, pull the card out ---
+const ENVC = [['#efe3c8', '#ddcfae'], ['#c9a272', '#b78d5d'], ['#a8202c', '#e8d6c0'], ['#a9c4d8', '#e6eef2'], ['#f8f8f6', '#e2e5ea'], ['#0d6b4c', '#e8eee9'], ['#c3c8cf', '#eef0f3']];
+function buildEnv(gf, sv, { X, Y, w, h, pi, note, today }) {
+  const ew = w * .94, eh = h * .9, ex = (w - ew) / 2, ey = (h - eh) / 2, [fc, bc] = ENVC[pi % ENVC.length];
+  const env = el('div', 'env', board); Object.assign(env.style, { left: X + ex + 'px', top: Y + ey + 'px', width: ew + 'px', height: eh + 'px', zIndex: 20 });
+  el('i', 'eback', env).style.background = `linear-gradient(${bc},${bc})`;
+  const cw = ew * .86, chh = eh * .9, ct = eh * .06; env.appendChild(note);
+  Object.assign(note.style, { left: (ew - cw) / 2 + 'px', top: ct + 'px', width: cw + 'px', height: chh + 'px', padding: `${Math.min(cw, chh) * .08}px ${Math.min(cw, chh) * .09}px 0`, transform: 'none' });
+  const front = el('div', 'efront', env, `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L50 52 100 100M0 0L42 58M100 0L58 58" fill="none" stroke="rgba(0,0,0,.16)" stroke-width=".7" vector-effect="non-scaling-stroke"/></svg><span class="addr">№ ${gf.day}</span>`);
+  front.style.background = `linear-gradient(170deg,${fc},${fc} 60%,rgba(0,0,0,.08)),${fc}`; front.querySelector('.addr').style.fontSize = clamp(eh * .22, 12, 34) + 'px';
+  if (fc === '#a8202c' || fc === '#0d6b4c') front.querySelector('.addr').style.color = '#f3e6c8';
+  const flap = el('i', 'eflap', env); flap.style.height = clamp(Y + ey - G.Y0, eh * .28, eh * .5) + 'px';
+  note.addEventListener('click', () => { if (state.opened[gf.day] && Date.now() - lastDrag > 400) showCard(gf.day); });
+  hl(gf, front);
+  gf.lid = { node: front };
+  const minY = Math.max(-chh * .88 - ct, G.Y0 + 2 - (Y + ey + ct));
+  let th = sv.flap != null ? sv.flap : state.opened[gf.day] ? 180 : 0, cy = sv.card != null ? sv.card * eh : state.opened[gf.day] ? minY : 0;
+  const setFlap = () => { flap.style.transform = `perspective(700px) rotateX(${th}deg)`; const inner = th > 90; flap.classList.toggle('inner', inner); flap.style.background = inner ? `linear-gradient(0deg,${bc},${bc})` : `linear-gradient(180deg,color-mix(in srgb,${fc} 92%,#fff),color-mix(in srgb,${fc} 74%,#000))`; };
+  const setCard = () => { note.style.translate = `0 ${cy}px`; };
+  setFlap(); setCard();
+  let t0;
+  grab(flap, {
+    start() { if (!can(gf)) return false; if (cy < -4) { toast(I18N[LANG].how.stEnvCard); return false; } t0 = th; env.style.zIndex = ++topZ; },
+    move(dx, dy) { th = clamp(t0 - dy * 1.7, 0, 180); setFlap(); throttle(() => audio.rustle(), 180)(); },
+    end(dx, dy) { if (Math.hypot(dx, dy) < 5) toast(`${gf.day} · ${I18N[LANG].how.env}`); th = th > 130 ? 180 : th < 40 ? 0 : th; flap.style.transition = 'transform .3s'; setFlap(); setTimeout(() => flap.style.transition = '', 320); saveKind(gf, { flap: th }); },
+  });
+  let c0;
+  grab(note, {
+    start() { if (!can(gf)) return false; if (th < 150) { toast(I18N[LANG].how.stEnv); flap.classList.remove('wig'); void flap.offsetWidth; flap.classList.add('wig'); return false; } c0 = cy; note.style.transition = 'none'; env.style.zIndex = ++topZ; },
+    move(dx, dy) { cy = clamp(c0 + dy, minY, 0); setCard(); throttle(() => audio.slide(), 200)(); },
+    end() { saveKind(gf, { card: +(cy / eh).toFixed(3) }); if (cy < minY * .55 || cy < -chh * .5) markOpen(gf); },
+  });
+}
+
+// --- a combination padlock on a brass clasp: the code is the number on the tag ---
+function buildLock(gf, sv, lidEl, lid, w, h) {
+  const S = Math.min(w, h), lw = clamp(S * .38, 42, 66), lh = lw * 1.18, code = String(gf.day).padStart(3, '0'), L = sv.lk || {};
+  const lk = gf.lk = { on: L.on !== 0 && !(state.opened[gf.day] && !sv.lk), open: !!L.open || !!(state.opened[gf.day] && !sv.lk), dig: L.dig || [(gf.day * 3 + 4) % 10, (gf.day * 7 + 1) % 10, (gf.day + 5) % 10] };
+  if (lk.dig.join('') === code && !lk.open) lk.dig[2] = (lk.dig[2] + 5) % 10;
+  const hasp = el('i', 'hasp', lidEl); Object.assign(hasp.style, { left: w / 2 - lw * .22 + 'px', top: h - lw * .62 + 'px', width: lw * .44 + 'px', height: lw * .62 + 'px' });
+  const n = el('div', 'plock' + (lk.open ? ' open' : '')); Object.assign(n.style, { width: lw + 'px', height: lh + 'px' });
+  n.innerHTML = `<i class="shk" style="border-width:${lw * .1}px"></i><i class="lbody">${'<span class="dial"><span class="roll"></span></span>'.repeat(3)}</i>`;
+  const dials = [...n.querySelectorAll('.dial')], dh = lh * .62 * .62;
+  const draw = () => dials.forEach((dl, i) => { const d = lk.dig[i]; dl.firstChild.innerHTML = `<b>${(d + 9) % 10}</b><b>${d}</b><b>${(d + 1) % 10}</b>`; dl.firstChild.style.fontSize = dh * .42 + 'px'; });
+  draw(); lk.node = n;
+  if (lk.on) { lidEl.appendChild(n); Object.assign(n.style, { left: w / 2 - lw / 2 + 'px', top: h - lh - 2 + 'px' }); }
+  else { board.appendChild(n); lk.o = mkObj(n, lid.x + w / 2 - lw / 2, lid.y + h - lh - 2, lw, lh, L.pos || [-w * .3 / G.W, h * .1 / G.H, -12, 22]); }
+  dials.forEach((dl, i) => {
+    let applied = 0;
+    grab(dl, {
+      start() { if (!can(gf) || lk.open) return false; applied = 0; },
+      move(dx, dy) { const st = Math.round(dy / 13); while (applied !== st) { const s = st > applied ? 1 : -1; applied += s; lk.dig[i] = (lk.dig[i] + 10 - s) % 10; audio.click(); } draw();
+        if (lk.dig.join('') === code) { lk.open = true; n.classList.add('open'); audio.pop(); toast('🔓'); saveGift(gf); } },
+      end() { saveGift(gf); },
+    });
+  });
+  let mode, d0;
+  grab(n, {
+    start() { if (!can(gf)) return false; if (!lk.open) { const H = I18N[LANG].how; toast(H.stLock); n.classList.remove('wig'); void n.offsetWidth; n.classList.add('wig'); return false; }
+      if (lk.on) { lk.on = false; lidEl.removeChild(n); board.appendChild(n); lk.o = mkObj(n, lid.x + lid.dx + w / 2 - lw / 2, lid.y + lid.dy + h - lh - 2, lw, lh, null); audio.click(); }
+      d0 = [lk.o.dx, lk.o.dy]; lift(lk.o); },
+    move(dx, dy, vx) { follow(lk.o, d0, dx, dy, vx); },
+    end() { drop(lk.o); saveGift(gf); },
+  });
+}
+// --- a Christmas cracker: pull one end hard until it snaps ---
+const CRACK = [['#b3122a', '#ef6a7c', '#5e0614', '#e8c25a'], ['#1d5a3a', '#55b083', '#0a3520', '#e8c25a'], ['#c29331', '#fbe3a0', '#6e4f10', '#a3192b'], ['#21376a', '#5a7bc0', '#0d1a36', '#e9e9ea'], ['#e9e2d2', '#ffffff', '#a89c84', '#b3122a'], ['#aeb4bc', '#f4f6f8', '#5e656e', '#b3122a'], ['#6fa9cf', '#d4ecfa', '#2f5f82', '#ffffff'], ['#0d6b4c', '#4fc99a', '#043322', '#e9e9ea']];
+function paintCracker(L, T, [base, light, dark, rib], day) {
+  const [cv, g] = mkCanvas(L, T), K = [[0, .5], [.035, .46], [.16, .42], [.215, .24], [.27, .5], [.73, .5], [.785, .24], [.84, .42], [.965, .46], [1, .5]];
+  const rad = x => { const t = x / L; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const [a, ra] = K[i - 1], [b, rb] = K[i], k = (t - a) / (b - a), s = k * k * (3 - 2 * k); return (ra + (rb - ra) * s) * T; } return .5 * T; };
+  const shape = () => { g.beginPath(); for (let x = 0; x <= L; x += L / 80) g.lineTo(x, T / 2 - rad(x));
+    for (let k = 0; k <= 10; k++) g.lineTo(L - (k % 2 ? T * .05 : 0), T * k / 10); for (let x = L; x >= 0; x -= L / 80) g.lineTo(x, T / 2 + rad(x)); for (let k = 10; k >= 0; k--) g.lineTo(k % 2 ? T * .05 : 0, T * k / 10); g.closePath(); };
+  g.save(); shape(); g.clip();
+  g.fillStyle = base; g.fillRect(0, 0, L, T);
+  g.save(); g.globalAlpha = .22; g.strokeStyle = light; g.lineWidth = T * .06; for (let x = -T; x < L + T; x += T * .28) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + T * .6, T); g.stroke(); } g.restore();
+  for (let x = 0; x < L; x += 2) { const r = rad(x); const cg = g.createLinearGradient(0, T / 2 - r, 0, T / 2 + r); cg.addColorStop(0, 'rgba(0,0,0,.45)'); cg.addColorStop(.22, 'rgba(255,255,255,.35)'); cg.addColorStop(.32, 'rgba(255,255,255,.05)'); cg.addColorStop(.75, 'rgba(0,0,0,.12)'); cg.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = cg; g.fillRect(x, T / 2 - r, 2.2, 2 * r); }
+  for (const nx of [.215, .785]) for (let k = 0; k < 14; k++) { const x = L * nx + (Math.random() - .5) * L * .09, r = rad(x); g.strokeStyle = Math.random() < .5 ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.22)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, T / 2 - r); g.quadraticCurveTo(x + (Math.random() - .5) * 6, T / 2, x + (Math.random() - .5) * 4, T / 2 + r); g.stroke(); }
+  grain(g, L, T, .12); g.restore();
+  // ribbon ties at the pinched necks
+  for (const nx of [.215, .785]) { const x = L * nx, r = rad(x) + 2, bw = T * .13; const rg = g.createLinearGradient(x - bw / 2, 0, x + bw / 2, 0); rg.addColorStop(0, 'rgba(0,0,0,.35)'); rg.addColorStop(.4, rib); rg.addColorStop(.55, '#fff8e0'); rg.addColorStop(.7, rib); rg.addColorStop(1, 'rgba(0,0,0,.35)');
+    g.fillStyle = rg; g.fillRect(x - bw / 2, T / 2 - r, bw, 2 * r); g.strokeStyle = rib; g.lineWidth = T * .05; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, T / 2 + r * .8); g.quadraticCurveTo(x + T * .2, T / 2 + r + T * .05, x + T * .12, T * .98); g.stroke(); }
+  // the paper label round the middle
+  const lw = L * .26, lh = T * .56, lx = L / 2 - lw / 2, ly = T / 2 - lh / 2;
+  g.fillStyle = '#f6efe0'; g.beginPath(); g.roundRect(lx, ly, lw, lh, 3); g.fill(); g.strokeStyle = rib === '#b3122a' ? '#b3122a' : '#a07a2c'; g.lineWidth = 1; g.strokeRect(lx + 3, ly + 3, lw - 6, lh - 6);
+  g.fillStyle = '#5a1712'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${Math.min(lh * .42, lw * .3)}px 'PT Serif', serif`; g.fillText(`№ ${day}`, L / 2, T / 2 + lh * .06);
+  const lg = g.createLinearGradient(0, ly, 0, ly + lh); lg.addColorStop(0, 'rgba(0,0,0,.12)'); lg.addColorStop(.3, 'rgba(255,255,255,.15)'); lg.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = lg; g.fillRect(lx, ly, lw, lh);
+  return cv.toDataURL('image/png');
+}
+function buildCracker(gf, sv, { X, Y, w, h, pi, today }) {
+  const vert = h > w * 1.15, Lg = (vert ? h : w) * .96, T = Math.min((vert ? w : h) * .64, Lg * .34), z = 5, hw = Lg / 2 + z;
+  const img = `url(${paintCracker(Lg, T, CRACK[pi % CRACK.length], gf.day)})`, cx = X + w / 2, cy = Y + h / 2, zz = range(9).map(() => (Math.random() - .5) * z * 1.6);
+  const [dcv, dg] = mkCanvas(w, h); dcv.className = 'dust'; dcv.style.zIndex = 1; gf.pc.firstChild.prepend(dcv);
+  const halves = [0, 1].map(i => {
+    const n = el('div', 'crk', board); n.style.backgroundImage = img; n.style.backgroundSize = `${Lg}px ${T}px`; n.style.backgroundPosition = i ? `${-(Lg / 2 - z)}px 0` : '0 0';
+    const pts = zz.map((v, k) => [(i ? z : Lg / 2) + v, T * k / 8]);
+    n.style.clipPath = i ? `polygon(${pts.map(([x, y]) => `${x}px ${y}px`).join(',')},100% 100%,100% 0)` : `polygon(0 0,${pts.map(([x, y]) => `${x}px ${y}px`).join(',')},0 100%)`;
+    hl(gf, n);
+    const off = i ? Lg / 4 - z / 2 : -Lg / 4 + z / 2, hx = vert ? cx : cx + off, hy = vert ? cy + off : cy;
+    const o = mkObj(n, hx - hw / 2, hy - T / 2, hw, T, (i ? sv.hb : sv.ha) || null); o.base = vert ? 90 : 0; o.sign = i ? 1 : -1;
+    if (!(i ? sv.hb : sv.ha) && (sv.snap || state.opened[gf.day])) { const k = Lg * .2 * o.sign; if (vert) o.dy = k; else o.dx = k; }
+    keepInCrate(o); place(o); return o;
+  });
+  gf.lid = halves[0];
+  let snapped = !!(sv.snap || state.opened[gf.day]);
+  // the card is rolled up inside the cracker until it snaps
+  const card = gf.pc.querySelector('.note'); if (!snapped) card.style.visibility = 'hidden';
+  const bits = () => { const r = mulberry(state.seed + gf.day * 3); for (let i = 0; i < 46; i++) { dg.save(); dg.translate(w / 2 + (r() - .5) * w * .8, h / 2 + (r() - .5) * h * .8); dg.rotate(r() * 6); dg.fillStyle = ['#b3122a', '#e8c25a', '#1d5a3a', '#f6efe0', '#21376a'][i % 5]; dg.fillRect(-2.5, -1.2, 4 + r() * 4, 2 + r() * 2); dg.restore(); } };
+  if (snapped) bits();
+  const snap = () => {
+    snapped = true; audio.crack(); setTimeout(() => audio.pop(), 60); bits(); card.style.visibility = '';
+    halves.forEach(o => { const k = Lg * .2 * o.sign; if (vert) o.dy += k; else o.dx += k; o.r = (Math.random() - .5) * 14; keepInCrate(o); o.node.style.transition = 'transform .5s cubic-bezier(.2,1.5,.4,1)'; place(o); });
+    markOpen(gf); saveKind(gf, { snap: 1, ha: frac(halves[0]), hb: frac(halves[1]) });
+  };
+  halves.forEach(o => {
+    let mode, d0;
+    grab(o.node, {
+      start() { if (!can(gf)) return false; mode = snapped ? 'move' : 'pull'; d0 = [o.dx, o.dy]; if (mode === 'move') lift(o); else o.node.style.transition = 'none'; },
+      move(dx, dy, vx) {
+        if (mode === 'move') return follow(o, d0, dx, dy, vx);
+        const out = Math.max(0, (vert ? dy : dx) * o.sign), give = Math.min(out * .12, 9);
+        if (vert) o.dy = d0[1] + give * o.sign; else o.dx = d0[0] + give * o.sign; o.r = (Math.random() - .5) * Math.min(out / 30, 2.5); place(o);
+        if (out > T * 1.2 + 30) { mode = 'move'; snap(); d0 = [o.dx - dx, o.dy - dy]; }
+      },
+      end(dx, dy) {
+        if (mode === 'pull') { o.dx = d0[0]; o.dy = d0[1]; o.r = 0; o.node.style.transition = 'transform .35s cubic-bezier(.3,1.8,.5,1)'; place(o); toast(Math.hypot(dx, dy) < 5 ? `${gf.day} · ${I18N[LANG].how.cracker}` : I18N[LANG].how.stCracker); return; }
+        drop(o); saveKind(gf, { ha: frac(halves[0]), hb: frac(halves[1]) });
+      },
+    });
+  });
+}
+// --- a knitted Christmas stocking on a peg: shake it until the card falls out ---
+const STOCK = [['#b3122a', '#1d5a3a'], ['#1d6a48', '#b3122a'], ['#c3c8cf', '#21376a'], ['#7fb3d5', '#ffffff'], ['#f4efe6', '#b3122a'], ['#21376a', '#d6b25c'], ['#0d7a55', '#f4efe6']];
+function paintStocking(sw, sh, [body, acc], day, mirror) {
+  const [cv, g] = mkCanvas(sw, sh), r = mulberry(state.seed + day * 19);
+  g.save(); if (mirror) { g.translate(sw, 0); g.scale(-1, 1); }
+  const L = sw * .12, R = sw * .6, cb = sh * .22;
+  const leg = () => { g.beginPath(); g.moveTo(L, cb - 2); g.lineTo(L, sh * .66); g.bezierCurveTo(L, sh * .93, sw * .24, sh * .98, sw * .44, sh * .97); g.lineTo(sw * .78, sh * .97);
+    g.bezierCurveTo(sw * .99, sh * .97, sw * .99, sh * .67, sw * .79, sh * .65); g.quadraticCurveTo(sw * .66, sh * .63, R, sh * .52); g.lineTo(R, cb - 2); g.closePath(); };
+  leg(); g.save(); g.clip();
+  g.fillStyle = body; g.fillRect(0, 0, sw, sh);
+  // knitted pattern: stripes, zigzags or little stars
+  const kind = day % 3;
+  if (kind === 0) for (let y = cb + 8; y < sh; y += sh * .13) { g.fillStyle = acc; g.globalAlpha = .85; g.fillRect(0, y, sw, sh * .045); g.globalAlpha = 1; }
+  else if (kind === 1) { g.strokeStyle = acc; g.lineWidth = Math.max(2, sw * .04); for (let y = cb + 12; y < sh * .9; y += sh * .17) { g.beginPath(); for (let x = 0, k = 0; x <= sw; x += sw * .1, k++) g.lineTo(x, y + (k % 2 ? sh * .035 : -sh * .035)); g.stroke(); } }
+  else grid(sw, sh, Math.max(12, sw * .2), (x, y) => { if (y > cb) star5(g, x, y, Math.max(2, sw * .045), acc); });
+  // heel and toe in the other colour
+  g.fillStyle = acc; g.beginPath(); g.ellipse(L + sw * .04, sh * .92, sw * .2, sh * .11, -.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(sw * .95, sh * .83, sw * .17, sh * .19, 0, 0, 7); g.fill();
+  // knit texture and roundness
+  g.globalAlpha = .1; g.strokeStyle = '#000'; g.lineWidth = .8; for (let y = cb; y < sh; y += 4) for (let x = (y / 4 % 2) * 3; x < sw; x += 6) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 1.5, y + 2.5); g.lineTo(x + 3, y); g.stroke(); } g.globalAlpha = 1;
+  const sg = g.createLinearGradient(L, 0, sw, 0); sg.addColorStop(0, 'rgba(255,255,255,.18)'); sg.addColorStop(.35, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = sg; g.fillRect(0, 0, sw, sh);
+  grain(g, sw, sh, .14); g.restore();
+  // fluffy white cuff
+  const cx0 = sw * .05, cx1 = sw * .67, cy0 = sh * .03;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 4; g.shadowOffsetY = 2; g.fillStyle = '#f7f3ea'; g.beginPath(); g.roundRect(cx0, cy0, cx1 - cx0, cb - cy0, 5); g.fill(); g.restore();
+  for (let i = 0; i < (cx1 - cx0) * (cb - cy0) / 14; i++) { const x = cx0 + r() * (cx1 - cx0), y = cy0 + r() * (cb - cy0); g.fillStyle = r() < .5 ? 'rgba(255,255,255,.9)' : 'rgba(200,190,175,.5)'; g.beginPath(); g.arc(x, y, 1 + r() * 2.2, 0, 7); g.fill(); }
+  for (const y of [cy0, cb]) for (let x = cx0 + 3; x < cx1 - 2; x += 5) { g.fillStyle = '#fbf8f1'; g.beginPath(); g.arc(x, y + (r() - .5) * 2, 2.6 + r() * 1.4, 0, 7); g.fill(); }
+  // the hanging loop
+  g.strokeStyle = acc; g.lineWidth = 2.2; g.beginPath(); g.ellipse(cx0 + 6, cy0 + 2, 5, 7, 0, Math.PI * .9, Math.PI * 2.1); g.stroke();
+  g.restore();
+  // the number, stitched on the cuff
+  g.fillStyle = body === '#f4efe6' || body === '#c3c8cf' ? '#b3122a' : body; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${clamp((cb - cy0) * .55, 9, 30)}px 'PT Serif', serif`;
+  g.fillText(`№ ${day}`, mirror ? sw - (cx0 + cx1) / 2 : (cx0 + cx1) / 2, (cy0 + cb) / 2 + 1);
+  return cv.toDataURL('image/png');
+}
+function buildStocking(gf, sv, { X, Y, w, h, pi }) {
+  let sh = h * .94, sw = sh * .7; if (sw > w * .94) { sw = w * .94; sh = sw / .7; }
+  const bx = (w - sw) / 2, by = (h - sh) / 2, mirror = X + w / 2 > (G.X0 + G.X1) / 2, dir = mirror ? -1 : 1;
+  const n = el('div', 'stocking', board); n.style.backgroundImage = `url(${paintStocking(sw, sh, STOCK[pi % STOCK.length], gf.day, mirror)})`; n.style.transformOrigin = mirror ? '62% 4%' : '38% 4%';
+  hl(gf, n);
+  let shaken = !!(sv.shk || state.opened[gf.day]);
+  const aside = () => [dir * w * .38 / G.W, h * .18 / G.H, dir * -68, 21];
+  const o = gf.lid = mkObj(n, X + bx, Y + by, sw, sh, sv.so || (shaken ? aside() : null));
+  const card = gf.note; if (!shaken) card.style.visibility = 'hidden';
+  let mode, d0, ext, last, shakes = 0;
+  grab(n, {
+    start() { if (!can(gf)) return false; mode = shaken ? 'move' : 'shake'; d0 = [o.dx, o.dy]; ext = 0; last = 0; if (mode === 'move') lift(o); else n.style.transition = 'none'; },
+    move(dx, dy, vx) {
+      if (mode === 'move') return follow(o, d0, dx, dy, vx);
+      if (mode === 'out') return;
+      o.r = clamp(dx * .45, -32, 32); o.dx = d0[0] + clamp(dx * .12, -8, 8); place(o);
+      // count each swing back the other way
+      const step = dx - last; last = dx;
+      if (step) { if (!ext || Math.sign(step) === Math.sign(ext)) ext += step; else { if (Math.abs(ext) > 16) { shakes++; audio.jingle(); } ext = step; } }
+      if (shakes >= 4) {
+        shaken = true; mode = 'out'; audio.pop(); card.style.visibility = ''; card.animate([{ transform: card.style.transform + ' translateY(-30%) scale(.8)', opacity: 0 }, { transform: card.style.transform, opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+        const a = aside(); o.dx = a[0] * G.W; o.dy = a[1] * G.H; o.r = a[2]; keepInCrate(o); n.style.transition = 'transform .5s cubic-bezier(.2,1.4,.4,1)'; place(o);
+        markOpen(gf); saveKind(gf, { shk: 1, so: frac(o) });
+      }
+    },
+    end(dx, dy) {
+      if (mode === 'shake') { o.dx = d0[0]; o.r = 0; n.style.transition = 'transform .6s cubic-bezier(.3,1.8,.5,1)'; place(o); toast(Math.hypot(dx, dy) < 5 || shakes === 0 ? `${gf.day} · ${I18N[LANG].how.stocking}` : I18N[LANG].how.stStocking); shakes = 0; return; }
+      drop(o); saveKind(gf, { shk: 1, so: frac(o) });
+    },
+  });
+}
+
+// --- a tiny leather suitcase: two brass latches hold the lid ---
+const SUIT = [['#9a5a2e', '#5e3214'], ['#8c1f24', '#4e0c10'], ['#1d5a46', '#0b3124'], ['#6f9fc0', '#365f80'], ['#d8cdb6', '#8f8064'], ['#b8bcc4', '#6c727c'], ['#22305a', '#0e1630']];
+function paintSuitcase(w, h, pi, day) {
+  const [cv, g] = mkCanvas(w, h), S = Math.min(w, h), [base, dark] = SUIT[pi % SUIT.length], r = mulberry(state.seed + day * 13), rad = clamp(S * .08, 6, 14), e = clamp(S * .05, 4, 9);
+  g.fillStyle = dark; g.beginPath(); g.roundRect(0, 0, w, h, rad); g.fill();
+  g.fillStyle = base; g.beginPath(); g.roundRect(e, e, w - 2 * e, h - 2 * e, rad * .7); g.fill();
+  const lg = g.createLinearGradient(0, 0, w, h); lg.addColorStop(0, 'rgba(255,255,255,.2)'); lg.addColorStop(.5, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = lg; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < w * h / 25; i++) { g.fillStyle = r() < .5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.06)'; g.fillRect(r() * w, r() * h, 1, 1); }
+  g.setLineDash([3, 3]); g.strokeStyle = 'rgba(255,240,210,.45)'; g.lineWidth = 1; g.beginPath(); g.roundRect(e + 3, e + 3, w - 2 * e - 6, h - 2 * e - 6, rad * .6); g.stroke(); g.setLineDash([]);
+  // two leather straps down the front
+  const sw = clamp(S * .09, 7, 16);
+  for (const fx of [.27, .73]) { const x = w * fx - sw / 2; g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 3; g.shadowOffsetX = 1; g.fillStyle = '#5a3418'; g.fillRect(x, 0, sw, h); g.restore();
+    g.fillStyle = 'rgba(255,220,170,.12)'; g.fillRect(x + 1, 0, sw * .3, h); g.setLineDash([2.5, 2.5]); g.strokeStyle = 'rgba(255,225,180,.55)'; g.beginPath(); g.moveTo(x + 2, 0); g.lineTo(x + 2, h); g.moveTo(x + sw - 2, 0); g.lineTo(x + sw - 2, h); g.stroke(); g.setLineDash([]); }
+  // the handle on top
+  const hw = clamp(w * .16, 14, 50), hy = e + clamp(S * .04, 3, 8), hh = clamp(S * .11, 8, 20);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 4; g.shadowOffsetY = 2; g.strokeStyle = '#3a200c'; g.lineWidth = clamp(S * .04, 3, 8); g.beginPath(); g.roundRect(w / 2 - hw, hy, hw * 2, hh, hh / 2); g.stroke(); g.restore();
+  g.strokeStyle = 'rgba(255,220,170,.25)'; g.lineWidth = 1; g.beginPath(); g.roundRect(w / 2 - hw, hy - 1, hw * 2, hh, hh / 2); g.stroke();
+  for (const x of [w / 2 - hw, w / 2 + hw]) { const bg = g.createLinearGradient(x - 4, 0, x + 4, 0); bg.addColorStop(0, '#7a5212'); bg.addColorStop(.5, '#f3d58a'); bg.addColorStop(1, '#a87a22'); g.fillStyle = bg; g.fillRect(x - 4, hy + hh / 2 - 4, 8, 8); }
+  // brass corner caps
+  const k = clamp(S * .12, 8, 18);
+  for (const [x, y, sx, sy] of [[0, 0, 1, 1], [w, 0, -1, 1], [0, h, 1, -1], [w, h, -1, -1]]) { g.save(); g.translate(x, y); g.scale(sx, sy); const cg = g.createLinearGradient(0, 0, k, k); cg.addColorStop(0, '#f3d98c'); cg.addColorStop(1, '#7c5714'); g.fillStyle = cg; g.beginPath(); g.moveTo(0, k); g.lineTo(0, rad); g.quadraticCurveTo(0, 0, rad, 0); g.lineTo(k, 0); g.quadraticCurveTo(k * .4, k * .4, 0, k); g.fill(); g.restore(); }
+  // travel stickers
+  const st = [['#f4efe6', '#b3122a', 'ЖАҢА ЖЫЛ'], ['#21376a', '#f6dc8e', '★ 2027 ★'], ['#0d7a55', '#fff', '❄'], ['#e2b54a', '#5a1712', '✦']];
+  const ns = S > 110 ? 3 : 2;
+  for (let i = 0; i < ns; i++) {
+    const [bgc, fg, txt] = st[(day + i) % st.length], x = w * (.4 + r() * .45), y = h * (.35 + r() * .45), R = clamp(S * (.12 + r() * .05), 9, 28);
+    g.save(); g.translate(x, y); g.rotate((r() - .5) * .8); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 2; g.shadowOffsetY = 1; g.fillStyle = bgc;
+    if (i % 2) { g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); } else { g.beginPath(); g.roundRect(-R * 1.5, -R * .7, R * 3, R * 1.4, 3); g.fill(); }
+    g.shadowColor = 'transparent'; g.strokeStyle = fg; g.globalAlpha = .7; g.lineWidth = 1; if (i % 2) { g.beginPath(); g.arc(0, 0, R * .8, 0, 7); g.stroke(); } else g.strokeRect(-R * 1.5 + 3, -R * .7 + 3, R * 3 - 6, R * 1.4 - 6); g.globalAlpha = 1;
+    g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${txt.length > 2 ? R * .42 : R * .9}px Montserrat, sans-serif`; g.fillText(txt, 0, 1);
+    g.globalAlpha = .25; g.fillStyle = '#000'; for (let j = 0; j < 30; j++) g.fillRect((r() - .5) * R * 2.6, (r() - .5) * R * 1.3, 1, 1); g.restore();
+  }
+  grain(g, w, h, .12);
+  return cv.toDataURL('image/png');
+}
+function buildLatches(gf, sv, lidEl, w, h, legacy) {
+  const S = Math.min(w, h), lw = clamp(S * .13, 14, 28), lh = lw * 1.15, sw = clamp(S * .09, 7, 16);
+  gf.latches = [.27, .73].map((fx, i) => {
+    const n = el('i', 'latch', lidEl, '<i></i>'), l = { node: n, open: !!(legacy || (sv.la && sv.la[i])) };
+    Object.assign(n.style, { left: w * fx - lw / 2 + 'px', top: h - lh - clamp(S * .05, 4, 9) + 'px', width: lw + 'px', height: lh + 'px' });
+    if (l.open) n.classList.add('open');
+    n.addEventListener('pointerdown', e => {
+      e.stopPropagation(); e.preventDefault(); audio.init(); if (busy) return;
+      if (gf.st === 'locked' && !state.opened[gf.day]) return deny(gf);
+      if (l.open) return; l.open = true; n.classList.add('open'); audio.latch(); saveGift(gf);
+    });
+    return l;
+  });
+}
+
+// --- what's packed round every card: crinkled tissue paper, sweets, confetti and glitter ---
+const TISSUE = [['#f6c9d2', '#e9a7b6'], ['#cfeadc', '#a6d3bd'], ['#fbf3dc', '#e8dcb6'], ['#cfe2f3', '#a7c5e2'], ['#ece6f6', '#cbc1e3'], ['#f8e4a6', '#e2c46a'], ['#ffffff', '#dde2e8']];
+function addFilling(cav, w, h, day) {
+  const r = mulberry(state.seed + day * 101), S = Math.min(w, h), gold = GOLDEN.has(day) || day === 25;
+  const [bc, b] = mkCanvas(w, h), [fc, f] = mkCanvas(w, h); bc.className = 'fill bk'; fc.className = 'fill fr'; cav.append(bc, fc);
+  // two or three sheets of tissue, each puffing out of a different corner
+  const pal = gold ? [TISSUE[5], ['#fff6d8', '#f0d68a'], TISSUE[6]] : [0, 1, 2].map(() => TISSUE[Math.floor(r() * TISSUE.length)]);
+  const corners = [[0, 0], [1, 0], [1, 1], [0, 1]].sort(() => r() - .5);
+  for (let k = 0; k < 2 + (S > 120 ? 1 : 0); k++) {
+    const [c1, c2] = pal[k % pal.length], [ux, uy] = corners[k], cx = w * (ux ? .78 : .22), cy = h * (uy ? .78 : .22), R = S * (.42 + r() * .12);
+    b.save(); b.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * Math.PI * 2, j = .82 + r() * .28; b.lineTo(cx + Math.cos(a) * R * j * (w / S) ** .5, cy + Math.sin(a) * R * j * (h / S) ** .5); } b.closePath();
+    b.shadowColor = 'rgba(40,20,5,.35)'; b.shadowBlur = 5; b.shadowOffsetY = 2; const tg = b.createRadialGradient(cx, cy, 0, cx, cy, R); tg.addColorStop(0, c1); tg.addColorStop(1, c2); b.fillStyle = tg; b.globalAlpha = .94; b.fill(); b.globalAlpha = 1; b.shadowColor = 'transparent'; b.clip();
+    // crumpled facets and creases
+    for (let i = 0; i < 26; i++) { const x = cx + (r() - .5) * R * 2, y = cy + (r() - .5) * R * 2, s = 6 + r() * R * .4; b.fillStyle = r() < .5 ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.07)'; b.beginPath(); b.moveTo(x, y); b.lineTo(x + s, y + (r() - .5) * s); b.lineTo(x + (r() - .5) * s, y + s); b.closePath(); b.fill(); }
+    for (let i = 0; i < 18; i++) { const x = cx + (r() - .5) * R * 2, y = cy + (r() - .5) * R * 2, a = r() * 6.3, L = 6 + r() * R * .5; b.strokeStyle = r() < .5 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.13)'; b.lineWidth = .6 + r() * .6; b.beginPath(); b.moveTo(x, y); b.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); b.lineTo(x + Math.cos(a + .6) * L * 1.4, y + Math.sin(a + .6) * L * 1.4); b.stroke(); }
+    b.restore();
+  }
+  // paper confetti scattered round the edges
+  const cc = gold ? ['#e2b54a', '#fff3c4', '#c29331', '#ffffff'] : ['#b3122a', '#e8c25a', '#1d5a3a', '#f6efe0', '#21376a', '#7fb7d9', '#b9c0c8', '#ff7ab3'];
+  const edgePt = m => { const side = Math.floor(r() * 4), t = r(), d = r() * m; return side === 0 ? [t * w, d] : side === 1 ? [t * w, h - d] : side === 2 ? [d, t * h] : [w - d, t * h]; };
+  for (let i = 0; i < 40 + S / 6; i++) { const [x, y] = edgePt(S * .14); b.save(); b.translate(x, y); b.rotate(r() * 6); b.fillStyle = cc[i % cc.length]; if (r() < .3) { b.beginPath(); b.arc(0, 0, 1.5 + r() * 1.5, 0, 7); b.fill(); } else b.fillRect(-2.5, -1.2, 3 + r() * 4, 2 + r() * 1.5); b.restore(); }
+  // a few sweets on top, tucked into the corners so they don't hide the writing
+  const cs = clamp(S * .11, 7, 22), pos = [[0, 0], [1, 0], [1, 1], [0, 1]].sort(() => r() - .5).slice(0, S > 100 ? 3 : 2);
+  const kinds = gold ? ['coin', 'coin', 'bonbon', 'mint'] : ['bonbon', 'mint', 'cane', 'bonbon', 'coin'];
+  pos.forEach(([ux, uy], i) => { const x = ux ? w - cs * (.9 + r() * .5) : cs * (.9 + r() * .5), y = uy ? h - cs * (.8 + r() * .4) : cs * (.8 + r() * .4); sweet(f, kinds[(day + i) % kinds.length], x, y, cs, r() * 6, r); });
+  // glitter
+  for (let i = 0; i < 50 + S / 4; i++) { const [x, y] = edgePt(S * .1), s = .6 + r() * 1.3; f.fillStyle = gold || r() < .5 ? `rgba(255,${215 + r() * 40 | 0},${120 + r() * 100 | 0},${.6 + r() * .4})` : `rgba(${200 + r() * 55 | 0},${220 + r() * 35 | 0},255,${.6 + r() * .4})`; f.fillRect(x, y, s, s); }
+  for (let i = 0; i < 5 + S / 40; i++) { const [x, y] = edgePt(S * .1), s = 2 + r() * 3; f.fillStyle = 'rgba(255,255,240,.95)'; f.beginPath(); f.moveTo(x, y - s); f.lineTo(x + s * .25, y); f.lineTo(x, y + s); f.lineTo(x - s * .25, y); f.closePath(); f.moveTo(x - s, y); f.lineTo(x, y - s * .25); f.lineTo(x + s, y); f.lineTo(x, y + s * .25); f.fill(); }
+}
+function sweet(g, kind, x, y, s, a, r) {
+  g.save(); g.translate(x, y); g.rotate(a);
+  const shine = (rx, ry) => { const hg = g.createRadialGradient(-rx * .35, -ry * .4, 0, 0, 0, Math.max(rx, ry)); hg.addColorStop(0, 'rgba(255,255,255,.75)'); hg.addColorStop(.35, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = hg; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 7); g.fill(); };
+  if (kind === 'bonbon') {
+    const c = ['#c3132c', '#1e8a5a', '#2b5fb0', '#e2a93b', '#c03aa0'][Math.floor(r() * 5)];
+    shadowed(g, () => { g.fillStyle = c; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * s * .42, 0); g.lineTo(d * s * 1.02, -s * .42); g.quadraticCurveTo(d * s * .9, 0, d * s * 1.02, s * .42); g.closePath(); g.fill(); } g.beginPath(); g.ellipse(0, 0, s * .55, s * .4, 0, 0, 7); g.fill(); }, 3, 1.5);
+    g.save(); g.beginPath(); g.ellipse(0, 0, s * .55, s * .4, 0, 0, 7); g.clip(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = s * .09; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * s * .24 - s * .2, -s * .5); g.lineTo(k * s * .24 + s * .2, s * .5); g.stroke(); } g.restore();
+    shine(s * .55, s * .4); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = .8; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * s * .5, 0); g.lineTo(d * s * .95, -s * .25); g.moveTo(d * s * .5, 0); g.lineTo(d * s * .95, s * .25); g.stroke(); }
+  } else if (kind === 'mint') {
+    shadowed(g, () => { g.fillStyle = '#fbfaf6'; g.beginPath(); g.arc(0, 0, s * .5, 0, 7); g.fill(); }, 3, 1.5);
+    g.fillStyle = '#d0142c'; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, s * .46, k * Math.PI / 3, k * Math.PI / 3 + .5); g.quadraticCurveTo(s * .1 * Math.cos(k), s * .1 * Math.sin(k), 0, 0); g.fill(); }
+    shine(s * .5, s * .5);
+  } else if (kind === 'cane') {
+    const path = () => { g.beginPath(); g.moveTo(-s * .1, s * .9); g.lineTo(-s * .1, -s * .25); g.arc(s * .2, -s * .25, s * .3, Math.PI, 0); };
+    g.lineCap = 'round'; shadowed(g, () => { path(); g.strokeStyle = '#fbfaf6'; g.lineWidth = s * .24; g.stroke(); }, 3, 1.5);
+    path(); g.lineCap = 'butt'; g.setLineDash([s * .16, s * .16]); g.strokeStyle = '#d0142c'; g.lineWidth = s * .24; g.stroke(); g.setLineDash([]);
+    path(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = s * .05; g.stroke();
+  } else {
+    // a gold-foil chocolate coin with a star
+    shadowed(g, () => { const cg = g.createLinearGradient(-s * .5, -s * .5, s * .5, s * .5); cg.addColorStop(0, '#fff3c4'); cg.addColorStop(.4, '#e2b54a'); cg.addColorStop(1, '#8e6416'); g.fillStyle = cg; g.beginPath(); g.arc(0, 0, s * .5, 0, 7); g.fill(); }, 3, 1.5);
+    g.strokeStyle = 'rgba(110,70,10,.6)'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, s * .4, 0, 7); g.stroke(); star5(g, 0, 0, s * .24, 'rgba(140,90,15,.7)');
+  }
+  g.restore();
+}
+const BUILD = { zip: buildZip, scratch: buildScratch, slide: buildSlide, tin: buildTin, env: buildEnv, cracker: buildCracker, stocking: buildStocking };
+
+/* =========================================================
+   8. DRAW THE BOARD
+   ========================================================= */
+const board = $('board'); let LY = null, TOP = 0;
+function renderGrid() {
+  busy = false; state.obj = state.obj || {};
+  // no frame: the gifts fill the whole screen, separated only by thin wooden dividers
+  // the crate starts under the header bar with the lights, progress row and countdown
+  if (!$('dots').firstChild) updHud();
+  TOP = Math.ceil($('hud').getBoundingClientRect().bottom + 5); document.documentElement.style.setProperty('--top', TOP + 'px');
+  const W = innerWidth, H = innerHeight - TOP, OX = 0, OY = 0;
+  LY = genLayout(W, H);
+  const { cols, regions } = LY, cw = W / cols, ch = H / LY.rows, g = 3, today = todayNum();
+  G = { W, H, X0: 0, Y0: 0, X1: W, Y1: H };
+  board.replaceChildren(); GIFTS = {}; topZ = 20;
+  const rects = regions.map(cl => { const xs = cl.map(c => c % cols), ys = cl.map(c => Math.floor(c / cols)), bx = Math.min(...xs), by = Math.min(...ys); return { bx, by, x: bx * cw + g, y: by * ch + g, w: (Math.max(...xs) - bx + 1) * cw - 2 * g, h: (Math.max(...ys) - by + 1) * ch - 2 * g, g }; });
+  const box = board.appendChild(paintDividers(W, H, rects)); box.className = 'dividers';
+  Object.assign(box.style, { left: 0, top: 0, width: W + 'px', height: H + 'px' });
+  // twelve kinds of packaging spread over days 1–24 (day 25 is always the grand ribbon box); tiny compartments get the kinds that fit them
+  const kr = mulberry(state.seed + 99), KINDS = ['rib', 'rib', 'zip', 'zip', 'scratch', 'scratch', 'slide', 'slide', 'cracker', 'cracker', 'lock', 'lock', 'env', 'env', 'tape', 'tape', 'seal', 'seal', 'tin', 'tin', 'stocking', 'stocking', 'suitcase', 'suitcase'];
+  for (let i = KINDS.length - 1; i > 0; i--) { const j = Math.floor(kr() * (i + 1)); [KINDS[i], KINDS[j]] = [KINDS[j], KINDS[i]]; }
+  rects.forEach((q, r) => {
+    const day = LY.day[r], pi = LY.col[r], P = PAPERS[pi], S = Math.min(q.w, q.h);
+    let fast = day === 25 ? 'rib' : KINDS[day - 1];
+    if ((S < 90 && ['env', 'lock', 'zip'].includes(fast)) || (S < 66 && fast === 'suitcase')) fast = S < 60 ? 'tape' : ['slide', 'scratch', 'rib', 'seal'][day % 4];
+    const style = day === 25 ? 'cross' : fast === 'seal' ? 'cord' : P.id === 'kraft' ? 'twine' : ['cross', 'vert', 'horiz', 'corner', 'cross'][(day * 5 + 3) % 5];
+    buildGift({ day, pi, P, style, fast, X: OX + q.x, Y: OY + q.y, w: q.w, h: q.h, lx: q.x, ly: q.y, today });
+  });
+  fitNotes(); updHud();
+  // if the big card is open, its little twin in the box stays hidden
+  if (cardSrc) { cardSrc = GIFTS[cardDay] ? GIFTS[cardDay].note : null; if (cardSrc) cardSrc.style.visibility = 'hidden'; }
+}
+
+/* ---------- progress row and countdown ---------- */
+function updHud() {
+  const td = todayNum();
+  $('dots').innerHTML = range(25).map(i => { const d = i + 1, o = state.opened[d];
+    const c = [state.done[d] ? 'done' : '', o ? 'open' : isUnlocked(d) ? 'awake' : '', d === td && !o ? 'today' : '', GOLDEN.has(d) && o ? 'gold' : '', d === 25 ? 'big' : ''].filter(Boolean).join(' ');
+    return `<i class="${c}"></i>`; }).join('');
+  tick();
+}
+function tick() {
+  const now = Date.now(), cd = $('cd'); let nx = 0;
+  for (let d = 1; d <= 25; d++) if (unlockTime(d).getTime() > now) { nx = d; break; }
+  if (!nx) { cd.textContent = T('allOpen'); return; }
+  const s = Math.floor((unlockTime(nx) - now) / 1000), dd = Math.floor(s / 86400), p = n => String(n).padStart(2, '0');
+  cd.textContent = T('next', (dd ? T('dd', dd) + ' ' : '') + `${p(Math.floor(s % 86400 / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`);
+}
+setInterval(tick, 1000);
+function fitNotes() {
+  board.querySelectorAll('.note').forEach(n => {
+    const t = n.querySelector('.nt'); let fs = parseFloat(t.style.fontSize);
+    for (let i = 0; i < 40 && fs > 6 && (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1 || t.scrollWidth > t.clientWidth + 1); i++) { fs *= .9; t.style.fontSize = fs + 'px'; }
+  });
+}
+
+/* ---------- card, menu, settings, journal ---------- */
+let cardDay = 0, cardSrc = null, cardBusy = false;
+document.documentElement.style.setProperty('--orn', ornTile('rgba(226,181,74,.2)'));
+function fillBig() {
+  const b = $('bigCard'), c = cardHTML(cardDay); b.className = c.cls; b.innerHTML = c.html + '<i class="shine"></i>'; b.style.padding = '28px 30px 0';
+  const t = b.querySelector('.nt'); t.textContent = taskText(cardDay); t.style.fontSize = '34px';
+  for (let i = 0; i < 40 && (b.scrollHeight > b.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1); i++) t.style.fontSize = parseFloat(t.style.fontSize) * .92 + 'px';
+  const gold = GOLDEN.has(cardDay), cb = $('cardBack'); cb.className = gold ? 'golden' : '';
+  cb.innerHTML = `<div class="cb"><span>✦ ${gold ? T('goldStamp') : '2027'} ✦</span><b>${cardDay}</b><span>${T('docTitle')}</span></div>`;
+}
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// where the little card in the box is, as a move from the big card's place
+function fromSrc(src) {
+  const f = $('flip'), a = src.getBoundingClientRect(), b = f.getBoundingClientRect();
+  return { dx: a.left + a.width / 2 - (b.left + b.width / 2), dy: a.top + a.height / 2 - (b.top + b.height / 2), sx: Math.max(.05, a.width / f.offsetWidth), sy: Math.max(.05, a.height / f.offsetHeight) };
+}
+function showCard(day) {
+  const m = $('card'); if (m.classList.contains('show') || cardBusy) return;
+  cardDay = day; m.classList.add('hide-text'); fillBig(); updDone();
+  const f = $('flip'), src = GIFTS[day] && GIFTS[day].note, gold = GOLDEN.has(day);
+  const land = () => {
+    cardBusy = false; m.classList.remove('flying', 'hide-text'); audio.tada();
+    const sh = $('bigCard').querySelector('.shine'); if (sh) { void sh.offsetWidth; sh.classList.add('go'); }
+    const b = f.getBoundingClientRect(); confetti(b.left + b.width / 2, b.top + b.height * .3, gold ? 120 : 45, gold || day === 25 ? 'gold' : null);
+  };
+  m.classList.add('show', 'flying');
+  if (!src || !src.isConnected || reduceMotion() || !f.animate) return land();
+  const { dx, dy, sx, sy } = fromSrc(src); cardSrc = src; src.style.visibility = 'hidden'; cardBusy = true;
+  audio.whoosh();
+  const an = f.animate([
+    { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy}) rotateY(0deg)`, offset: 0 },
+    { transform: 'translate(0,0) scale(1.12) rotateY(180deg)', offset: .55 },
+    { transform: 'translate(0,0) scale(1) rotateY(360deg)', offset: 1 },
+  ], { duration: 1150, easing: 'cubic-bezier(.33,.75,.35,1)' });
+  an.onfinish = land;
+}
+function closeCard() {
+  const m = $('card'); if (!m.classList.contains('show') || cardBusy) return;
+  const src = cardSrc, f = $('flip'); cardSrc = null;
+  const done = () => { if (src) src.style.visibility = ''; m.style.transition = 'none'; m.classList.remove('show', 'flying'); void m.offsetWidth; m.style.transition = ''; cardBusy = false; };
+  if (!src || !src.isConnected || reduceMotion() || !f.animate) { if (src) src.style.visibility = ''; m.classList.remove('show', 'flying'); return; }
+  const { dx, dy, sx, sy } = fromSrc(src); cardBusy = true; m.classList.add('flying'); m.style.background = 'rgba(10,6,3,0)'; audio.whoosh();
+  const an = f.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }], { duration: 420, easing: 'cubic-bezier(.5,0,.75,.5)' });
+  an.onfinish = () => { m.style.background = ''; done(); };
+}
+const updDone = () => $('doneBtn').textContent = state.done[cardDay] ? T('learned') : T('learn');
+$('doneBtn').onclick = e => {
+  if (state.done[cardDay]) delete state.done[cardDay]; else { state.done[cardDay] = Date.now(); audio.reveal(); confetti(e.clientX, e.clientY, 80); }
+  save(); updDone(); renderGrid(); fillBig();
+};
+$('closeCard').onclick = closeCard;
+$('card').onclick = e => { if (e.target.id === 'card') closeCard(); };
+
+function applyLang() {
+  document.documentElement.lang = LANG; document.title = T('docTitle'); $('bLang').textContent = T('langBtn');
+  document.querySelectorAll('[data-i18n]').forEach(n => n.innerHTML = T(n.dataset.i18n));
+  updDone(); if (!busy) renderGrid();
+}
+$('menuBtn').onclick = e => { e.stopPropagation(); $('menu').classList.toggle('show'); $('menuBtn').classList.toggle('on'); };
+$('bLang').onclick = () => { LANG = LANG === 'kk' ? 'en' : 'kk'; state.lang = LANG; save(); applyLang(); };
+$('bSound').onclick = () => { audio.init(); audio.on = !audio.on; $('bSound').classList.toggle('off', !audio.on); };
+const toggleClean = () => { $('menu').classList.remove('show'); document.body.classList.toggle('clean'); };
+$('bClean').onclick = toggleClean;
+addEventListener('keydown', e => {
+  if (/TEXTAREA|INPUT/.test(e.target.tagName)) return;
+  if (e.key === 'h' || e.key === 'H') toggleClean();
+  if (e.key === 'Escape') { closeCard(); document.querySelectorAll('#settings,#journal').forEach(m => m.classList.remove('show')); }
+});
+let lastDay = currentDay();
+setInterval(() => { const d = currentDay(); if (d !== lastDay && !busy) { lastDay = d; renderGrid(); } }, 30000);
+let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!busy) renderGrid(); }, 250); });
+
+const ti = $('taskInput'), lines = () => ti.value.split('\n').map(s => s.trim()).filter(Boolean);
+const updCount = () => { const n = lines().length, c = $('taskCount'); c.textContent = T('count', n) + (n > 25 ? T('countMore') : ''); c.className = 'count ' + (n === 25 ? 'ok' : n < 25 ? 'bad' : ''); };
+ti.oninput = updCount;
+$('bSettings').onclick = () => { $('menu').classList.remove('show'); ti.value = state.tasks.join('\n'); $('startInput').value = state.start; $('testInput').checked = !!state.test; updCount(); $('settings').classList.add('show'); };
+$('closeSettings').onclick = () => $('settings').classList.remove('show');
+const readSettings = () => { const L = lines(); if (L.length < 25) { toast(T('need', L.length)); return null; } return { tasks: L.slice(0, 25), start: $('startInput').value || state.start, test: $('testInput').checked }; };
+$('saveSettings').onclick = () => {
+  const r = readSettings(); if (!r) return; const reload = r.test !== !!state.test;
+  Object.assign(state, r); save(); if (reload) return location.reload();
+  $('settings').classList.remove('show'); renderGrid(); toast(T('saved'));
+};
+$('reshuffle').onclick = () => { const r = readSettings(); if (!r || !confirm(T('confShuffle'))) return; state = freshLayout({ ...r, lang: LANG }); persisted.opened = {}; persisted.done = {}; persisted.obj = {}; save(); location.reload(); };
+$('resetProg').onclick = () => { if (!confirm(T('confReset'))) return; state.opened = {}; state.done = {}; state.obj = {}; persisted.opened = {}; persisted.done = {}; persisted.obj = {}; save(); location.reload(); };
+function renderJournal() {
+  const list = $('jList'); list.replaceChildren();
+  for (let d = 1; d <= 25; d++) {
+    const open = !!state.opened[d], done = !!state.done[d], row = el('div', 'jrow' + (open ? '' : ' sealed') + (done ? ' done' : ''), list);
+    el('div', 'n', row).textContent = d;
+    el('div', 't', row).textContent = open ? taskText(d) : isUnlocked(d) ? T('jWaiting') : T('jSealed', unlockTime(d).toLocaleDateString(T('locale'), { month: 'long', day: 'numeric' }));
+    if (open) { const b = el('button', 'ckb', row); b.textContent = done ? '✓' : ''; b.onclick = () => { if (state.done[d]) delete state.done[d]; else state.done[d] = Date.now(); save(); renderJournal(); renderGrid(); }; }
+  }
+}
+$('bJournal').onclick = () => { $('menu').classList.remove('show'); renderJournal(); $('journal').classList.add('show'); };
+$('closeJournal').onclick = () => $('journal').classList.remove('show');
+document.querySelectorAll('#settings,#journal').forEach(m => m.onclick = e => { if (e.target === m) m.classList.remove('show'); });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#menu,#menuBtn')) { $('menu').classList.remove('show'); $('menuBtn').classList.remove('on'); } });
+
+// a warm light that follows the pointer
+let lq = 0; addEventListener('pointermove', e => { if (lq) return; lq = requestAnimationFrame(() => { lq = 0; const r = document.documentElement.style; r.setProperty('--lx', (e.clientX / innerWidth * 100).toFixed(1) + '%'); r.setProperty('--ly', (e.clientY / innerHeight * 100).toFixed(1) + '%'); }); }, { passive: true });
+/* ---------- light snow over the crate ---------- */
+const snow = $('snow'), sg = snow.getContext('2d'); let flakes = [], sT = 0;
+const newFlake = anywhere => { const r = .6 + Math.random() ** 2 * 2.3; return { x: Math.random() * innerWidth, y: anywhere ? Math.random() * innerHeight : -6, r, v: .22 + r * .26 + Math.random() * .2, a: Math.random() * 6.3, s: .4 + Math.random() * .8, o: .3 + Math.random() * .5 }; };
+function snowSize() {
+  const d = Math.min(2, devicePixelRatio || 1); snow.width = innerWidth * d; snow.height = innerHeight * d; sg.setTransform(d, 0, 0, d, 0, 0);
+  const n = clamp(Math.round(innerWidth * innerHeight / 11000), 30, 140); while (flakes.length < n) flakes.push(newFlake(true)); flakes.length = n;
+}
+function snowLoop(t) {
+  const dt = Math.min(3, sT ? (t - sT) / 16.7 : 1); sT = t; sg.clearRect(0, 0, innerWidth, innerHeight); sg.fillStyle = '#fff';
+  for (const f of flakes) {
+    f.y += f.v * dt; f.a += .012 * dt * f.s; f.x += (Math.sin(f.a) * .35 * f.s + .08) * dt;
+    if (f.y > innerHeight + 6) Object.assign(f, newFlake(false)); if (f.x > innerWidth + 6) f.x = -6;
+    sg.globalAlpha = f.o; sg.beginPath(); sg.arc(f.x, f.y, f.r, 0, 7); sg.fill();
+  }
+  requestAnimationFrame(snowLoop);
+}
+if (!reduceMotion()) { snowSize(); addEventListener('resize', snowSize); requestAnimationFrame(snowLoop); }
+
+/* ---------- a string of fairy lights along the top ---------- */
+const LIGHTC = ['#ff4b4b', '#ffd24a', '#4bd88a', '#4bb4ff', '#ff7ad9', '#fff1c9'];
+function buildLights() {
+  const W = innerWidth, n = Math.max(2, Math.round(W / 190)), seg = W / n, sag = 15, per = 5;
+  const y = x => 3 + sag * Math.sin(Math.PI * ((x % seg) / seg));
+  let d = ''; for (let x = 0; x <= W; x += 4) d += (x ? 'L' : 'M') + x + ' ' + y(x).toFixed(1);
+  let html = `<svg width="${W}" height="40"><path d="${d}" fill="none" stroke="#1d1a14" stroke-width="1.6"/></svg>`;
+  for (let s = 0, k = 0; s < n; s++) for (let i = 0; i < per; i++, k++) {
+    const t = (i + .5) / per, x = (s + t) * seg, ang = Math.atan(sag * Math.PI / seg * Math.cos(Math.PI * t)) * 180 / Math.PI;
+    html += `<i class="bulb" style="left:${x.toFixed(1)}px;top:${y(x).toFixed(1)}px;rotate:${ang.toFixed(1)}deg;--c:${LIGHTC[k % LIGHTC.length]};--d:${(-Math.random() * 4).toFixed(2)}s;--t:${(1.6 + Math.random() * 2.6).toFixed(2)}s"></i>`;
+  }
+  $('lights').innerHTML = html;
+}
+buildLights(); let lT; addEventListener('resize', () => { clearTimeout(lT); lT = setTimeout(buildLights, 200); });
+
+/* ---------- first visit: nobody gets in until they have written their own 25 skills ---------- */
+const gInputs = range(25).map(i => { const li = el('li', null, $('gList')), inp = el('input', null, li); inp.type = 'text'; inp.maxLength = 140; inp.autocomplete = 'off'; return inp; });
+const gVals = () => gInputs.map(i => i.value.replace(/\s+/g, ' ').trim());
+function gUpd() {
+  const v = gVals(), n = v.filter(Boolean).length;
+  gInputs.forEach((inp, i) => inp.parentNode.classList.toggle('ok', !!v[i]));
+  $('gCount').textContent = n === 25 ? T('gReady') : T('gNeed', 25 - n); $('gCount').className = 'count ' + (n === 25 ? 'ok' : '');
+  $('gGo').disabled = n < 25;
+}
+function gLangUpd() {
+  $('gLang').textContent = T('langBtn');
+  // example ideas in grey, in the chosen language; they don't count until you write your own
+  gInputs.forEach((inp, i) => { const [k, e] = DEFAULT_TASKS[i].split('|').map(s => s.trim()); inp.placeholder = LANG === 'en' ? e : k; });
+  gUpd();
+}
+gInputs.forEach((inp, i) => {
+  inp.addEventListener('input', gUpd);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); (gInputs[i + 1] || $('gGo')).focus(); } });
+  // pasting a list fills this line and the ones after it
+  inp.addEventListener('paste', e => {
+    const lines = (e.clipboardData || window.clipboardData).getData('text').split(/\r?\n/).map(s => s.replace(/^\s*(\d+[.)]|[-*•])\s*/, '').trim()).filter(Boolean);
+    if (lines.length < 2) return; e.preventDefault();
+    lines.slice(0, 25 - i).forEach((t, k) => gInputs[i + k].value = t); gUpd(); (gInputs[Math.min(24, i + lines.length)]).focus();
+  });
+});
+$('gLang').onclick = () => { LANG = LANG === 'kk' ? 'en' : 'kk'; state.lang = LANG; save(); applyLang(); gLangUpd(); };
+$('gGo').onclick = () => {
+  const v = gVals(); if (v.some(t => !t)) return gUpd();
+  // a fresh calendar of their own: new secret order and layout, real dates (test mode off)
+  state = freshLayout({ tasks: v, start: $('gStart').value || state.start, test: false, lang: LANG, setup: 1 });
+  persisted.opened = {}; persisted.done = {}; persisted.obj = {}; save(); location.reload();
+};
+if (!state.setup) {
+  // keep anything they already wrote themselves, but not the built-in examples
+  if (state.tasks.join('\n') !== DEFAULT_TASKS.join('\n')) state.tasks.forEach((t, i) => gInputs[i].value = t);
+  $('gStart').value = state.start; gLangUpd();
+  document.body.classList.add('gating'); $('gate').classList.add('show');
+  setTimeout(() => gInputs.find(i => !i.value)?.focus(), 400);
+}
+
+applyLang();
+document.fonts && document.fonts.ready.then(() => { if (!busy) renderGrid(); });
+if (new URLSearchParams(location.search).has('debug')) window.__app = { state: () => state, LY: () => LY };
+</script>
+</body>
+</html>
