@@ -26,7 +26,8 @@ The top bar shows a string of fairy lights, 25 dots for your progress (lit = ope
 
 Nothing disappears: lids, ribbons, locks and tape stay wherever you put them inside the crate, and the app remembers. Each card inside is a different kind of paper. Tap it to read it.
 
-- **First visit:** before getting in, everyone writes their own 25 skills (one per day). You can paste a whole list into the first line. Each person's calendar is saved in their own browser.
+- **First visit:** everyone writes their own 25 skills in one numbered box, one per line (pasting a list works too). Each person's calendar is saved in their own browser.
+- **Just look:** skip the list to look around. Every box opens, nothing is saved, and ⋯ → ✍️ brings the list back.
 - **Change your skills later:** ⋯ → ⚙️, one per line (optionally `қазақша | English`)
 - **Languages:** 🌐 switches between ҚАЗ and EN
 - **Test mode** (⚙️, or add `?test` to the address) opens every box right away and saves nothing. A new calendar starts with it off, so boxes unlock one per day from Dec 1.

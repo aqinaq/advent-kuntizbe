@@ -377,13 +377,18 @@ body.test .test-badge{display:block}
 #gate .panel{max-height:92vh}
 .g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .g-top .btn{padding:7px 12px;font-size:13px;flex:none}
-#gList{list-style:none;counter-reset:g;display:grid;gap:6px;margin-top:6px}
-#gList li{counter-increment:g;display:flex;align-items:center;gap:8px}
-#gList li::before{content:counter(g);flex:none;width:26px;text-align:right;font:800 13px Montserrat;color:var(--muted)}
-#gList li.ok::before{content:'✓';color:var(--teal)}
-#gList input{flex:1;min-width:0;border:1px solid rgba(42,29,20,.15);border-radius:10px;padding:9px 11px;font:14px Inter;background:#fff;outline:none}
-#gList input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.15)}
-#gList input::placeholder{color:#c2b6a6}
+/* one field, numbered down the side like a notebook */
+.g-ed{display:flex;margin-top:6px;border:1px solid rgba(42,29,20,.15);border-radius:14px;background:#fff;overflow:hidden;--lh:30px}
+.g-ed:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.15)}
+#gNums{flex:none;width:40px;height:min(50vh,calc(var(--lh) * 12 + 20px));overflow:hidden;padding:10px 0;background:#f6efe3;border-right:1px solid rgba(42,29,20,.1);text-align:right}
+#gNums i{display:block;height:var(--lh);line-height:var(--lh);padding-right:9px;font:800 12px/var(--lh) Montserrat,sans-serif;font-style:normal;color:#c2b6a6}
+#gNums i.ok{color:var(--teal)}#gNums i.over{color:var(--red)}
+#gText{flex:1;min-width:0;height:min(50vh,calc(var(--lh) * 12 + 20px));border:0;outline:none;resize:none;padding:10px 12px;font:15px/var(--lh) Inter,sans-serif;color:var(--ink);background:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),rgba(42,29,20,.07) calc(var(--lh) - 1px) var(--lh)) 0 10px/100% var(--lh) local,#fff;white-space:pre;overflow:auto}
+#gText::placeholder{color:#c9bdad}
+.g-btns{display:flex;gap:8px}
+@media (max-width:520px){#gate .panel{padding:18px}#gate h2{font-size:21px}#gate p.sub{font-size:12.5px;margin-bottom:6px}.g-ed{--lh:28px}#gText{font-size:14px}#gNums{width:34px}
+  .g-go{flex-wrap:wrap;gap:8px;margin:12px -18px -18px;padding:10px 18px 14px;bottom:-18px}.g-go .count{width:100%}.g-btns{width:100%}.g-btns .btn{flex:1;white-space:nowrap;padding:11px 10px}}
+#bWrite{display:none}body.looking #bWrite{display:block;color:var(--teal)}
 .g-go{position:sticky;bottom:-22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px -22px -22px;padding:14px 22px;background:#fffaf2;border-top:1px solid rgba(42,29,20,.08)}
 .g-go .count{margin:0;font-size:13px}
 .g-go .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -407,6 +412,7 @@ body.gating #menuBtn,body.gating #menu{display:none}
   <button id="bJournal">📜 <span data-i18n="journal"></span></button>
   <button id="bSound">🔔</button>
   <button id="bClean">🎬 H</button>
+  <button id="bWrite">✍️ <span data-i18n="gWrite"></span></button>
   <button id="bSettings">⚙️</button>
   <span class="test-badge" data-i18n="testBadge"></span>
 </div>
@@ -422,10 +428,10 @@ body.gating #menuBtn,body.gating #menu{display:none}
   <div class="panel">
     <div class="g-top"><h2 data-i18n="gTitle"></h2><button class="btn" id="gLang"></button></div>
     <p class="sub" data-i18n="gSub"></p>
-    <ol id="gList"></ol>
+    <div class="g-ed"><div id="gNums"></div><textarea id="gText" wrap="off" spellcheck="false" autocomplete="off"></textarea></div>
     <label for="gStart" data-i18n="setStart"></label>
     <input type="date" id="gStart">
-    <div class="g-go"><span class="count" id="gCount"></span><button class="btn main" id="gGo" data-i18n="gGo" disabled></button></div>
+    <div class="g-go"><span class="count" id="gCount"></span><span class="g-btns"><button class="btn" id="gSkip" data-i18n="gSkip"></button><button class="btn main" id="gGo" data-i18n="gGo" disabled></button></span></div>
   </div>
 </div>
 
@@ -505,7 +511,8 @@ const I18N = {
     setTitle: '25 дағдың', setSub: 'Әр жолға бір дағды. Екі тілде жазу үшін: <code>қазақша | English</code>. Сайт оларды құпия ретпен жасырады.',
     setSkills: 'Дағдылар', setStart: '1-күн ашылатын күн', setTest: 'Тест режимі: барлық күн қазір ашық (прогресс сақталмайды)',
     save: 'Сақтау', reshuffle: '🎲 Араластыру', reset: 'Прогресті тазалау',
-    gTitle: 'Өз 25 дағдыңды жаз', gSub: 'Кіру үшін 25 дағды жаз — желтоқсанның 1–25 күндеріне, күніне біреуден. Олар қораптарға құпия ретпен жасырылады, сондықтан әр күн тосын сый болады. Бүкіл тізімді бірінші жолға бірден қоюға болады.',
+    gTitle: 'Өз 25 дағдыңды жаз', gSub: 'Кіру үшін 25 дағды жаз — желтоқсанның 1–25 күндеріне, күніне біреуден. Олар қораптарға құпия ретпен жасырылады, сондықтан әр күн тосын сый болады. Бір жолға бір дағды. Дайын тізімді бірден қоюға да болады.',
+    gSkip: 'Жай қарап шығу', gWrite: '25 дағдымды жазу', lookToast: '👀 Жай қарап жүрсің: бәрі ашылады, бірақ ештеңе сақталмайды. Өз тізіміңді ⋯ мәзірінен жаз',
     gGo: 'Кіру →', gNeed: n => `Тағы ${n} дағды жаз`, gReady: '✓ 25 дағды дайын',
     setHelp: '<b>Сақтау</b> құпия ретті өзгертпейді. <b>Араластыру</b> бөліктердің пішінін, орнын, ашылу тәсілін және дағдылардың ретін жаңадан таңдап, бәрін қайта жабады. Түсіру кезінде ⋯ батырмасын жасыру үшін <code>H</code> бас.',
     count: n => `${n} / 25 дағды`, countMore: ', тек алғашқы 25-і алынады', need: n => `25 дағды керек. Қазір ${n}.`, saved: '✓ Сақталды',
@@ -537,7 +544,8 @@ const I18N = {
     setTitle: 'Your 25 skills', setSub: 'One skill per line. For both languages write: <code>қазақша | English</code>. The site hides them in a secret random order.',
     setSkills: 'Skills', setStart: 'Day 1 opens on', setTest: 'Test mode: every day is open now (progress is not saved)',
     save: 'Save', reshuffle: '🎲 Reshuffle', reset: 'Reset progress',
-    gTitle: 'Write your own 25 skills', gSub: 'To get in, write 25 skills you will learn — one for each day, December 1–25. They get hidden in the boxes in a secret order, so every day is a surprise. You can paste a whole list into the first line.',
+    gTitle: 'Write your own 25 skills', gSub: 'To get in, write 25 skills you will learn — one for each day, December 1–25. They get hidden in the boxes in a secret order, so every day is a surprise. One skill per line. You can also paste a ready list.',
+    gSkip: 'Just look', gWrite: 'Write my 25 skills', lookToast: '👀 Just looking: every box opens, but nothing is saved. Write your own list from the ⋯ menu',
     gGo: 'Enter →', gNeed: n => `Write ${n} more`, gReady: '✓ All 25 ready',
     setHelp: '<b>Save</b> keeps the secret order. <b>Reshuffle</b> picks new shapes, spots, opening styles and a new secret order, and closes everything again. Press <code>H</code> to hide the ⋯ button while filming.',
     count: n => `${n} / 25 skills`, countMore: ', only the first 25 will be used', need: n => `You need 25 skills. You have ${n} so far.`, saved: '✓ Saved',
@@ -591,7 +599,7 @@ function loadState() {
   return freshLayout(base);
 }
 let state = loadState();
-const TEST = !!state.test || new URLSearchParams(location.search).has('test');
+const TEST = !!state.test || !state.setup || new URLSearchParams(location.search).has('test');
 if (TEST) document.body.classList.add('test');
 const persisted = { opened: { ...state.opened }, done: { ...state.done }, obj: JSON.parse(JSON.stringify(state.obj || {})) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(TEST ? { ...state, ...persisted } : state)); } catch (e) {} };
@@ -1974,44 +1982,46 @@ function buildLights() {
 }
 buildLights(); let lT; addEventListener('resize', () => { clearTimeout(lT); lT = setTimeout(buildLights, 200); });
 
-/* ---------- first visit: nobody gets in until they have written their own 25 skills ---------- */
-const gInputs = range(25).map(i => { const li = el('li', null, $('gList')), inp = el('input', null, li); inp.type = 'text'; inp.maxLength = 140; inp.autocomplete = 'off'; return inp; });
-const gVals = () => gInputs.map(i => i.value.replace(/\s+/g, ' ').trim());
+/* ---------- first visit: write your own 25 skills to get in (or just look around) ---------- */
+// one box, one skill per line, with the day numbers down the side like a notebook
+const gTa = $('gText'), gNums = $('gNums');
+const gLines = () => gTa.value.split('\n').map(l => l.replace(/^\s*(\d+[.)]|[-*•])\s*/, '').replace(/\s+/g, ' ').trim());
+const gVals = () => gLines().filter(Boolean);
 function gUpd() {
-  const v = gVals(), n = v.filter(Boolean).length;
-  gInputs.forEach((inp, i) => inp.parentNode.classList.toggle('ok', !!v[i]));
+  const L = gTa.value.split('\n'), rows = Math.max(25, L.length), v = gLines();
+  gNums.innerHTML = range(rows).map(i => `<i class="${v[i] ? (i < 25 ? 'ok' : 'over') : ''}">${i + 1}</i>`).join('');
+  gNums.scrollTop = gTa.scrollTop;
+  const n = Math.min(25, gVals().length);
   $('gCount').textContent = n === 25 ? T('gReady') : T('gNeed', 25 - n); $('gCount').className = 'count ' + (n === 25 ? 'ok' : '');
   $('gGo').disabled = n < 25;
 }
 function gLangUpd() {
   $('gLang').textContent = T('langBtn');
-  // example ideas in grey, in the chosen language; they don't count until you write your own
-  gInputs.forEach((inp, i) => { const [k, e] = DEFAULT_TASKS[i].split('|').map(s => s.trim()); inp.placeholder = LANG === 'en' ? e : k; });
+  // example ideas in grey, in the chosen language; they vanish as soon as you type
+  gTa.placeholder = DEFAULT_TASKS.map(t => { const [k, e] = t.split('|').map(s => s.trim()); return LANG === 'en' ? e : k; }).join('\n');
   gUpd();
 }
-gInputs.forEach((inp, i) => {
-  inp.addEventListener('input', gUpd);
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); (gInputs[i + 1] || $('gGo')).focus(); } });
-  // pasting a list fills this line and the ones after it
-  inp.addEventListener('paste', e => {
-    const lines = (e.clipboardData || window.clipboardData).getData('text').split(/\r?\n/).map(s => s.replace(/^\s*(\d+[.)]|[-*•])\s*/, '').trim()).filter(Boolean);
-    if (lines.length < 2) return; e.preventDefault();
-    lines.slice(0, 25 - i).forEach((t, k) => gInputs[i + k].value = t); gUpd(); (gInputs[Math.min(24, i + lines.length)]).focus();
-  });
-});
+gTa.addEventListener('input', gUpd);
+gTa.addEventListener('scroll', () => { gNums.scrollTop = gTa.scrollTop; });
 $('gLang').onclick = () => { LANG = LANG === 'kk' ? 'en' : 'kk'; state.lang = LANG; save(); applyLang(); gLangUpd(); };
 $('gGo').onclick = () => {
-  const v = gVals(); if (v.some(t => !t)) return gUpd();
+  const v = gVals(); if (v.length < 25) return gUpd();
   // a fresh calendar of their own: new secret order and layout, real dates (test mode off)
-  state = freshLayout({ tasks: v, start: $('gStart').value || state.start, test: false, lang: LANG, setup: 1 });
+  state = freshLayout({ tasks: v.slice(0, 25), start: $('gStart').value || state.start, test: false, lang: LANG, setup: 1 });
   persisted.opened = {}; persisted.done = {}; persisted.obj = {}; save(); location.reload();
 };
+const openGate = () => {
+  $('menu').classList.remove('show'); $('gStart').value = state.start; gLangUpd();
+  document.body.classList.add('gating'); $('gate').classList.add('show'); setTimeout(() => gTa.focus(), 400);
+};
+// "just look": the crate with example skills, every box opens, nothing is saved
+$('gSkip').onclick = () => { $('gate').classList.remove('show'); document.body.classList.remove('gating'); toast(T('lookToast')); };
+$('bWrite').onclick = openGate;
 if (!state.setup) {
+  document.body.classList.add('looking');
   // keep anything they already wrote themselves, but not the built-in examples
-  if (state.tasks.join('\n') !== DEFAULT_TASKS.join('\n')) state.tasks.forEach((t, i) => gInputs[i].value = t);
-  $('gStart').value = state.start; gLangUpd();
-  document.body.classList.add('gating'); $('gate').classList.add('show');
-  setTimeout(() => gInputs.find(i => !i.value)?.focus(), 400);
+  if (state.tasks.join('\n') !== DEFAULT_TASKS.join('\n')) gTa.value = state.tasks.join('\n');
+  openGate();
 }
 
 applyLang();
